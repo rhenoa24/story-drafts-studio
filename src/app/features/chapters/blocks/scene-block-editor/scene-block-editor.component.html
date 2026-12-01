@@ -9,12 +9,26 @@
     </label>
     <label>
         <span class="eyebrow">Background CG</span>
-        <input type="text" placeholder="menu.jpg by default" [ngModel]="block.backgroundLabel"
-            (ngModelChange)="patch.emit({ backgroundLabel: $event })" />
+        <select [ngModel]="block.backgroundLabel" (ngModelChange)="patch.emit({ backgroundLabel: $event })">
+            <option value="">None</option>
+            @if (block.backgroundLabel && !backgroundOptions.includes(block.backgroundLabel)) {
+            <option [value]="block.backgroundLabel">Current: {{ block.backgroundLabel }}</option>
+            }
+            @for (background of backgroundOptions; track background) {
+            <option [value]="background">{{ background }}</option>
+            }
+        </select>
     </label>
     <label>
         <span class="eyebrow">BGM</span>
-        <input type="text" placeholder="kokoro.ogg" [ngModel]="block.musicFilename"
-            (ngModelChange)="patch.emit({ musicFilename: $event })" />
+        <select [ngModel]="block.musicFilename" (ngModelChange)="patch.emit({ musicFilename: $event })">
+            <option value="">None</option>
+            @if (block.musicFilename && !musicOptions.includes(block.musicFilename)) {
+            <option [value]="block.musicFilename">Current: {{ block.musicFilename }}</option>
+            }
+            @for (music of musicOptions; track music) {
+            <option [value]="music">{{ music }}</option>
+            }
+        </select>
     </label>
 </div>

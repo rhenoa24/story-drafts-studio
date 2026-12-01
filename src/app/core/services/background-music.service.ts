@@ -10,7 +10,7 @@ export class BackgroundMusicService {
   private pageTrack: string | null = null;
   private sceneTrack: string | null = null;
   private readonly volume = 0.15;
-  private readonly fadeOutDelay = 500;
+  private readonly fadeOutDelay = 0;
   private fadeFrame: number | null = null;
   private fadeOutTimeout: ReturnType<typeof setTimeout> | null = null;
   private transitionId = 0;

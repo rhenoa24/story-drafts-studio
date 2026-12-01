@@ -69,6 +69,7 @@ body::before {
   z-index: -10;
   opacity: 20%;
   filter: blur(10px);
+  transition: background-image 1s;
 }
 
 h1,
@@ -207,6 +208,10 @@ select:focus {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  body::before {
+    transition: none;
+  }
+
   ::view-transition-old(root),
   ::view-transition-new(root) {
     animation-duration: 1ms;
