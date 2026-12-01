@@ -20,6 +20,7 @@ import { WelcomeScreenComponent } from './features/welcome/welcome-screen/welcom
 })
 export class App {
   isWelcomeScreen = false;
+  editKeywordInvalid = false;
 
   constructor(
     private readonly store: StoryDataService,
@@ -37,6 +38,11 @@ export class App {
         this.backgroundMusic.setTrack(typeof track === 'string' ? track : null);
       }
     });
+  }
+
+  submitEditUnlock(event: Event, keyword: string): void {
+    event.preventDefault();
+    this.editKeywordInvalid = !this.editMode.enableWithKeyword(keyword);
   }
 
   onRouteActivate(component: unknown): void {

@@ -36,6 +36,36 @@
   border-bottom-color: var(--scene);
 }
 
+.shell.welcome .shell-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  justify-content: flex-end;
+  background: transparent;
+  border-bottom: 0;
+}
+
+.edit-unlock {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.edit-unlock label,
+.edit-unlock-error {
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.edit-unlock input {
+  width: 140px;
+}
+
+.edit-unlock-error {
+  color: #ff8c8c;
+}
+
 .shell-main {
   flex: 1;
   display: flex;

@@ -1,13 +1,25 @@
 <div class="shell" [class.welcome]="isWelcomeScreen">
-    @if (!isWelcomeScreen) {
+    @if (!isWelcomeScreen || !editMode.isEditModeEnabled) {
     <header class="shell-header">
-
+        @if (!isWelcomeScreen) {
         <nav class="shell-nav">
             <a routerLink="/collections" routerLinkActive="active">Collections</a>
             <a routerLink="/chapters" routerLinkActive="active">Chapters</a>
             <a routerLink="/characters" routerLinkActive="active">Characters</a>
         </nav>
-        @if (editMode.isEditModeEnabled) {
+        }
+        @if (!editMode.isEditModeEnabled) {
+        <form class="edit-unlock" (submit)="submitEditUnlock($event, editKeyword.value)">
+            <label for="edit-keyword">Edit keyword</label>
+            <input #editKeyword id="edit-keyword" type="password" autocomplete="off"
+                (input)="editKeywordInvalid = false" />
+            <button class="btn subtle" type="submit">Unlock</button>
+            @if (editKeywordInvalid) {
+            <span class="edit-unlock-error" role="alert">Incorrect keyword</span>
+            }
+        </form>
+        }
+        @if (editMode.isEditModeEnabled && !isWelcomeScreen) {
         <button class="btn subtle" (click)="export()">Export Project Files</button>
         }
     </header>

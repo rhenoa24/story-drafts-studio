@@ -4,19 +4,21 @@ const LOCAL_HOSTNAMES = new Set(['localhost', '127.0.0.1', '[::1]', '']);
 
 /**
  * Story Drafts Studio has no backend: Edit Mode only makes sense while
- * running locally. Once published to GitHub Pages, only Reading Mode should
- * be reachable.
+ * running locally. Hosted deployments start in Reading Mode but can be
+ * manually unlocked for exporting project files.
  *
- * Detection is intentionally simple and matches the project's local-first
- * philosophy: if the app is being served from localhost (`ng serve`, or a
- * local static preview), Edit Mode is available. Anywhere else - including
- * a GitHub Pages domain - it's disabled. `isDevMode()` is also honored as a
- * fallback so a production build served locally for testing still behaves
- * as expected.
+ * Detection is intentionally simple: localhost and development builds enable
+ * Edit Mode automatically; other hosts require the client-side keyword.
  */
 @Injectable({ providedIn: 'root' })
 export class EditModeService {
-    readonly isEditModeEnabled: boolean = this.detect();
+    isEditModeEnabled: boolean = this.detect();
+
+    enableWithKeyword(keyword: string): boolean {
+        if (keyword !== 'kokoro') return false;
+        this.isEditModeEnabled = true;
+        return true;
+    }
 
     private detect(): boolean {
         if (isDevMode()) return true;
