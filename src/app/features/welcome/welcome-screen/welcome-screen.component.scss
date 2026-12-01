@@ -5,6 +5,14 @@
 }
 
 .welcome-screen {
+  min-height: 100%;
+  inset: 0;
+  position: absolute;
+  background-image: url(/menu.jpg);
+  background-position: center;
+}
+
+.welcome-content {
   display: flex;
   min-height: 100%;
   flex-direction: column;
@@ -12,12 +20,9 @@
   justify-content: center;
   gap: 100px;
   padding: 32px;
-  inset: 0;
-  position: absolute;
-  cursor: pointer;
 }
 
-.welcome-screen img {
+.welcome-content img {
   display: block;
   width: min(100%, 560px);
   max-height: 60vh;
@@ -29,4 +34,55 @@
   font-size: 18px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+.audio-prompt-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: black;
+}
+
+.audio-prompt-leave {
+  animation: audio-prompt-fade-out 250ms ease-in both;
+}
+
+@keyframes audio-prompt-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .audio-prompt-leave {
+    animation-duration: 1ms;
+  }
+}
+
+.audio-prompt {
+  width: min(100%, 440px);
+  padding: 28px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--paper);
+  text-align: center;
+}
+
+.audio-prompt h1 {
+  font-size: 22px;
+}
+
+.audio-prompt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.audio-error {
+  color: #ffb3b8;
 }

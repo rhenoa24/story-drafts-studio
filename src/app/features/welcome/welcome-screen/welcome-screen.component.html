@@ -1,4 +1,22 @@
-<main class="welcome-screen" routerLink="/collections">
-    <img src="SDs_logo.svg" alt="Story Drafts Studio">
-    <a class="start-prompt fade-text gradient-btn">Tap to Start</a>
-</main>
+<div class="welcome-screen">
+    <div class="welcome-content" [inert]="showAudioPrompt()">
+        <img src="SDs_logo.svg" alt="Story Drafts Studio">
+        <a class="start-prompt fade-text gradient-btn" routerLink="/collections">Tap to Start</a>
+    </div>
+
+    @if (showAudioPrompt()) {
+    <div class="audio-prompt-backdrop" animate.leave="audio-prompt-leave">
+        <section class="audio-prompt" role="dialog" aria-modal="true" aria-labelledby="audio-prompt-title">
+            <h1 id="audio-prompt-title">Enable background music?</h1>
+            <p>Would you like to play music throughout the library?</p>
+            @if (musicError()) {
+            <p class="audio-error" role="alert">{{ musicError() }}</p>
+            }
+            <div class="audio-prompt-actions">
+                <button class="btn primary" (click)="enableMusic()">Enable BGM</button>
+                <button class="btn subtle" (click)="continueWithoutMusic()">No thanks</button>
+            </div>
+        </section>
+    </div>
+    }
+</div>

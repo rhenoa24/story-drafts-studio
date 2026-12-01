@@ -1,7 +1,15 @@
 import { Component } from '@angular/core';
-import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import {
+  NavigationEnd,
+  Router,
+  RouterLink,
+  RouterLinkActive,
+  RouterOutlet,
+} from '@angular/router';
 import { StoryDataService } from './core/services/story-data.service';
 import { EditModeService } from './core/services/edit-mode.service';
+import { BackgroundMusicService } from './core/services/background-music.service';
 import { WelcomeScreenComponent } from './features/welcome/welcome-screen/welcome-screen.component';
 
 @Component({
@@ -16,7 +24,20 @@ export class App {
   constructor(
     private readonly store: StoryDataService,
     readonly editMode: EditModeService,
-  ) {}
+    private readonly backgroundMusic: BackgroundMusicService,
+    router: Router,
+  ) {
+    router.events.pipe(takeUntilDestroyed()).subscribe((event) => {
+      if (event instanceof NavigationEnd) {
+        let activatedRoute = router.routerState.snapshot.root;
+        while (activatedRoute.firstChild) {
+          activatedRoute = activatedRoute.firstChild;
+        }
+        const track = activatedRoute.data['bgm'];
+        this.backgroundMusic.setTrack(typeof track === 'string' ? track : null);
+      }
+    });
+  }
 
   onRouteActivate(component: unknown): void {
     this.isWelcomeScreen = component instanceof WelcomeScreenComponent;

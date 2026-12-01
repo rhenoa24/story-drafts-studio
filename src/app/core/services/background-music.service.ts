@@ -1,0 +1,141 @@
+import { Injectable } from '@angular/core';
+
+@Injectable({ providedIn: 'root' })
+export class BackgroundMusicService {
+  private bgm: HTMLAudioElement | null = null;
+  private activeTrack: string | null = null;
+  private readonly volume = 0.15;
+  private readonly fadeOutDelay = 500;
+  private fadeFrame: number | null = null;
+  private fadeOutTimeout: ReturnType<typeof setTimeout> | null = null;
+  private transitionId = 0;
+  private isEnabled = false;
+  private promptResolved = false;
+
+  get hasPromptBeenResolved(): boolean {
+    return this.promptResolved;
+  }
+
+  async enable(): Promise<void> {
+    if (!this.activeTrack) {
+      throw new Error('No background music is configured for this page.');
+    }
+
+    const bgm = this.createAudio(this.activeTrack);
+    await bgm.play();
+    this.bgm = bgm;
+    this.isEnabled = true;
+    this.promptResolved = true;
+    this.fadeTo(this.volume);
+  }
+
+  dismissPrompt(): void {
+    this.promptResolved = true;
+  }
+
+  setTrack(track: string | null): void {
+    const transitionId = ++this.transitionId;
+    this.cancelFadeOutDelay();
+
+    if (!this.isEnabled) {
+      this.activeTrack = track;
+      return;
+    }
+
+    if (track === this.activeTrack) {
+      if (this.bgm) this.fadeTo(this.volume);
+      return;
+    }
+
+    if (!this.bgm) {
+      this.activeTrack = track;
+      if (track) this.startTrack(track, transitionId);
+      return;
+    }
+
+    this.cancelFade();
+    this.fadeOutTimeout = setTimeout(() => {
+      this.fadeOutTimeout = null;
+      if (transitionId !== this.transitionId) return;
+
+      this.fadeTo(0, 300, () => {
+        if (transitionId !== this.transitionId) return;
+        this.bgm?.pause();
+        this.bgm = null;
+        this.activeTrack = null;
+        if (track) this.startTrack(track, transitionId);
+      });
+    }, this.fadeOutDelay);
+  }
+
+  private createAudio(track: string): HTMLAudioElement {
+    const bgm = new Audio(track);
+    bgm.loop = true;
+    bgm.volume = 0;
+    return bgm;
+  }
+
+  private startTrack(track: string, transitionId: number): void {
+    const bgm = this.createAudio(track);
+    this.bgm = bgm;
+    this.activeTrack = track;
+
+    void bgm
+      .play()
+      .then(() => {
+        if (transitionId === this.transitionId && this.bgm === bgm) {
+          this.fadeTo(this.volume);
+        }
+      })
+      .catch((error) => {
+        console.error('Could not play BGM', error);
+        if (this.bgm === bgm) {
+          this.bgm = null;
+          this.activeTrack = null;
+        }
+      });
+  }
+
+  private cancelFadeOutDelay(): void {
+    if (this.fadeOutTimeout !== null) {
+      clearTimeout(this.fadeOutTimeout);
+      this.fadeOutTimeout = null;
+    }
+  }
+
+  private cancelFade(): void {
+    if (this.fadeFrame !== null) {
+      cancelAnimationFrame(this.fadeFrame);
+      this.fadeFrame = null;
+    }
+  }
+
+  private fadeTo(targetVolume: number, duration = 600, onComplete?: () => void): void {
+    this.cancelFade();
+
+    const bgm = this.bgm;
+    if (!bgm) {
+      onComplete?.();
+      return;
+    }
+
+    const startingVolume = bgm.volume;
+    const startTime = performance.now();
+
+    const updateVolume = (currentTime: number): void => {
+      if (this.bgm !== bgm) return;
+
+      const progress = Math.min((currentTime - startTime) / duration, 1);
+      bgm.volume = startingVolume + (targetVolume - startingVolume) * progress;
+
+      if (progress < 1) {
+        this.fadeFrame = requestAnimationFrame(updateVolume);
+      } else {
+        this.fadeFrame = null;
+        onComplete?.();
+      }
+    };
+
+    this.fadeFrame = requestAnimationFrame(updateVolume);
+  }
+}

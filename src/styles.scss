@@ -2,14 +2,14 @@
 
 :root {
   /* -- paper & ink: the authoring desk -- */
-  --paper: #030a15;
-  --paper-raised: #00133569;
-  --ink: #e8f8ff;
-  --ink-soft: #466d9e;
+  --paper: #000000;
+  --paper-raised: #00000069;
+  --ink: #ffffff;
+  --ink-soft: ##ffffffa1;
   --rule: #466e9e34;
 
   /* -- the stage: reading mode -- */
-  --stage: #030a1569;
+  // --stage: #030a1569;
 
   /* -- block accents -- */
   --scene: #003c97;
@@ -48,15 +48,25 @@ body {
 }
 
 body {
-  // background: var(--paper);
-  background-image: url(/menu.jpg);
-  background-position: center;
-  //
+  background: var(--paper);
   color: var(--ink);
   font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  background-image: url(/menu.jpg);
+  background-position: center;
+  z-index: -10;
+  opacity: 20%;
+  filter: blur(10px);
 }
 
 h1,
@@ -154,4 +164,49 @@ select:focus {
 
 ::selection {
   background: var(--rule);
+}
+
+@keyframes route-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes route-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+::view-transition-image-pair(root) {
+  isolation: isolate;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 350ms;
+  animation-timing-function: ease-in-out;
+  animation-fill-mode: both;
+  mix-blend-mode: plus-lighter;
+}
+
+::view-transition-old(root) {
+  animation-name: route-fade-out;
+}
+
+::view-transition-new(root) {
+  animation-name: route-fade-in;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 1ms;
+  }
 }
