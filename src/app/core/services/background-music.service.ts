@@ -49,7 +49,7 @@ export class BackgroundMusicService {
     this.isEnabled = true;
 
     try {
-      await bgm.play();
+      await this.playWithRetry(bgm, transitionId);
     } catch (error) {
       if (this.bgm === bgm) {
         this.isEnabled = false;
@@ -128,8 +128,7 @@ export class BackgroundMusicService {
     this.bgm = bgm;
     this.activeTrack = track;
 
-    void bgm
-      .play()
+    void this.playWithRetry(bgm, transitionId)
       .then(() => {
         if (transitionId === this.transitionId && this.bgm === bgm) {
           this.fadeTo(this.volume);
@@ -142,6 +141,37 @@ export class BackgroundMusicService {
           this.activeTrack = null;
         }
       });
+  }
+
+  private async playWithRetry(bgm: HTMLAudioElement, transitionId: number): Promise<void> {
+    const maxRetries = 2;
+
+    for (let retry = 0; ; retry++) {
+      try {
+        await bgm.play();
+        return;
+      } catch (error) {
+        if (retry >= maxRetries || !this.isRetryablePlaybackError(error, bgm, transitionId)) {
+          throw error;
+        }
+
+        await new Promise((resolve) => setTimeout(resolve, 250 * (retry + 1)));
+        if (transitionId !== this.transitionId || this.bgm !== bgm) return;
+        bgm.load();
+      }
+    }
+  }
+
+  private isRetryablePlaybackError(
+    error: unknown,
+    bgm: HTMLAudioElement,
+    transitionId: number,
+  ): boolean {
+    if (transitionId !== this.transitionId || this.bgm !== bgm) return false;
+    return (
+      bgm.error?.code === MediaError.MEDIA_ERR_NETWORK ||
+      (error instanceof Error && error.name === 'NetworkError')
+    );
   }
 
   private cancelFadeOutDelay(): void {
@@ -173,8 +203,9 @@ export class BackgroundMusicService {
     const updateVolume = (currentTime: number): void => {
       if (this.bgm !== bgm) return;
 
-      const progress = Math.min((currentTime - startTime) / duration, 1);
-      bgm.volume = startingVolume + (targetVolume - startingVolume) * progress;
+      const progress = Math.max(0, Math.min((currentTime - startTime) / duration, 1));
+      const nextVolume = startingVolume + (targetVolume - startingVolume) * progress;
+      bgm.volume = Math.max(0, Math.min(nextVolume, 1));
 
       if (progress < 1) {
         this.fadeFrame = requestAnimationFrame(updateVolume);
