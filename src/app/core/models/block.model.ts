@@ -24,6 +24,7 @@ export interface NarrationBlock extends BaseBlock {
 export interface DialogueBlock extends BaseBlock {
   type: 'dialogue';
   characterId: string;
+  isUnknown?: boolean;
   /** Rich text stored as HTML, per the project's data philosophy */
   html: string;
   align: 'left' | 'right';
@@ -38,6 +39,6 @@ export function createEmptyBlock(type: BlockType, id: string): Block {
     case 'narration':
       return { id, type, html: '' };
     case 'dialogue':
-      return { id, type, characterId: '', html: '', align: 'left' };
+      return { id, type, characterId: '', isUnknown: false, html: '', align: 'left' };
   }
 }
