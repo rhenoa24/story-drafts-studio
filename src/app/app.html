@@ -6,7 +6,7 @@
             <a routerLink="/chapters" routerLinkActive="active">Chapters</a>
             <a routerLink="/characters" routerLinkActive="active">Characters</a>
         </nav>
-        }
+
         @if (!editMode.isEditModeToggleUnlocked()) {
         <form class="edit-unlock" (submit)="submitEditUnlock($event, editKeyword.value)">
             <input #editKeyword type="password" autocomplete="off" (input)="editKeywordInvalid = false" />
@@ -15,10 +15,14 @@
         <label class="edit-mode-toggle">
             <input type="checkbox" [checked]="editMode.isEditModeEnabled()" (change)="toggleEditMode()" />
         </label>
-        }
         @if (editMode.isEditModeEnabled()) {
         <button class="btn subtle" (click)="export()">Export Project Files</button>
         }
+        }
+
+        }
+
+
     </header>
     <main class="shell-main">
         <router-outlet (activate)="onRouteActivate($event)" />
