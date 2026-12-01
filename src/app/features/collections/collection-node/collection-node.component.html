@@ -5,6 +5,15 @@
         @if (editMode.isEditModeEnabled) {
         <span class="node-actions">
             @if (isEditingThisNode()) {
+            @if (rootIndex !== undefined) {
+            <button class="btn subtle" (click)="moveRootCollectionUp()" [disabled]="rootIndex === 0">
+                <app-icon icon="arrowUp"></app-icon>
+            </button>
+            <button class="btn subtle" (click)="moveRootCollectionDown()"
+                [disabled]="rootIndex === rootCount - 1">
+                <app-icon icon="arrowDown"></app-icon>
+            </button>
+            }
             <button class="btn subtle" (click)="rename()">
                 <app-icon icon="rename"></app-icon>
             </button>
@@ -46,7 +55,7 @@
                     <app-icon icon="edit"></app-icon>
                 </a>
                 }
-                <a class="btn subtle" [routerLink]="['/read', chapter.id]">Read</a>
+                <a class="btn subtle" [routerLink]="['/read', chapter.id]" (click)="enableMusicForRead(chapter.id)">Read</a>
             </span>
         </li>
         }

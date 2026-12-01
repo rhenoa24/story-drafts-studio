@@ -2,6 +2,7 @@ import { Component, EventEmitter, Input, Output, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Collection, Chapter } from '../../../core/models';
 import { StoryDataService } from '../../../core/services/story-data.service';
+import { BackgroundMusicService } from '../../../core/services/background-music.service';
 import { EditModeService } from '../../../core/services/edit-mode.service';
 import { IconComponent } from '../../../shared/icon/icon.component';
 
@@ -14,6 +15,8 @@ import { IconComponent } from '../../../shared/icon/icon.component';
 })
 export class CollectionNodeComponent {
   @Input({ required: true }) collection!: Collection;
+  @Input() rootIndex?: number;
+  @Input() rootCount = 0;
   @Output() changed = new EventEmitter<void>();
 
   private readonly _isEditingThisNode = signal(false);
@@ -22,7 +25,31 @@ export class CollectionNodeComponent {
   constructor(
     private readonly store: StoryDataService,
     readonly editMode: EditModeService,
+    private readonly backgroundMusic: BackgroundMusicService,
   ) {}
+
+  enableMusicForRead(chapterId: string): void {
+    const track = this.initialSceneTrack(chapterId);
+    void this.backgroundMusic.enable(track ? `music/${track}` : undefined).catch((error) => {
+      console.error('Could not enable BGM before reading', error);
+    });
+  }
+
+  private initialSceneTrack(chapterId: string): string | undefined {
+    const chapter = this.store.chapter(chapterId);
+    if (!chapter) return undefined;
+
+    let index = 0;
+    let track: string | undefined;
+    while (index < chapter.blocks.length) {
+      const block = chapter.blocks[index];
+      if (!block || block.type !== 'scene') break;
+      track = block.musicFilename?.trim() || undefined;
+      index++;
+    }
+
+    return track;
+  }
 
   toggleNodeEdit(): void {
     this._isEditingThisNode.update((v) => !v);
@@ -84,6 +111,18 @@ export class CollectionNodeComponent {
   moveSubCollectionDown(index: number): void {
     if (index >= this.children.length - 1) return;
     this.store.moveCollectionInParent(this.collection.id, index, index + 1);
+    this.changed.emit();
+  }
+
+  moveRootCollectionUp(): void {
+    if (this.rootIndex === undefined || this.rootIndex <= 0) return;
+    this.store.moveCollectionInParent(null, this.rootIndex, this.rootIndex - 1);
+    this.changed.emit();
+  }
+
+  moveRootCollectionDown(): void {
+    if (this.rootIndex === undefined || this.rootIndex >= this.rootCount - 1) return;
+    this.store.moveCollectionInParent(null, this.rootIndex, this.rootIndex + 1);
     this.changed.emit();
   }
 }

@@ -21,17 +21,50 @@ export class BackgroundMusicService {
     return this.promptResolved;
   }
 
-  async enable(): Promise<void> {
-    if (!this.activeTrack) {
-      throw new Error('No background music is configured for this page.');
+  async enable(track?: string): Promise<void> {
+    if (track) {
+      this.sceneTrack = track;
+      if (this.isEnabled) {
+        this.applyTrack(track);
+        return;
+      }
+    } else if (this.isEnabled) {
+      return;
     }
 
-    const bgm = this.createAudio(this.activeTrack);
-    await bgm.play();
+    const selectedTrack = this.sceneTrack ?? this.pageTrack ?? this.activeTrack;
+    if (!selectedTrack) {
+      this.isEnabled = true;
+      this.promptResolved = true;
+      return;
+    }
+
+    const transitionId = ++this.transitionId;
+    this.cancelFadeOutDelay();
+    this.cancelFade();
+
+    const bgm = this.createAudio(selectedTrack);
     this.bgm = bgm;
+    this.activeTrack = selectedTrack;
     this.isEnabled = true;
+
+    try {
+      await bgm.play();
+    } catch (error) {
+      if (this.bgm === bgm) {
+        this.isEnabled = false;
+        this.cancelFadeOutDelay();
+        this.cancelFade();
+        this.bgm = null;
+        this.activeTrack = this.sceneTrack ?? this.pageTrack;
+      }
+      throw error;
+    }
+
     this.promptResolved = true;
-    this.fadeTo(this.volume);
+    if (transitionId === this.transitionId && this.bgm === bgm) {
+      this.fadeTo(this.volume);
+    }
   }
 
   dismissPrompt(): void {
