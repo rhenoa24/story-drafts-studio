@@ -39,7 +39,7 @@
           "configurations": {
             "production": {
               "outputPath": "dist/story-drafts-studio",
-              "baseHref": "/story-drafts-studio",
+              "baseHref": "/story-drafts-studio/",
               "budgets": [
                 {
                   "type": "initial",
