@@ -7,14 +7,13 @@
     @if (showAudioPrompt()) {
     <div class="audio-prompt-backdrop" animate.leave="audio-prompt-leave">
         <section class="audio-prompt" role="dialog" aria-modal="true" aria-labelledby="audio-prompt-title">
-            <h1 id="audio-prompt-title">Enable background music?</h1>
-            <p>Would you like to play music throughout the library?</p>
+            <h1 id="audio-prompt-title">This library has a BGM feature</h1>
+            <p>Certain chapters could play music while you're reading</p>
             @if (musicError()) {
             <p class="audio-error" role="alert">{{ musicError() }}</p>
             }
             <div class="audio-prompt-actions">
-                <button class="btn primary" (click)="enableMusic()">Enable BGM</button>
-                <button class="btn subtle" (click)="continueWithoutMusic()">No thanks</button>
+                <button class="btn primary" (click)="enableMusic()">Got it!</button>
             </div>
         </section>
     </div>

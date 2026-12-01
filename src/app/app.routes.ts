@@ -18,12 +18,14 @@ export const routes: Routes = [
   {
     path: 'collections',
     component: CollectionListComponent,
-    data: { bgm: 'music/kokoro.ogg' },
   },
   {
     path: 'characters',
     component: CharacterManagerComponent,
-    data: { bgm: 'music/kokoro.ogg' },
+  },
+  {
+    path: 'chapters',
+    component: ChapterListComponent,
   },
   {
     path: 'chapters/:id/edit',
@@ -33,11 +35,6 @@ export const routes: Routes = [
   {
     path: 'read/:id',
     component: ReadingModeComponent,
-  },
-  {
-    path: 'chapters',
-    component: ChapterListComponent,
-    data: { bgm: 'music/kokoro.ogg' },
   },
   { path: '**', redirectTo: '' },
 ];

@@ -11,6 +11,7 @@ export interface SceneBlock extends BaseBlock {
   locationName: string;
   pointOfView?: string;
   backgroundLabel?: string;
+  musicFilename?: string;
 }
 
 /** Descriptive writing: scene description, thoughts, internal monologue. */

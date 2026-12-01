@@ -1,9 +1,19 @@
-import { Component, ElementRef, ViewChild, computed, effect, inject, signal } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  OnDestroy,
+  ViewChild,
+  computed,
+  effect,
+  inject,
+  signal,
+} from '@angular/core';
 
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { StoryDataService } from '../../../core/services/story-data.service';
+import { SceneMediaService } from '../../../core/services/scene-media.service';
 import { EditModeService } from '../../../core/services/edit-mode.service';
 import { Block, SceneBlock } from '../../../core/models';
 import { IconComponent } from '../../../shared/icon/icon.component';
@@ -16,9 +26,10 @@ import { readableTextColor } from '../../../core/utils/color.util';
   templateUrl: './reading-mode.component.html',
   styleUrl: './reading-mode.component.scss',
 })
-export class ReadingModeComponent {
+export class ReadingModeComponent implements OnDestroy {
   private readonly route = inject(ActivatedRoute);
   private readonly store = inject(StoryDataService);
+  private readonly sceneMedia = inject(SceneMediaService);
   private readonly sanitizer = inject(DomSanitizer);
   readonly editMode = inject(EditModeService);
 
@@ -40,6 +51,14 @@ export class ReadingModeComponent {
       const el = this.scroller?.nativeElement;
       if (el) el.scrollTop = 0;
     });
+
+    effect(() => {
+      this.sceneMedia.setScene(this.activeScene());
+    });
+  }
+
+  ngOnDestroy(): void {
+    this.sceneMedia.clearScene();
   }
 
   /**

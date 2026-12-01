@@ -8,8 +8,13 @@
         <input type="text" [ngModel]="block.pointOfView" (ngModelChange)="patch.emit({ pointOfView: $event })" />
     </label>
     <label>
-        <span class="eyebrow">Background</span>
-        <input type="text" [ngModel]="block.backgroundLabel"
+        <span class="eyebrow">Background CG</span>
+        <input type="text" placeholder="menu.jpg by default" [ngModel]="block.backgroundLabel"
             (ngModelChange)="patch.emit({ backgroundLabel: $event })" />
+    </label>
+    <label>
+        <span class="eyebrow">BGM</span>
+        <input type="text" placeholder="kokoro.ogg" [ngModel]="block.musicFilename"
+            (ngModelChange)="patch.emit({ musicFilename: $event })" />
     </label>
 </div>

@@ -28,9 +28,4 @@ export class WelcomeScreenComponent {
       this.musicError.set('Music could not be played. Try again or continue without music.');
     }
   }
-
-  continueWithoutMusic(): void {
-    this.backgroundMusic.dismissPrompt();
-    this.showAudioPrompt.set(false);
-  }
 }

@@ -10,7 +10,8 @@
       "type": "scene",
       "locationName": "Kingdom of Regalia",
       "pointOfView": "Gladius",
-      "backgroundLabel": ""
+      "backgroundLabel": "sunset.jpg",
+      "musicFilename": "gladius.ogg"
     },
     {
       "id": "blk-0a290fe",

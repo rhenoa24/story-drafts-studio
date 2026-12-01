@@ -1,9 +1,14 @@
-import { Injectable } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
+import { inject, Injectable } from '@angular/core';
+import { publicAssetUrl } from '../utils/public-asset-url.util';
 
 @Injectable({ providedIn: 'root' })
 export class BackgroundMusicService {
+  private readonly document = inject(DOCUMENT);
   private bgm: HTMLAudioElement | null = null;
   private activeTrack: string | null = null;
+  private pageTrack: string | null = null;
+  private sceneTrack: string | null = null;
   private readonly volume = 0.15;
   private readonly fadeOutDelay = 500;
   private fadeFrame: number | null = null;
@@ -34,6 +39,16 @@ export class BackgroundMusicService {
   }
 
   setTrack(track: string | null): void {
+    this.pageTrack = track;
+    this.applyTrack(this.sceneTrack ?? track);
+  }
+
+  setSceneTrack(track: string | null): void {
+    this.sceneTrack = track;
+    this.applyTrack(track ?? this.pageTrack);
+  }
+
+  private applyTrack(track: string | null): void {
     const transitionId = ++this.transitionId;
     this.cancelFadeOutDelay();
 
@@ -69,7 +84,7 @@ export class BackgroundMusicService {
   }
 
   private createAudio(track: string): HTMLAudioElement {
-    const bgm = new Audio(track);
+    const bgm = new Audio(publicAssetUrl(track, this.document.baseURI));
     bgm.loop = true;
     bgm.volume = 0;
     return bgm;
