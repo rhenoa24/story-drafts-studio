@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output, signal } from '@angular/core';
+import { Component, EventEmitter, Input, Output, effect, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Collection, Chapter } from '../../../core/models';
 import { StoryDataService } from '../../../core/services/story-data.service';
@@ -26,7 +26,11 @@ export class CollectionNodeComponent {
     private readonly store: StoryDataService,
     readonly editMode: EditModeService,
     private readonly backgroundMusic: BackgroundMusicService,
-  ) {}
+  ) {
+    effect(() => {
+      if (!this.editMode.isEditModeEnabled()) this._isEditingThisNode.set(false);
+    });
+  }
 
   enableMusicForRead(chapterId: string): void {
     const track = this.initialSceneTrack(chapterId);
@@ -52,7 +56,7 @@ export class CollectionNodeComponent {
   }
 
   toggleNodeEdit(): void {
-    this._isEditingThisNode.update((v) => !v);
+    this._isEditingThisNode.update((editing) => !editing);
   }
 
   get chapters(): Chapter[] {

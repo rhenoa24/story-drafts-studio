@@ -2,7 +2,6 @@ import { Injectable, computed, signal } from '@angular/core';
 import JSZip from 'jszip';
 import { Block, BlockType, Chapter, Character, Collection, createEmptyBlock } from '../models';
 import { SEED_CHAPTERS, SEED_CHARACTERS, SEED_COLLECTIONS } from './seed-data';
-import { EditModeService } from './edit-mode.service';
 
 const STORAGE_KEY = 'story-drafts-studio:v1';
 
@@ -37,19 +36,12 @@ function seedState(): StoredState {
 
 /**
  * Story Drafts Studio has no backend. This service is the single source of
- * truth while editing locally: it holds everything in signals.
+ * truth for the active story on every host: it holds everything in signals.
  *
- * Two different data sources feed it, depending on Edit Mode:
- *
- * - Locally (Edit Mode on): an in-progress draft is mirrored to
- *   `localStorage` on every change, so a refresh never loses work. The very
- *   first time there's no draft yet, it seeds itself from the published
- *   `story-data/` JSON files if present, or the bundled sample story
- *   otherwise.
- * - Published (Edit Mode off, e.g. the deployed GitHub Pages site): it
- *   *only* reads from the published `story-data/` JSON files - there is no
- *   editing there, so `localStorage` is never consulted. This matches the
- *   project's "the published site is purely a reader" rule.
+ * Published files provide the base data. If a browser-local draft exists,
+ * it takes precedence on every host so editing can be resumed after a reload.
+ * Mutations from the UI are available only while Edit Mode is enabled and are
+ * mirrored to `localStorage` on each change.
  *
  * `exportProjectFiles()` writes the current draft back out as that same
  * `story-data/` file structure so it can be copied into `public/story-data/`
@@ -80,7 +72,7 @@ export class StoryDataService {
     return map;
   });
 
-  constructor(private readonly editMode: EditModeService) {
+  constructor() {
     void this.load();
   }
 
@@ -89,18 +81,8 @@ export class StoryDataService {
   private async load(): Promise<void> {
     const published = await this.loadPublishedFiles();
 
-    if (this.editMode.isEditModeEnabled) {
-      const draft = this.loadLocalDraft();
-      if (draft) {
-        this.applyState(draft);
-      } else {
-        this.applyState(published ?? seedState());
-        this.persist();
-      }
-    } else {
-      // Reading-only: reflect exactly what's been published, never a local draft.
-      this.applyState(published ?? seedState());
-    }
+    const draft = this.loadLocalDraft();
+    this.applyState(draft ?? published ?? seedState());
 
     this._ready.set(true);
   }

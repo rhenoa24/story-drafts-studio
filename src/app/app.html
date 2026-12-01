@@ -1,5 +1,4 @@
 <div class="shell" [class.welcome]="isWelcomeScreen">
-    @if (!isWelcomeScreen || !editMode.isEditModeEnabled) {
     <header class="shell-header">
         @if (!isWelcomeScreen) {
         <nav class="shell-nav">
@@ -8,22 +7,19 @@
             <a routerLink="/characters" routerLinkActive="active">Characters</a>
         </nav>
         }
-        @if (!editMode.isEditModeEnabled) {
+        @if (!editMode.isEditModeToggleUnlocked()) {
         <form class="edit-unlock" (submit)="submitEditUnlock($event, editKeyword.value)">
-            <label for="edit-keyword">Edit keyword</label>
-            <input #editKeyword id="edit-keyword" type="password" autocomplete="off"
-                (input)="editKeywordInvalid = false" />
-            <button class="btn subtle" type="submit">Unlock</button>
-            @if (editKeywordInvalid) {
-            <span class="edit-unlock-error" role="alert">Incorrect keyword</span>
-            }
+            <input #editKeyword type="password" autocomplete="off" (input)="editKeywordInvalid = false" />
         </form>
+        } @else {
+        <label class="edit-mode-toggle">
+            <input type="checkbox" [checked]="editMode.isEditModeEnabled()" (change)="toggleEditMode()" />
+        </label>
         }
-        @if (editMode.isEditModeEnabled && !isWelcomeScreen) {
+        @if (editMode.isEditModeEnabled()) {
         <button class="btn subtle" (click)="export()">Export Project Files</button>
         }
     </header>
-    }
     <main class="shell-main">
         <router-outlet (activate)="onRouteActivate($event)" />
     </main>

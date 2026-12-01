@@ -2,7 +2,7 @@
     <div class="node-row">
         <span class="eyebrow">Collection</span>
         <span class="node-name">{{ collection.name }}</span>
-        @if (editMode.isEditModeEnabled) {
+        @if (editMode.isEditModeEnabled()) {
         <span class="node-actions">
             @if (isEditingThisNode()) {
             @if (rootIndex !== undefined) {
@@ -44,7 +44,7 @@
         <li class="chapter-row">
             <span class="chapter-title">{{ chapter.title }}</span>
             <span class="chapter-actions">
-                @if (isEditingThisNode()) {
+                @if (editMode.isEditModeEnabled() && isEditingThisNode()) {
                 <button class="btn subtle" (click)="moveChapterUp(i)" [disabled]="i === 0">
                     <app-icon icon="arrowUp"></app-icon>
                 </button>
@@ -66,7 +66,7 @@
     <ul class="children">
         @for (child of children; track child.id; let i = $index) {
         <li class="child-row">
-            @if (isEditingThisNode()) {
+            @if (editMode.isEditModeEnabled() && isEditingThisNode()) {
             <span class="child-actions">
                 <button class="btn subtle" (click)="moveSubCollectionUp(i)" [disabled]="i === 0">
                     <app-icon icon="arrowUp"></app-icon>

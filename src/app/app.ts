@@ -26,11 +26,11 @@ export class App {
     private readonly store: StoryDataService,
     readonly editMode: EditModeService,
     private readonly backgroundMusic: BackgroundMusicService,
-    router: Router,
+    private readonly router: Router,
   ) {
-    router.events.pipe(takeUntilDestroyed()).subscribe((event) => {
+    this.router.events.pipe(takeUntilDestroyed()).subscribe((event) => {
       if (event instanceof NavigationEnd) {
-        let activatedRoute = router.routerState.snapshot.root;
+        let activatedRoute = this.router.routerState.snapshot.root;
         while (activatedRoute.firstChild) {
           activatedRoute = activatedRoute.firstChild;
         }
@@ -42,7 +42,14 @@ export class App {
 
   submitEditUnlock(event: Event, keyword: string): void {
     event.preventDefault();
-    this.editKeywordInvalid = !this.editMode.enableWithKeyword(keyword);
+    this.editKeywordInvalid = !this.editMode.unlockEditModeToggle(keyword);
+  }
+
+  toggleEditMode(): void {
+    this.editMode.toggleEditMode();
+    if (!this.editMode.isEditModeEnabled() && this.router.url.includes('/edit')) {
+      void this.router.navigate(['/chapters']);
+    }
   }
 
   onRouteActivate(component: unknown): void {

@@ -4,7 +4,7 @@
             <span class="eyebrow">Library</span>
             <h1>Chapters</h1>
         </div>
-        @if (editMode.isEditModeEnabled) {
+        @if (editMode.isEditModeEnabled()) {
         <button class="btn primary" (click)="addOrphanChapter()">
             <app-icon icon="add"></app-icon>
             &nbsp;
@@ -27,7 +27,7 @@
                 <span class="badge">Orphaned</span>
                 <span class="chapter-title">{{ chapter.title }}</span>
                 <span class="chapter-actions">
-                    @if (editMode.isEditModeEnabled) {
+                    @if (editMode.isEditModeEnabled()) {
                     <a class="btn subtle" [routerLink]="['/chapters', chapter.id, 'edit']">
                         <app-icon icon="edit"></app-icon>
                     </a>
@@ -53,7 +53,7 @@
                 <span class="chapter-collections">{{ paths }}</span>
                 }
                 <span class="chapter-actions">
-                    @if (editMode.isEditModeEnabled) {
+                    @if (editMode.isEditModeEnabled()) {
                     <a class="btn subtle" [routerLink]="['/chapters', chapter.id, 'edit']">
                         <app-icon icon="edit"></app-icon>
                     </a>

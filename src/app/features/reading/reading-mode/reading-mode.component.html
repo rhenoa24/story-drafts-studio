@@ -5,7 +5,7 @@
             <a class="btn subtle" routerLink="/collections">
                 <app-icon icon="arrowLeft"></app-icon>
             </a>
-            @if (editMode.isEditModeEnabled) {
+            @if (editMode.isEditModeEnabled()) {
             <a class="btn subtle" [routerLink]="['/chapters', chapter.id, 'edit']">
                 <app-icon icon="edit"></app-icon>
             </a>

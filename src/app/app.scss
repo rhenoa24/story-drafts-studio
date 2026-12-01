@@ -50,9 +50,14 @@
   display: flex;
   align-items: center;
   gap: 8px;
+  opacity: 0;
+  transition: opacity 0.1s;
+
+  &:hover {
+    opacity: 1;
+  }
 }
 
-.edit-unlock label,
 .edit-unlock-error {
   font-family: var(--font-mono);
   font-size: 12px;
@@ -64,6 +69,28 @@
 
 .edit-unlock-error {
   color: #ff8c8c;
+}
+
+.edit-mode-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.1s;
+
+  &:hover {
+    opacity: 1;
+  }
+}
+
+.edit-mode-toggle input[type='checkbox'] {
+  width: 18px;
+  min-height: 18px;
+  padding: 0;
+  accent-color: var(--scene);
 }
 
 .shell-main {
