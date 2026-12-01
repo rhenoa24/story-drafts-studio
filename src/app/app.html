@@ -1,8 +1,9 @@
-<div class="shell">
+<div class="shell" [class.welcome]="isWelcomeScreen">
+    @if (!isWelcomeScreen) {
     <header class="shell-header">
 
         <nav class="shell-nav">
-            <a routerLink="/" routerLinkActive="active">Collections</a>
+            <a routerLink="/collections" routerLinkActive="active">Collections</a>
             <a routerLink="/chapters" routerLinkActive="active">Chapters</a>
             <a routerLink="/characters" routerLinkActive="active">Characters</a>
         </nav>
@@ -10,7 +11,8 @@
         <button class="btn subtle" (click)="export()">Export Project Files</button>
         }
     </header>
+    }
     <main class="shell-main">
-        <router-outlet />
+        <router-outlet (activate)="onRouteActivate($event)" />
     </main>
 </div>

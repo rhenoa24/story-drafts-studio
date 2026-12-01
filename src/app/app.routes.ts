@@ -6,11 +6,16 @@ import { CharacterManagerComponent } from './features/characters/character-manag
 import { ChapterEditorComponent } from './features/chapters/chapter-editor/chapter-editor.component';
 import { ChapterListComponent } from './features/chapters/chapter-list/chapter-list.component';
 import { ReadingModeComponent } from './features/reading/reading-mode/reading-mode.component';
+import { WelcomeScreenComponent } from './features/welcome/welcome-screen/welcome-screen.component';
 
 export const routes: Routes = [
   {
     path: '',
     pathMatch: 'full',
+    component: WelcomeScreenComponent,
+  },
+  {
+    path: 'collections',
     component: CollectionListComponent,
   },
   {

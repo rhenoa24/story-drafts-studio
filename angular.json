@@ -30,7 +30,11 @@
                 "input": "public"
               }
             ],
-            "styles": [ "src/styles.scss" ]
+            "styles": [
+              "src/styles.scss",
+              "src/app/shared/flairs/animations.scss",
+              "src/app/shared/flairs/buttons.scss"
+            ]
           },
           "configurations": {
             "production": {

@@ -43,3 +43,9 @@
   overflow: auto;
   max-height: calc(100vh - 64px);
 }
+
+.shell.welcome .shell-main {
+  min-height: 100vh;
+  max-height: 100vh;
+  overflow: hidden;
+}
