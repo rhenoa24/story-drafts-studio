@@ -44,42 +44,55 @@
   "information": [
     {
       "label": "Gender",
-      "value": ""
+      "value": "Male"
     },
     {
       "label": "Race",
-      "value": ""
+      "value": "Daemonkin"
     },
     {
       "label": "Hometown",
-      "value": ""
+      "value": "Kingdom of Regalia"
     },
     {
       "label": "Affiliation",
-      "value": ""
+      "value": "Knights of the Round"
     },
     {
-      "label": "Role",
-      "value": ""
+      "label": "Occupation",
+      "value": "Crown Advisor, Mentor, Bodyguard, Commander"
     }
   ],
-  "relationships": [],
+  "relationships": [
+    {
+      "characterId": "char-woy6gi2",
+      "type": "Royal Duty and Closest Friend"
+    },
+    {
+      "characterId": "char-1spqxcx",
+      "type": "Missing Twin"
+    }
+  ],
   "battle": [
     {
       "label": "Clan Deity",
-      "value": ""
+      "value": "???"
     },
     {
       "label": "Affinity",
-      "value": ""
+      "value": "Physical Amplification"
     },
     {
       "label": "Weapon",
-      "value": ""
+      "value": "Dual Blades"
     },
     {
       "label": "Class",
-      "value": ""
+      "value": "Rouge"
+    },
+    {
+      "label": "Occupation",
+      "value": "Melee DPS / Tank"
     }
   ],
   "concept": [],

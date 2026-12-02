@@ -37,42 +37,46 @@
   "information": [
     {
       "label": "Gender",
-      "value": ""
+      "value": "Female"
     },
     {
       "label": "Race",
-      "value": ""
+      "value": "Levinkin"
     },
     {
       "label": "Hometown",
-      "value": ""
+      "value": "Navitas Central City"
     },
     {
       "label": "Affiliation",
-      "value": ""
+      "value": "Knights of the Round"
     },
     {
-      "label": "Role",
-      "value": ""
+      "label": "Occupation",
+      "value": "Scout"
     }
   ],
   "relationships": [],
   "battle": [
     {
       "label": "Clan Deity",
-      "value": ""
+      "value": "Ramuh"
     },
     {
       "label": "Affinity",
-      "value": ""
+      "value": "Lightning"
     },
     {
       "label": "Weapon",
-      "value": ""
+      "value": "Magicite Pistols"
     },
     {
       "label": "Class",
-      "value": ""
+      "value": "Machinist"
+    },
+    {
+      "label": "Occupation",
+      "value": "Ranged DPS"
     }
   ],
   "concept": [],
