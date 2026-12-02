@@ -1,0 +1,67 @@
+{
+  "profilePhoto": "saburo.jpg",
+  "colorSheet": [
+    {
+      "name": "Hair",
+      "colors": []
+    },
+    {
+      "name": "Eyes",
+      "colors": []
+    },
+    {
+      "name": "Attire",
+      "colors": []
+    },
+    {
+      "name": "Skin Tone",
+      "colors": []
+    }
+  ],
+  "information": [
+    {
+      "label": "Gender",
+      "value": ""
+    },
+    {
+      "label": "Race",
+      "value": ""
+    },
+    {
+      "label": "Hometown",
+      "value": ""
+    },
+    {
+      "label": "Affiliation",
+      "value": ""
+    },
+    {
+      "label": "Role",
+      "value": ""
+    }
+  ],
+  "relationships": [],
+  "battle": [
+    {
+      "label": "Clan Deity",
+      "value": ""
+    },
+    {
+      "label": "Affinity",
+      "value": ""
+    },
+    {
+      "label": "Weapon",
+      "value": ""
+    },
+    {
+      "label": "Class",
+      "value": ""
+    }
+  ],
+  "concept": [],
+  "id": "char-fgccntj",
+  "name": "Saburo",
+  "description": "Champion of Odin",
+  "nameplateColor": "#f7b869"
+}

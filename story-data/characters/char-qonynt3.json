@@ -1,9 +1,5 @@
 {
-  "id": "char-qonynt3",
-  "name": "----",
-  "description": "From a far-off memory, a ghost which haunts Gladius' heart...",
-  "nameplateColor": "#B67B24",
-  "profilePhoto": "",
+  "profilePhoto": "noir.jpg",
   "colorSheet": [
     {
       "name": "Hair",
@@ -63,5 +59,9 @@
       "value": ""
     }
   ],
-  "concept": []
+  "concept": [],
+  "id": "char-qonynt3",
+  "name": "Noir",
+  "description": "From a far-off memory, a ghost which haunts Gladius' heart...",
+  "nameplateColor": "#f18e00"
 }

@@ -1,8 +1,4 @@
 {
-  "id": "char-su5l4wq",
-  "name": "Guardian Arcadia",
-  "description": "",
-  "nameplateColor": "#009AB2",
   "profilePhoto": "",
   "colorSheet": [
     {
@@ -63,5 +59,9 @@
       "value": ""
     }
   ],
-  "concept": []
+  "concept": [],
+  "id": "char-su5l4wq",
+  "name": "Guardian Arcadia",
+  "description": "",
+  "nameplateColor": "#1be3e3"
 }
