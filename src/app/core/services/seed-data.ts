@@ -13,7 +13,7 @@ export const SEED_CHARACTERS: Character[] = [
       value: '',
     })),
     relationships: [],
-    battle: ['Clan Deity', 'Affinity', 'Weapon'].map((label) => ({ label, value: '' })),
+    battle: ['Clan Deity', 'Affinity', 'Weapon', 'Class'].map((label) => ({ label, value: '' })),
     concept: [],
   },
   {
@@ -28,7 +28,7 @@ export const SEED_CHARACTERS: Character[] = [
       value: '',
     })),
     relationships: [],
-    battle: ['Clan Deity', 'Affinity', 'Weapon'].map((label) => ({ label, value: '' })),
+    battle: ['Clan Deity', 'Affinity', 'Weapon', 'Class'].map((label) => ({ label, value: '' })),
     concept: [],
   },
 ];

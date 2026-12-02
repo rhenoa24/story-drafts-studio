@@ -219,7 +219,7 @@ Their JSON files support:
 
 - Name, description, nameplate color, and a profile photo filename from `public/images/profile/`
 - Any number of named color-sheet categories, each with multiple hex colors
-- Repeatable information and battle fields, including gender, race, hometown, affiliation, role, clan deity, affinity, and weapon
+- Repeatable information and battle fields, including gender, race, hometown, affiliation, role, clan deity, affinity, weapon, and class
 - Relationships that link to another character by ID and include a relationship type
 - Multiple rich-text concept sections
 

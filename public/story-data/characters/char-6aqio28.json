@@ -5,23 +5,63 @@
   "nameplateColor": "#007E7A",
   "profilePhoto": "",
   "colorSheet": [
-    { "name": "Hair", "colors": [] },
-    { "name": "Eyes", "colors": [] },
-    { "name": "Attire", "colors": [] },
-    { "name": "Skin Tone", "colors": [] }
+    {
+      "name": "Hair",
+      "colors": []
+    },
+    {
+      "name": "Eyes",
+      "colors": []
+    },
+    {
+      "name": "Attire",
+      "colors": []
+    },
+    {
+      "name": "Skin Tone",
+      "colors": []
+    }
   ],
   "information": [
-    { "label": "Gender", "value": "" },
-    { "label": "Race", "value": "" },
-    { "label": "Hometown", "value": "" },
-    { "label": "Affiliation", "value": "" },
-    { "label": "Role", "value": "" }
+    {
+      "label": "Gender",
+      "value": ""
+    },
+    {
+      "label": "Race",
+      "value": ""
+    },
+    {
+      "label": "Hometown",
+      "value": ""
+    },
+    {
+      "label": "Affiliation",
+      "value": ""
+    },
+    {
+      "label": "Role",
+      "value": ""
+    }
   ],
   "relationships": [],
   "battle": [
-    { "label": "Clan Deity", "value": "" },
-    { "label": "Affinity", "value": "" },
-    { "label": "Weapon", "value": "" }
+    {
+      "label": "Clan Deity",
+      "value": ""
+    },
+    {
+      "label": "Affinity",
+      "value": ""
+    },
+    {
+      "label": "Weapon",
+      "value": ""
+    },
+    {
+      "label": "Class",
+      "value": ""
+    }
   ],
   "concept": []
 }

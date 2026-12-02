@@ -38,7 +38,7 @@ function emptyCharacterProfile(): Pick<
       value: '',
     })),
     relationships: [],
-    battle: ['Clan Deity', 'Affinity', 'Weapon'].map((label) => ({ label, value: '' })),
+    battle: ['Clan Deity', 'Affinity', 'Weapon', 'Class'].map((label) => ({ label, value: '' })),
     concept: [],
   };
 }
