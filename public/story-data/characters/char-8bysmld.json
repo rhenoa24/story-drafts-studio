@@ -53,10 +53,15 @@
     },
     {
       "label": "Occupation",
-      "value": "Scout"
+      "value": "Engineer"
     }
   ],
-  "relationships": [],
+  "relationships": [
+    {
+      "characterId": "char-fgccntj",
+      "type": "Combat Partner"
+    }
+  ],
   "battle": [
     {
       "label": "Clan Deity",
@@ -75,7 +80,7 @@
       "value": "Machinist"
     },
     {
-      "label": "Occupation",
+      "label": "Role",
       "value": "Ranged DPS"
     }
   ],

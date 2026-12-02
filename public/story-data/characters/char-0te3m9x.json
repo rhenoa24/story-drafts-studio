@@ -61,7 +61,7 @@
     },
     {
       "label": "Occupation",
-      "value": "Vice Captain"
+      "value": "Vice Captain / Fisher"
     }
   ],
   "relationships": [
@@ -88,7 +88,7 @@
       "value": "Dragoon"
     },
     {
-      "label": "Occupation",
+      "label": "Role",
       "value": "Melee DPS"
     }
   ],

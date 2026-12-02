@@ -177,6 +177,17 @@ export class CharacterProfileComponent {
     this.updateCharacter(character.id, { [collection]: fields });
   }
 
+  moveField(
+    character: Character,
+    collection: FieldCollection,
+    index: number,
+    offset: -1 | 1,
+  ): void {
+    this.updateCharacter(character.id, {
+      [collection]: this.moveItem(character[collection], index, offset),
+    });
+  }
+
   removeField(character: Character, collection: FieldCollection, index: number): void {
     this.updateCharacter(character.id, {
       [collection]: character[collection].filter((_, itemIndex) => itemIndex !== index),
@@ -205,6 +216,12 @@ export class CharacterProfileComponent {
     });
   }
 
+  moveRelationship(character: Character, index: number, offset: -1 | 1): void {
+    this.updateCharacter(character.id, {
+      relationships: this.moveItem(character.relationships, index, offset),
+    });
+  }
+
   addConcept(character: Character): void {
     this.updateCharacter(character.id, {
       concept: [...character.concept, { heading: 'New section', markdown: '' }],
@@ -225,5 +242,22 @@ export class CharacterProfileComponent {
     this.updateCharacter(character.id, {
       concept: character.concept.filter((_, itemIndex) => itemIndex !== index),
     });
+  }
+
+  moveConcept(character: Character, index: number, offset: -1 | 1): void {
+    this.updateCharacter(character.id, {
+      concept: this.moveItem(character.concept, index, offset),
+    });
+  }
+
+  private moveItem<T>(items: readonly T[], index: number, offset: -1 | 1): T[] {
+    const target = index + offset;
+    if (!Number.isInteger(index) || index < 0 || target < 0 || target >= items.length) {
+      return [...items];
+    }
+
+    const reordered = [...items];
+    [reordered[index], reordered[target]] = [reordered[target], reordered[index]];
+    return reordered;
   }
 }

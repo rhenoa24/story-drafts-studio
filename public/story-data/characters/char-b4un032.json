@@ -35,42 +35,55 @@
   "information": [
     {
       "label": "Gender",
-      "value": ""
+      "value": "Female"
     },
     {
       "label": "Race",
-      "value": ""
+      "value": "Wolf Fauna"
     },
     {
       "label": "Hometown",
-      "value": ""
+      "value": "Frigid Cove"
     },
     {
       "label": "Affiliation",
-      "value": ""
+      "value": "Knights of the Round"
     },
     {
       "label": "Occupation",
-      "value": ""
+      "value": "Assistant / Hunter"
     }
   ],
-  "relationships": [],
+  "relationships": [
+    {
+      "characterId": "char-v60h7cx",
+      "type": "Parent?"
+    },
+    {
+      "characterId": "char-2a5gzj4",
+      "type": "Half-sibling?"
+    }
+  ],
   "battle": [
     {
       "label": "Clan Deity",
-      "value": ""
+      "value": "Fenrir"
     },
     {
       "label": "Affinity",
-      "value": ""
+      "value": "Ice"
     },
     {
       "label": "Weapon",
-      "value": ""
+      "value": "Staff"
     },
     {
       "label": "Class",
-      "value": ""
+      "value": "Conjurer"
+    },
+    {
+      "label": "Role",
+      "value": "Support / Ranged DPS"
     }
   ],
   "concept": [],

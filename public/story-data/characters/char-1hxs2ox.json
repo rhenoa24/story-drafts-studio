@@ -31,42 +31,55 @@
   "information": [
     {
       "label": "Gender",
-      "value": ""
+      "value": "Appears Masculine"
     },
     {
       "label": "Race",
-      "value": ""
+      "value": "Automata"
     },
     {
       "label": "Hometown",
-      "value": ""
+      "value": "???"
     },
     {
       "label": "Affiliation",
-      "value": ""
+      "value": "Knights of the Round"
     },
     {
       "label": "Occupation",
-      "value": ""
+      "value": "Assistant / Leatherworker"
     }
   ],
-  "relationships": [],
+  "relationships": [
+    {
+      "characterId": "char-lkucj6t",
+      "type": "Older Pair"
+    },
+    {
+      "characterId": "char-qdvnag8",
+      "type": "Master"
+    }
+  ],
   "battle": [
     {
-      "label": "Clan Deity",
-      "value": ""
+      "label": "Guardian Deity",
+      "value": "???"
     },
     {
       "label": "Affinity",
-      "value": ""
+      "value": "Light"
     },
     {
       "label": "Weapon",
-      "value": ""
+      "value": "Greatshield"
     },
     {
       "label": "Class",
-      "value": ""
+      "value": "Sage"
+    },
+    {
+      "label": "Role",
+      "value": "Support"
     }
   ],
   "concept": [],

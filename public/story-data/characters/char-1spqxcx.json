@@ -51,10 +51,23 @@
     },
     {
       "label": "Occupation",
-      "value": "Scout"
+      "value": "Scout / Miner"
     }
   ],
-  "relationships": [],
+  "relationships": [
+    {
+      "characterId": "char-4p7wnjx",
+      "type": "Confidant"
+    },
+    {
+      "characterId": "char-6aqio28",
+      "type": "???"
+    },
+    {
+      "characterId": "char-woy6gi2",
+      "type": "Good Friends"
+    }
+  ],
   "battle": [
     {
       "label": "Clan Deity",
@@ -73,7 +86,7 @@
       "value": "Thaumaturge"
     },
     {
-      "label": "Occupation",
+      "label": "Role",
       "value": "Ranged DPS"
     }
   ],

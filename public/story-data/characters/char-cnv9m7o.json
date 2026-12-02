@@ -61,7 +61,7 @@
     },
     {
       "label": "Occupation",
-      "value": "Captain"
+      "value": "Captain / Culinarian"
     }
   ],
   "relationships": [
@@ -88,7 +88,7 @@
       "value": "Warrior"
     },
     {
-      "label": "Occupation",
+      "label": "Role",
       "value": "Tank"
     }
   ],

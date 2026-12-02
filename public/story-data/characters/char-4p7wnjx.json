@@ -48,7 +48,16 @@
       "value": "Crystalbearer"
     }
   ],
-  "relationships": [],
+  "relationships": [
+    {
+      "characterId": "char-1spqxcx",
+      "type": "Love Interest"
+    },
+    {
+      "characterId": "char-6aqio28",
+      "type": "Confidant"
+    }
+  ],
   "battle": [
     {
       "label": "Clan Deity",
@@ -67,7 +76,7 @@
       "value": "Archer / Conjurer"
     },
     {
-      "label": "Occupation",
+      "label": "Role",
       "value": "Ranged DPS / Support"
     }
   ],

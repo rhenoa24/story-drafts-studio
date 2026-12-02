@@ -34,42 +34,59 @@
   "information": [
     {
       "label": "Gender",
-      "value": ""
+      "value": "Male"
     },
     {
       "label": "Race",
-      "value": ""
+      "value": "Homunculus"
     },
     {
       "label": "Hometown",
-      "value": ""
+      "value": "???"
     },
     {
       "label": "Affiliation",
-      "value": ""
+      "value": "Knights of the Round"
     },
     {
       "label": "Occupation",
-      "value": ""
+      "value": "Alchemist"
     }
   ],
-  "relationships": [],
+  "relationships": [
+    {
+      "characterId": "char-lkucj6t",
+      "type": "Assistant"
+    },
+    {
+      "characterId": "char-1hxs2ox",
+      "type": "Assistant"
+    },
+    {
+      "characterId": "char-6aqio28",
+      "type": "Thesis"
+    }
+  ],
   "battle": [
     {
       "label": "Clan Deity",
-      "value": ""
+      "value": "???"
     },
     {
       "label": "Affinity",
-      "value": ""
+      "value": "Void"
     },
     {
       "label": "Weapon",
-      "value": ""
+      "value": "Scythe"
     },
     {
       "label": "Class",
-      "value": ""
+      "value": "Reaper"
+    },
+    {
+      "label": "Role",
+      "value": "Melee / Ranged DPS"
     }
   ],
   "concept": [],

@@ -35,42 +35,55 @@
   "information": [
     {
       "label": "Gender",
-      "value": ""
+      "value": "None"
     },
     {
       "label": "Race",
-      "value": ""
+      "value": "Dryad"
     },
     {
       "label": "Hometown",
-      "value": ""
+      "value": "Dragon's Den"
     },
     {
       "label": "Affiliation",
-      "value": ""
+      "value": "Knights of the Round"
     },
     {
       "label": "Occupation",
-      "value": ""
+      "value": "Botanist"
     }
   ],
-  "relationships": [],
+  "relationships": [
+    {
+      "characterId": "char-2a5gzj4",
+      "type": "Child?"
+    },
+    {
+      "characterId": "char-b4un032",
+      "type": "Child?"
+    }
+  ],
   "battle": [
     {
       "label": "Clan Deity",
-      "value": ""
+      "value": "Bahamut"
     },
     {
       "label": "Affinity",
-      "value": ""
+      "value": "Dragon"
     },
     {
       "label": "Weapon",
-      "value": ""
+      "value": "Grimoires"
     },
     {
       "label": "Class",
-      "value": ""
+      "value": "Scholar"
+    },
+    {
+      "label": "Role",
+      "value": "Ranged DPS"
     }
   ],
   "concept": [],

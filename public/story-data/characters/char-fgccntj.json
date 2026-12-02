@@ -51,7 +51,7 @@
     },
     {
       "label": "Occupation",
-      "value": "Scout"
+      "value": "Informant / Carpenter"
     }
   ],
   "relationships": [
@@ -78,7 +78,7 @@
       "value": "Samurai"
     },
     {
-      "label": "Occupation",
+      "label": "Role",
       "value": "Melee DPS"
     }
   ],

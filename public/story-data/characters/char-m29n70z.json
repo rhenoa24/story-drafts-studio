@@ -53,10 +53,15 @@
     },
     {
       "label": "Occupation",
-      "value": "Pilot"
+      "value": "Pilot / Goldsmith"
     }
   ],
-  "relationships": [],
+  "relationships": [
+    {
+      "characterId": "char-9ut7m43",
+      "type": "Combat Partner"
+    }
+  ],
   "battle": [
     {
       "label": "Guardian Deity",
@@ -73,6 +78,10 @@
     {
       "label": "Class",
       "value": "Astrologian"
+    },
+    {
+      "label": "Role",
+      "value": "Support"
     }
   ],
   "concept": [],
