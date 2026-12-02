@@ -1,3 +1,26 @@
+.spine {
+    display: flex;
+    align-items: center;
+    writing-mode: vertical-rl;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #fff;
+    padding: 12px 6px;
+    flex-shrink: 0;
+    text-decoration: none;
+}
+
+.spine-label {
+    display: block;
+    min-height: 0;
+    max-height: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
 .page {
     max-width: 820px;
     margin: 0 auto;

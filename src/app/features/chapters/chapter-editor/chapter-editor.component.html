@@ -69,7 +69,7 @@
         }
         @for (block of chapter.blocks; track block.id; let i = $index) {
         <li class="block-card" [attr.data-type]="block.type">
-            <div class="spine">{{ BLOCK_LABEL[block.type] }}</div>
+            <div class="spine"><span class="spine-label">{{ BLOCK_LABEL[block.type] }}</span></div>
             <div class="block-body">
                 <div class="block-toolbar">
                     <button class="btn subtle" [disabled]="i === 0" (click)="store.moveBlock(chapter.id, i, i - 1)">

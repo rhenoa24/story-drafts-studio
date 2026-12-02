@@ -1,84 +1,89 @@
 <li class="node">
+  <div class="spine">
+    <span class="spine-label">{{ collection.name }}</span>
+  </div>
+  <div class="node-content">
     <div class="node-row">
-        <span class="eyebrow">Collection</span>
-        <span class="node-name">{{ collection.name }}</span>
-        @if (editMode.isEditModeEnabled()) {
-        <span class="node-actions">
-            @if (isEditingThisNode()) {
-            @if (rootIndex !== undefined) {
-            <button class="btn subtle" (click)="moveRootCollectionUp()" [disabled]="rootIndex === 0">
-                <app-icon icon="arrowUp"></app-icon>
-            </button>
-            <button class="btn subtle" (click)="moveRootCollectionDown()"
-                [disabled]="rootIndex === rootCount - 1">
-                <app-icon icon="arrowDown"></app-icon>
-            </button>
-            }
-            <button class="btn subtle" (click)="rename()">
-                <app-icon icon="rename"></app-icon>
-            </button>
-            <button class="btn subtle" (click)="addSubCollection()">
-                <app-icon icon="addCollection"></app-icon>
-            </button>
-            <button class="btn subtle" (click)="addChapter()">
-                <app-icon icon="add"></app-icon>
-            </button>
-            <button class="btn danger" (click)="remove()">
-                <app-icon icon="delete"></app-icon>
-            </button>
-            }
-            <button class="btn subtle" (click)="toggleNodeEdit()">
-                @if (isEditingThisNode()) {
-                <app-icon icon="done"></app-icon>
-                } @else {
-                <app-icon icon="edit"></app-icon>
-                }
-            </button>
-        </span>
+
+      <span class="eyebrow">Collection</span>
+      <span class="node-name">{{ collection.name }}</span>
+      @if (editMode.isEditModeEnabled()) {
+      <span class="node-actions">
+        @if (isEditingThisNode()) {
+        @if (rootIndex !== undefined) {
+        <button class="btn subtle" (click)="moveRootCollectionUp()" [disabled]="rootIndex === 0">
+          <app-icon icon="arrowUp"></app-icon>
+        </button>
+        <button class="btn subtle" (click)="moveRootCollectionDown()" [disabled]="rootIndex === rootCount - 1">
+          <app-icon icon="arrowDown"></app-icon>
+        </button>
         }
+        <button class="btn subtle" (click)="rename()">
+          <app-icon icon="rename"></app-icon>
+        </button>
+        <button class="btn subtle" (click)="addSubCollection()">
+          <app-icon icon="addCollection"></app-icon>
+        </button>
+        <button class="btn subtle" (click)="addChapter()">
+          <app-icon icon="add"></app-icon>
+        </button>
+        <button class="btn danger" (click)="remove()">
+          <app-icon icon="delete"></app-icon>
+        </button>
+        }
+        <button class="btn subtle" (click)="toggleNodeEdit()">
+          @if (isEditingThisNode()) {
+          <app-icon icon="done"></app-icon>
+          } @else {
+          <app-icon icon="edit"></app-icon>
+          }
+        </button>
+      </span>
+      }
     </div>
 
     @if (chapters.length) {
     <ul class="chapters">
-        @for (chapter of chapters; track chapter.id; let i = $index) {
-        <li class="chapter-row">
-            <span class="chapter-title">{{ chapter.title }}</span>
-            <span class="chapter-actions">
-                @if (editMode.isEditModeEnabled() && isEditingThisNode()) {
-                <button class="btn subtle" (click)="moveChapterUp(i)" [disabled]="i === 0">
-                    <app-icon icon="arrowUp"></app-icon>
-                </button>
-                <button class="btn subtle" (click)="moveChapterDown(i)" [disabled]="i === chapters.length - 1">
-                    <app-icon icon="arrowDown"></app-icon>
-                </button>
-                <a class="btn subtle" [routerLink]="['/chapters', chapter.id, 'edit']">
-                    <app-icon icon="edit"></app-icon>
-                </a>
-                }
-                <a class="btn subtle" [routerLink]="['/read', chapter.id]" (click)="enableMusicForRead(chapter.id)">Read</a>
-            </span>
-        </li>
-        }
+      @for (chapter of chapters; track chapter.id; let i = $index) {
+      <li class="chapter-row">
+        <span class="chapter-title">{{ chapter.title }}</span>
+        <span class="chapter-actions">
+          @if (editMode.isEditModeEnabled() && isEditingThisNode()) {
+          <button class="btn subtle" (click)="moveChapterUp(i)" [disabled]="i === 0">
+            <app-icon icon="arrowUp"></app-icon>
+          </button>
+          <button class="btn subtle" (click)="moveChapterDown(i)" [disabled]="i === chapters.length - 1">
+            <app-icon icon="arrowDown"></app-icon>
+          </button>
+          <a class="btn subtle" [routerLink]="['/chapters', chapter.id, 'edit']">
+            <app-icon icon="edit"></app-icon>
+          </a>
+          }
+          <a class="btn subtle" [routerLink]="['/read', chapter.id]" (click)="enableMusicForRead(chapter.id)">Read</a>
+        </span>
+      </li>
+      }
     </ul>
     }
 
     @if (children.length) {
     <ul class="children">
-        @for (child of children; track child.id; let i = $index) {
-        <li class="child-row">
-            @if (editMode.isEditModeEnabled() && isEditingThisNode()) {
-            <span class="child-actions">
-                <button class="btn subtle" (click)="moveSubCollectionUp(i)" [disabled]="i === 0">
-                    <app-icon icon="arrowUp"></app-icon>
-                </button>
-                <button class="btn subtle" (click)="moveSubCollectionDown(i)" [disabled]="i === children.length - 1">
-                    <app-icon icon="arrowDown"></app-icon>
-                </button>
-            </span>
-            }
-            <app-collection-node [collection]="child" (changed)="changed.emit()" />
-        </li>
+      @for (child of children; track child.id; let i = $index) {
+      <li class="child-row">
+        @if (editMode.isEditModeEnabled() && isEditingThisNode()) {
+        <span class="child-actions">
+          <button class="btn subtle" (click)="moveSubCollectionUp(i)" [disabled]="i === 0">
+            <app-icon icon="arrowUp"></app-icon>
+          </button>
+          <button class="btn subtle" (click)="moveSubCollectionDown(i)" [disabled]="i === children.length - 1">
+            <app-icon icon="arrowDown"></app-icon>
+          </button>
+        </span>
         }
+        <app-collection-node [collection]="child" (changed)="changed.emit()" />
+      </li>
+      }
     </ul>
     }
+  </div>
 </li>

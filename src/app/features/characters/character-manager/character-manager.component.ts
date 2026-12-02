@@ -3,6 +3,7 @@ import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Character } from '../../../core/models';
 import { StoryDataService } from '../../../core/services/story-data.service';
+import { readableTextColor } from '../../../core/utils/color.util';
 import { EditModeService } from '../../../core/services/edit-mode.service';
 import { IconComponent } from '../../../shared/icon/icon.component';
 import { publicAssetUrl } from '../../../core/utils/public-asset-url.util';
@@ -31,6 +32,10 @@ export class CharacterManagerComponent {
   remove(character: Character): void {
     if (!confirm(`Delete "${character.name}"? This cannot be undone.`)) return;
     this.store.deleteCharacter(character.id);
+  }
+
+  nameplateTextColor(color: string): string {
+    return readableTextColor(color);
   }
 
   profilePhotoUrl(filename: string): string | null {

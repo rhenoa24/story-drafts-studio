@@ -162,18 +162,6 @@
   overflow: hidden;
 }
 
-.spine {
-  writing-mode: vertical-rl;
-  text-orientation: mixed;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #fff;
-  padding: 12px 6px;
-  flex-shrink: 0;
-}
-
 .block-card[data-type='scene'] .spine {
   background: var(--scene);
 }
