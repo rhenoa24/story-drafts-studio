@@ -1,4 +1,4 @@
-import { Character, Chapter, Collection } from '../models';
+import { Character, Chapter, Collection, DEFAULT_COLLECTION_SPINE_COLOR } from '../models';
 
 export const SEED_CHARACTERS: Character[] = [
   {
@@ -101,7 +101,25 @@ export const SEED_CHAPTERS: Chapter[] = [
 ];
 
 export const SEED_COLLECTIONS: Collection[] = [
-  { id: 'col-root', name: 'The Last Coastline (Story)', parentId: null, chapterIds: [] },
-  { id: 'col-main', name: 'Main Story', parentId: 'col-root', chapterIds: ['chap-1', 'chap-2'] },
-  { id: 'col-flashbacks', name: 'Flashbacks', parentId: 'col-root', chapterIds: [] },
+  {
+    id: 'col-root',
+    name: 'The Last Coastline (Story)',
+    spineColor: DEFAULT_COLLECTION_SPINE_COLOR,
+    parentId: null,
+    chapterIds: [],
+  },
+  {
+    id: 'col-main',
+    name: 'Main Story',
+    spineColor: DEFAULT_COLLECTION_SPINE_COLOR,
+    parentId: 'col-root',
+    chapterIds: ['chap-1', 'chap-2'],
+  },
+  {
+    id: 'col-flashbacks',
+    name: 'Flashbacks',
+    spineColor: DEFAULT_COLLECTION_SPINE_COLOR,
+    parentId: 'col-root',
+    chapterIds: [],
+  },
 ];

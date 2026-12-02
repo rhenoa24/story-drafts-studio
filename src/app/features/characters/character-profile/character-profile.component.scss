@@ -55,19 +55,12 @@ h1 {
   font-weight: 700;
 }
 
-.photo-input,
-.nameplate-input {
+.photo-input {
   display: flex;
   align-items: center;
   gap: 12px;
   font-size: 13px;
   color: var(--ink-soft);
-}
-
-.nameplate-input input {
-  width: 48px;
-  height: 36px;
-  padding: 2px;
 }
 
 .profile-hero textarea {
@@ -137,22 +130,9 @@ h1 {
   gap: 6px;
 }
 
-.color-item input[type='color'] {
-  width: 34px;
-  height: 34px;
-  padding: 2px;
-}
-
 .color-item code {
-  font-family: var(--font-mono);
+  font-family: var(--font-markdown);
   font-size: 12px;
-}
-
-.read-swatch {
-  width: 30px;
-  height: 30px;
-  border: 1px solid var(--rule);
-  border-radius: 50%;
 }
 
 .read-category h3 {
@@ -214,11 +194,11 @@ h1 {
   overflow-wrap: anywhere;
 }
 
-:host ::ng-deep .concept-content > :first-child {
+:host ::ng-deep .concept-content> :first-child {
   margin-top: 0;
 }
 
-:host ::ng-deep .concept-content > :last-child {
+:host ::ng-deep .concept-content> :last-child {
   margin-bottom: 0;
 }
 

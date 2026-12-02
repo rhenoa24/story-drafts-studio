@@ -1,0 +1,28 @@
+:host {
+  display: inline-flex;
+}
+
+.copyable-color-swatch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  font-family: var(--font-markdown);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.copyable-color-swatch.with-hex {
+  width: auto;
+  padding-inline: 10px;
+  border-radius: var(--radius);
+}
+
+.copyable-color-swatch:focus-visible {
+  outline: 2px solid var(--scene);
+  outline-offset: 2px;
+}

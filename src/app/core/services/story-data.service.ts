@@ -1,7 +1,15 @@
 import { DOCUMENT } from '@angular/common';
 import { Injectable, computed, inject, signal } from '@angular/core';
 import JSZip from 'jszip';
-import { Block, BlockType, Chapter, Character, Collection, createEmptyBlock } from '../models';
+import {
+  Block,
+  BlockType,
+  Chapter,
+  Character,
+  Collection,
+  createEmptyBlock,
+  DEFAULT_COLLECTION_SPINE_COLOR,
+} from '../models';
 import { SEED_CHAPTERS, SEED_CHARACTERS, SEED_COLLECTIONS } from './seed-data';
 import { legacyHtmlToMarkdown } from '../utils/legacy-html-to-markdown.util';
 
@@ -118,7 +126,12 @@ export class StoryDataService {
   }
 
   private applyState(state: StoredState): void {
-    this._collections.set(state.collections ?? []);
+    this._collections.set(
+      (state.collections ?? []).map((collection) => ({
+        ...collection,
+        spineColor: collection.spineColor ?? DEFAULT_COLLECTION_SPINE_COLOR,
+      })),
+    );
     this._chapters.set(
       (state.chapters ?? []).map((chapter) => ({
         ...chapter,
@@ -219,7 +232,13 @@ export class StoryDataService {
   // ---------- collections ----------
 
   addCollection(name: string, parentId: string | null): Collection {
-    const collection: Collection = { id: newId('col'), name, parentId, chapterIds: [] };
+    const collection: Collection = {
+      id: newId('col'),
+      name,
+      spineColor: DEFAULT_COLLECTION_SPINE_COLOR,
+      parentId,
+      chapterIds: [],
+    };
     this._collections.update((all) => [...all, collection]);
     this.persist();
     return collection;
@@ -227,6 +246,13 @@ export class StoryDataService {
 
   renameCollection(id: string, name: string): void {
     this._collections.update((all) => all.map((c) => (c.id === id ? { ...c, name } : c)));
+    this.persist();
+  }
+
+  setCollectionSpineColor(id: string, spineColor: string): void {
+    this._collections.update((all) =>
+      all.map((collection) => (collection.id === id ? { ...collection, spineColor } : collection)),
+    );
     this.persist();
   }
 

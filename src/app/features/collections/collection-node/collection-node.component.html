@@ -1,5 +1,6 @@
 <li class="node">
-  <div class="spine">
+  <div class="spine" [style.backgroundColor]="collection.spineColor"
+    [style.color]="spineTextColor(collection.spineColor)">
     <span class="spine-label">{{ collection.name }}</span>
   </div>
   <div class="node-content">
@@ -10,6 +11,10 @@
       @if (editMode.isEditModeEnabled()) {
       <span class="node-actions">
         @if (isEditingThisNode()) {
+        <label class="color-picker btn subtle" title="Spine color" [style.backgroundColor]="collection.spineColor">
+          <input type="color" [attr.aria-label]="'Spine color for ' + collection.name" [value]="collection.spineColor"
+            (input)="updateSpineColor($event)" />
+        </label>
         @if (rootIndex !== undefined) {
         <button class="btn subtle" (click)="moveRootCollectionUp()" [disabled]="rootIndex === 0">
           <app-icon icon="arrowUp"></app-icon>

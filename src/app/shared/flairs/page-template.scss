@@ -75,6 +75,9 @@ h1 {
 .color-picker {
     position: relative;
     cursor: pointer;
+    width: 50px;
+    height: 34px;
+    overflow: hidden;
 }
 
 .color-picker input[type='color'] {
@@ -84,13 +87,6 @@ h1 {
     height: 100%;
     opacity: 0;
     cursor: pointer;
-}
-
-.color-swatch {
-    width: 16px;
-    height: 16px;
-    border: 1px solid var(--rule);
-    border-radius: 50%;
 }
 
 .fields {
@@ -114,6 +110,7 @@ h1 {
     padding: 10px 14px;
     border-bottom: 1px dashed var(--rule);
     flex-wrap: wrap;
+    min-height: 40px;
 
     &:last-child {
         border-bottom: none;

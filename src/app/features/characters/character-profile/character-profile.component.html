@@ -23,22 +23,26 @@
       @if (isEditing()) {
       <input class="name-input" aria-label="Character name" [ngModel]="character.name"
         (ngModelChange)="updateCharacter(character.id, { name: $event })" />
-      <label class="photo-input">
-        <span>Profile photo filename</span>
-        <input type="text" placeholder="portrait.png" [ngModel]="character.profilePhoto"
-          (ngModelChange)="updateCharacter(character.id, { profilePhoto: $event })" />
-      </label>
-      <label class="nameplate-input">
-        <span>Nameplate color</span>
-        <input type="color" [ngModel]="character.nameplateColor"
-          (ngModelChange)="updateCharacter(character.id, { nameplateColor: $event })" />
-      </label>
+      <div class="toolbar-actions">
+        <label class="photo-input">
+          <span>Display Image</span>
+          <input type="text" placeholder="portrait.png" [ngModel]="character.profilePhoto"
+            (ngModelChange)="updateCharacter(character.id, { profilePhoto: $event })" />
+        </label>
+        <label class="color-picker btn subtle" title="Nameplate color"
+          [style.backgroundColor]="character.nameplateColor">
+          <input type="color" aria-label="Nameplate color" [ngModel]="character.nameplateColor"
+            (ngModelChange)="updateCharacter(character.id, { nameplateColor: $event })" />
+        </label>
+        <code>{{ character.nameplateColor }}</code>
+      </div>
       <textarea rows="3" aria-label="Character description" placeholder="Character description"
         [ngModel]="character.description"
         (ngModelChange)="updateCharacter(character.id, { description: $event })"></textarea>
       } @else {
       <span class="eyebrow">Character profile</span>
       <h1>{{ character.name }}</h1>
+      <app-copyable-color-swatch [color]="character.nameplateColor" [showHex]="true" />
       @if (character.description.trim()) {
       <p class="description">{{ character.description }}</p>
       }
@@ -65,8 +69,10 @@
         <div class="swatches">
           @for (color of category.colors; track $index; let colorIndex = $index) {
           <div class="color-item">
-            <input type="color" [attr.aria-label]="category.name + ' color'" [ngModel]="color"
-              (ngModelChange)="updateColor(character, categoryIndex, colorIndex, $event)" />
+            <label class="color-picker btn subtle" [title]="category.name + ' color'" [style.backgroundColor]="color">
+              <input type="color" [attr.aria-label]="category.name + ' color'" [ngModel]="color"
+                (ngModelChange)="updateColor(character, categoryIndex, colorIndex, $event)" />
+            </label>
             <code>{{ color }}</code>
             <button class="btn danger icon-only" type="button" aria-label="Delete color"
               (click)="removeColor(character, categoryIndex, colorIndex)">
@@ -94,7 +100,7 @@
         }
         <div class="swatches">
           @for (color of category.colors; track $index) {
-          <span class="read-swatch" [style.backgroundColor]="color" [title]="color"></span>
+          <app-copyable-color-swatch [color]="color" />
           }
         </div>
       </div>

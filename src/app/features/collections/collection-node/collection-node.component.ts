@@ -4,6 +4,7 @@ import { Collection, Chapter } from '../../../core/models';
 import { StoryDataService } from '../../../core/services/story-data.service';
 import { BackgroundMusicService } from '../../../core/services/background-music.service';
 import { EditModeService } from '../../../core/services/edit-mode.service';
+import { readableTextColor } from '../../../core/utils/color.util';
 import { IconComponent } from '../../../shared/icon/icon.component';
 
 @Component({
@@ -57,6 +58,16 @@ export class CollectionNodeComponent {
 
   toggleNodeEdit(): void {
     this._isEditingThisNode.update((editing) => !editing);
+  }
+
+  updateSpineColor(event: Event): void {
+    const spineColor = (event.currentTarget as HTMLInputElement).value;
+    this.store.setCollectionSpineColor(this.collection.id, spineColor);
+    this.changed.emit();
+  }
+
+  spineTextColor(color: string): string {
+    return readableTextColor(color);
   }
 
   get chapters(): Chapter[] {

@@ -1,0 +1,12 @@
+<button
+  type="button"
+  class="copyable-color-swatch"
+  [class.with-hex]="showHex"
+  [style.backgroundColor]="color"
+  [style.color]="textColor"
+  [attr.aria-label]="'Copy color ' + color"
+  [title]="'Copy color ' + color"
+  (click)="copyColor()"
+>
+  @if (showHex) { {{ color }} }
+</button>

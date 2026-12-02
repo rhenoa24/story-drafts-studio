@@ -114,6 +114,7 @@ button {
     background 0.15s ease,
     color 0.15s ease;
   align-items: center;
+  height: 35px;
 
   &:hover {
     background: var(--ink);
@@ -155,7 +156,7 @@ select {
   background: var(--paper-raised);
   color: var(--ink);
   padding: 8px 10px;
-  min-height: 37px;
+  min-height: 35px;
 }
 
 input[type='text']:focus,
