@@ -2,5 +2,26 @@
   "id": "char-qonynt3",
   "name": "----",
   "description": "From a far-off memory, a ghost which haunts Gladius' heart...",
-  "nameplateColor": "#B67B24"
+  "nameplateColor": "#B67B24",
+  "profilePhoto": "",
+  "colorSheet": [
+    { "name": "Hair", "colors": [] },
+    { "name": "Eyes", "colors": [] },
+    { "name": "Attire", "colors": [] },
+    { "name": "Skin Tone", "colors": [] }
+  ],
+  "information": [
+    { "label": "Gender", "value": "" },
+    { "label": "Race", "value": "" },
+    { "label": "Hometown", "value": "" },
+    { "label": "Affiliation", "value": "" },
+    { "label": "Role", "value": "" }
+  ],
+  "relationships": [],
+  "battle": [
+    { "label": "Clan Deity", "value": "" },
+    { "label": "Affinity", "value": "" },
+    { "label": "Weapon", "value": "" }
+  ],
+  "concept": []
 }
