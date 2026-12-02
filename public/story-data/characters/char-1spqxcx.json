@@ -35,42 +35,46 @@
   "information": [
     {
       "label": "Gender",
-      "value": ""
+      "value": "Female"
     },
     {
       "label": "Race",
-      "value": ""
+      "value": "Daemonkin(?)"
     },
     {
       "label": "Hometown",
-      "value": ""
+      "value": "???"
     },
     {
       "label": "Affiliation",
-      "value": ""
+      "value": "Knights of the Round"
     },
     {
-      "label": "Role",
-      "value": ""
+      "label": "Occupation",
+      "value": "Scout"
     }
   ],
   "relationships": [],
   "battle": [
     {
       "label": "Clan Deity",
-      "value": ""
+      "value": "???"
     },
     {
       "label": "Affinity",
-      "value": ""
+      "value": "Magical Amplification"
     },
     {
       "label": "Weapon",
-      "value": ""
+      "value": "Tree Branches, Pebbles"
     },
     {
       "label": "Class",
-      "value": ""
+      "value": "Thaumaturge"
+    },
+    {
+      "label": "Occupation",
+      "value": "Ranged DPS"
     }
   ],
   "concept": [],

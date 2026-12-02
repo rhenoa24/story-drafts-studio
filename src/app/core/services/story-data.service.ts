@@ -43,12 +43,12 @@ function emptyCharacterProfile(): Pick<
   return {
     profilePhoto: '',
     colorSheet: ['Hair', 'Eyes', 'Attire', 'Skin Tone'].map((name) => ({ name, colors: [] })),
-    information: ['Gender', 'Race', 'Hometown', 'Affiliation', 'Role'].map((label) => ({
+    information: ['Gender', 'Race', 'Hometown', 'Affiliation', 'Occupation'].map((label) => ({
       label,
       value: '',
     })),
     relationships: [],
-    battle: ['Clan Deity', 'Affinity', 'Weapon', 'Class'].map((label) => ({ label, value: '' })),
+    battle: ['Clan Deity', 'Affinity', 'Weapon', 'Class', 'Role'].map((label) => ({ label, value: '' })),
     concept: [],
   };
 }

@@ -30,23 +30,23 @@
   "information": [
     {
       "label": "Gender",
-      "value": ""
+      "value": "Appears Feminine"
     },
     {
       "label": "Race",
-      "value": ""
+      "value": "Doll-like"
     },
     {
       "label": "Hometown",
-      "value": ""
+      "value": "???"
     },
     {
       "label": "Affiliation",
-      "value": ""
+      "value": "King's Glaives (?)"
     },
     {
-      "label": "Role",
-      "value": ""
+      "label": "Occupation",
+      "value": "Bookkeeper"
     }
   ],
   "relationships": [],

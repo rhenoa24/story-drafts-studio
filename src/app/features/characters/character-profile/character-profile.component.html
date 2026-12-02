@@ -6,7 +6,7 @@
     </a>
     <div class="toolbar-actions">
       @if (editMode.isEditModeEnabled()) {
-      <button class="btn subtle" type="button" [attr.aria-pressed]="isEditing()"
+      <button class="btn" type="button" [attr.aria-pressed]="isEditing()"
         [attr.aria-label]="isEditing() ? 'Switch to read mode' : 'Edit character profile'"
         [title]="isEditing() ? 'Read mode' : 'Edit profile'" (click)="toggleProfileEditing()">
         <app-icon [icon]="isEditing() ? 'done' : 'edit'"></app-icon>
@@ -160,19 +160,25 @@
       </div>
       }
       }
-      @for (relationship of character.relationships; track $index) {
-      @if (relatedCharacter(relationship.characterId); as related) {
+
+      @if (character.relationships.length) {
       <div class="fact relationship">
         <dt>Relationships</dt>
         <dd>
-          <a [routerLink]="['/characters', related.id]">{{ related.name }}</a>
-          @if (relationship.type.trim()) {
-          <span> — {{ relationship.type }}</span>
+          @for (relationship of character.relationships; track $index) {
+          @if (relatedCharacter(relationship.characterId); as related) {
+          <div>
+            <a [routerLink]="['/characters', related.id]">{{ related.name }}</a>
+            @if (relationship.type.trim()) {
+            &nbsp;<em class="subtle">({{ relationship.type }})</em>
+            }
+          </div>
+          }
           }
         </dd>
       </div>
       }
-      }
+
     </dl>
     }
   </section>

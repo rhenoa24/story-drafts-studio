@@ -29,42 +29,46 @@
   "information": [
     {
       "label": "Gender",
-      "value": ""
+      "value": "Male"
     },
     {
       "label": "Race",
-      "value": ""
+      "value": "Human(?)"
     },
     {
       "label": "Hometown",
-      "value": ""
+      "value": "???"
     },
     {
       "label": "Affiliation",
       "value": ""
     },
     {
-      "label": "Role",
-      "value": ""
+      "label": "Occupation",
+      "value": "Crystalbearer"
     }
   ],
   "relationships": [],
   "battle": [
     {
       "label": "Clan Deity",
-      "value": ""
+      "value": "???"
     },
     {
       "label": "Affinity",
-      "value": ""
+      "value": "Light"
     },
     {
       "label": "Weapon",
-      "value": ""
+      "value": "Bow / Staff"
     },
     {
       "label": "Class",
-      "value": ""
+      "value": "Archer / Conjurer"
+    },
+    {
+      "label": "Occupation",
+      "value": "Ranged DPS / Support"
     }
   ],
   "concept": [],

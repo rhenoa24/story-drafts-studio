@@ -34,19 +34,19 @@
     },
     {
       "label": "Race",
-      "value": ""
+      "value": "Human (+Thorkin)"
     },
     {
       "label": "Hometown",
-      "value": ""
+      "value": "Regalia"
     },
     {
       "label": "Affiliation",
       "value": ""
     },
     {
-      "label": "Role",
-      "value": ""
+      "label": "Occupation",
+      "value": "Crown Prince"
     }
   ],
   "relationships": [],
@@ -57,15 +57,19 @@
     },
     {
       "label": "Affinity",
-      "value": ""
+      "value": "Cure"
     },
     {
       "label": "Weapon",
-      "value": ""
+      "value": "Shortsword"
     },
     {
       "label": "Class",
-      "value": ""
+      "value": "Knight"
+    },
+    {
+      "label": "Occupation",
+      "value": "Support / Tank / DPS"
     }
   ],
   "concept": [],
