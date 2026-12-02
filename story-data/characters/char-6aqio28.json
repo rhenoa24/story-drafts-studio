@@ -49,7 +49,20 @@
       "value": "Bookkeeper"
     }
   ],
-  "relationships": [],
+  "relationships": [
+    {
+      "characterId": "char-1spqxcx",
+      "type": "???"
+    },
+    {
+      "characterId": "char-4p7wnjx",
+      "type": "Confidant"
+    },
+    {
+      "characterId": "char-qdvnag8",
+      "type": "Master"
+    }
+  ],
   "battle": [
     {
       "label": "Clan Deity",
