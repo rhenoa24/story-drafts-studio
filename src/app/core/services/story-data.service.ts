@@ -1,7 +1,9 @@
-import { Injectable, computed, signal } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
+import { Injectable, computed, inject, signal } from '@angular/core';
 import JSZip from 'jszip';
 import { Block, BlockType, Chapter, Character, Collection, createEmptyBlock } from '../models';
 import { SEED_CHAPTERS, SEED_CHARACTERS, SEED_COLLECTIONS } from './seed-data';
+import { legacyHtmlToMarkdown } from '../utils/legacy-html-to-markdown.util';
 
 const STORAGE_KEY = 'story-drafts-studio:v1';
 
@@ -71,6 +73,7 @@ function seedState(): StoredState {
  */
 @Injectable({ providedIn: 'root' })
 export class StoryDataService {
+  private readonly document = inject(DOCUMENT);
   private readonly _collections = signal<Collection[]>([]);
   private readonly _chapters = signal<Chapter[]>([]);
   private readonly _characters = signal<Character[]>([]);
@@ -104,9 +107,24 @@ export class StoryDataService {
     this._ready.set(true);
   }
 
+  private normalizeBlock(block: Block): Block {
+    if (block.type === 'scene') return block;
+    const legacy = block as Block & { html?: string; markdown?: string };
+    const { html, ...rest } = legacy;
+    return {
+      ...rest,
+      markdown: legacy.markdown ?? legacyHtmlToMarkdown(html ?? '', this.document),
+    } as Block;
+  }
+
   private applyState(state: StoredState): void {
     this._collections.set(state.collections ?? []);
-    this._chapters.set(state.chapters ?? []);
+    this._chapters.set(
+      (state.chapters ?? []).map((chapter) => ({
+        ...chapter,
+        blocks: chapter.blocks.map((block) => this.normalizeBlock(block)),
+      })),
+    );
     this._characters.set(
       (state.characters ?? []).map((character) => {
         const defaults = emptyCharacterProfile();
@@ -117,7 +135,14 @@ export class StoryDataService {
           information: character.information ?? defaults.information,
           relationships: character.relationships ?? defaults.relationships,
           battle: character.battle ?? defaults.battle,
-          concept: character.concept ?? defaults.concept,
+          concept: (character.concept ?? defaults.concept).map((section) => {
+            const legacy = section as typeof section & { html?: string; markdown?: string };
+            const { html, ...rest } = legacy;
+            return {
+              ...rest,
+              markdown: legacy.markdown ?? legacyHtmlToMarkdown(html ?? '', this.document),
+            };
+          }),
         };
       }),
     );

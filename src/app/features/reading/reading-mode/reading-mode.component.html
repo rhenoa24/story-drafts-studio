@@ -40,7 +40,7 @@
             } -->
 
             @case ('narration') {
-            <div class="beat narration-beat" [innerHTML]="trustedHtml(block.html)">
+            <div class="beat narration-beat markdown-content" [innerHTML]="markdown.render(block.markdown)">
             </div>
             }
 
@@ -51,8 +51,8 @@
                     {{ block.isUnknown ? '???' : characterName(block.characterId) }}
                 </div>
 
-                <p class="dialogue-text" [innerHTML]="trustedHtml(block.html)">
-                </p>
+                <div class="dialogue-text markdown-content" [innerHTML]="markdown.render(block.markdown)">
+                </div>
             </div>
             }
 

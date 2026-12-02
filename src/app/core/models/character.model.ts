@@ -15,7 +15,7 @@ export interface CharacterRelationship {
 
 export interface CharacterConceptSection {
   heading: string;
-  html: string;
+  markdown: string;
 }
 
 export interface Character {

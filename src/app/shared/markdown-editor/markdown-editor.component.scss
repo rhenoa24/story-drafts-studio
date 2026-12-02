@@ -1,0 +1,94 @@
+:host {
+  display: block;
+}
+
+.toolbar {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.editor-panel {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.markdown-input {
+  position: relative;
+  min-height: 120px;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.markdown-input.focused {
+  outline: 2px solid var(--scene);
+  outline-offset: 1px;
+}
+
+.markdown-highlight,
+.markdown-source {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 120px;
+  margin: 0;
+  padding: 10px 12px;
+  letter-spacing: normal;
+  tab-size: 4;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: var(--font-markdown);
+  font-size: 14px;
+  line-height: normal;
+}
+
+.markdown-highlight {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  scrollbar-gutter: stable;
+  color: var(--ink);
+}
+
+.markdown-source {
+  position: relative;
+  z-index: 1;
+  display: block;
+  resize: vertical;
+  overflow: auto;
+  scrollbar-gutter: stable;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: transparent;
+  caret-color: var(--ink);
+  -webkit-text-fill-color: transparent;
+}
+
+.markdown-source::selection {
+  background: color-mix(in srgb, var(--scene) 35%, transparent);
+  color: transparent;
+}
+
+:host ::ng-deep .markdown-syntax {
+  color: var(--ink-soft);
+}
+
+:host ::ng-deep .markdown-heading {
+  font-weight: 700;
+}
+
+:host ::ng-deep .markdown-link {
+  color: var(--scene);
+  text-decoration: underline;
+}
+
+:host ::ng-deep .markdown-highlight code {
+  padding: 0 3px;
+  border-radius: 3px;
+  background: var(--paper-raised);
+}

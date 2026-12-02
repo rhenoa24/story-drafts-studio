@@ -1,61 +1,51 @@
 <div class="fields">
-    <label class="character">
-        <span class="eyebrow">Character</span>
-        <select [ngModel]="block.characterId" (ngModelChange)="patch.emit({ characterId: $event })">
-            <option value="" disabled>Choose a character...</option>
-            @for (char of characters; track char.id) {
-            <option [value]="char.id">{{ char.name }}</option>
-            }
-        </select>
-    </label>
+  <label class="character">
+    <span class="eyebrow">Character</span>
+    <select [ngModel]="block.characterId" (ngModelChange)="patch.emit({ characterId: $event })">
+      <option value="" disabled>Choose a character...</option>
+      @for (char of characters; track char.id) {
+        <option [value]="char.id">{{ char.name }}</option>
+      }
+    </select>
+  </label>
 
-    <label class="unknown">
-        <input type="checkbox" [ngModel]="block.isUnknown ?? false"
-            (ngModelChange)="patch.emit({ isUnknown: $event })" />
-        <span>Unknown</span>
-    </label>
+  <label class="unknown">
+    <input
+      type="checkbox"
+      [ngModel]="block.isUnknown ?? false"
+      (ngModelChange)="patch.emit({ isUnknown: $event })"
+    />
+    <span>Unknown</span>
+  </label>
 
-    <label class="align">
-        <span class="eyebrow">Nameplate</span>
-        <div class="align-toggle">
-            <button type="button" class="btn subtle" [class.active]="block.align === 'left'"
-                (click)="patch.emit({ align: 'left' })">
-                Left
-            </button>
-            <button type="button" class="btn subtle" [class.active]="block.align === 'right'"
-                (click)="patch.emit({ align: 'right' })">
-                Right
-            </button>
-        </div>
-    </label>
+  <label class="align">
+    <span class="eyebrow">Nameplate</span>
+    <div class="align-toggle">
+      <button
+        type="button"
+        class="btn subtle"
+        [class.active]="block.align === 'left'"
+        (click)="patch.emit({ align: 'left' })"
+      >
+        Left
+      </button>
+      <button
+        type="button"
+        class="btn subtle"
+        [class.active]="block.align === 'right'"
+        (click)="patch.emit({ align: 'right' })"
+      >
+        Right
+      </button>
+    </div>
+  </label>
 </div>
 
 <div class="text-field">
-    <span class="eyebrow">Line</span>
-    <div class="toolbar">
-        <button type="button" class="btn subtle" (mousedown)="$event.preventDefault()" (click)="exec('bold')">
-            <app-icon icon="bold"></app-icon>
-        </button>
-
-        <button type="button" class="btn subtle" (mousedown)="$event.preventDefault()" (click)="exec('italic')">
-            <app-icon icon="italic"></app-icon>
-        </button>
-
-        <button type="button" class="btn subtle" (mousedown)="$event.preventDefault()" (click)="exec('underline')">
-            <app-icon icon="underline"></app-icon>
-        </button>
-
-        <label class="color-picker btn subtle" title="Text color" (mousedown)="saveSelection()">
-            <span class="color-swatch" [style.backgroundColor]="selectedColor"></span>
-
-            <input type="color" [value]="selectedColor" (change)="setTextColor($event)" />
-        </label>
-
-        <button type="button" class="btn subtle" title="Clear text color" (mousedown)="$event.preventDefault()"
-            (click)="clearTextColor()">
-            <app-icon icon="eraser"></app-icon>
-        </button>
-    </div>
-
-    <div #editable class="editable" contenteditable="true" (input)="onInput()"></div>
+  <app-markdown-editor
+    [markdown]="block.markdown"
+    label="Dialogue"
+    [rows]="4"
+    (markdownChange)="patch.emit({ markdown: $event })"
+  ></app-markdown-editor>
 </div>

@@ -14,14 +14,15 @@ import { EditModeService } from '../../../core/services/edit-mode.service';
 import { StoryDataService } from '../../../core/services/story-data.service';
 import { publicAssetUrl } from '../../../core/utils/public-asset-url.util';
 import { IconComponent } from '../../../shared/icon/icon.component';
-import { CharacterConceptEditorComponent } from './character-concept-editor.component';
+import { MarkdownEditorComponent } from '../../../shared/markdown-editor/markdown-editor.component';
+import { MarkdownService } from '../../../core/services/markdown.service';
 
 type FieldCollection = 'information' | 'battle';
 
 @Component({
   selector: 'app-character-profile',
   standalone: true,
-  imports: [FormsModule, RouterLink, IconComponent, CharacterConceptEditorComponent],
+  imports: [FormsModule, RouterLink, IconComponent, MarkdownEditorComponent],
   templateUrl: './character-profile.component.html',
   styleUrl: './character-profile.component.scss',
 })
@@ -33,6 +34,7 @@ export class CharacterProfileComponent {
 
   readonly store = inject(StoryDataService);
   readonly editMode = inject(EditModeService);
+  readonly markdown = inject(MarkdownService);
   readonly isEditing = signal(false);
   readonly character = computed(() => {
     const id = this.routeParams()?.get('id');
@@ -84,14 +86,12 @@ export class CharacterProfileComponent {
 
   hasConcept(character: Character): boolean {
     return character.concept.some(
-      (section) => section.heading.trim() || this.hasRichTextContent(section.html),
+      (section) => section.heading.trim() || this.hasMarkdownContent(section.markdown),
     );
   }
 
-  hasRichTextContent(html: string): boolean {
-    const container = this.document.createElement('div');
-    container.innerHTML = html;
-    return !!container.textContent?.trim();
+  hasMarkdownContent(markdown: string): boolean {
+    return markdown.trim().length > 0;
   }
 
   relatedCharacter(id: string): Character | undefined {
@@ -198,7 +198,7 @@ export class CharacterProfileComponent {
 
   addConcept(character: Character): void {
     this.updateCharacter(character.id, {
-      concept: [...character.concept, { heading: 'New section', html: '' }],
+      concept: [...character.concept, { heading: 'New section', markdown: '' }],
     });
   }
 

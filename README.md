@@ -1,4 +1,3 @@
-
 # Story Drafts Studio
 
 > A local-first story authoring studio for writing, organizing, and reading linear visual novels.
@@ -16,7 +15,6 @@ The project is intentionally **local-first**. Story content is created and edite
 
 There is **no backend**, **no cloud database**, and **no online editing**.
 
-
 # Project Philosophy
 
 Story Drafts Studio is built around a few core principles:
@@ -30,7 +28,6 @@ Story Drafts Studio is built around a few core principles:
 
 The application is designed for a **single-author workflow** rather than collaborative writing.
 
-
 # Goals
 
 The primary goals of the project are:
@@ -41,7 +38,6 @@ The primary goals of the project are:
 - Read stories in a visual novel presentation
 - Generate human-readable project files
 - Publish stories without requiring a server
-
 
 # Intended Workflow
 
@@ -70,7 +66,6 @@ Read Story Online
 Editing is only performed locally.
 
 The published GitHub Pages site acts purely as a reader.
-
 
 # Core Concepts
 
@@ -102,7 +97,6 @@ Fantasy
  └── Flashbacks
 ```
 
-
 ## Chapters
 
 A chapter is the primary writing document.
@@ -123,7 +117,6 @@ At the end of a chapter, readers may:
 
 - Continue to the next chapter
 - Return to the parent collection
-
 
 # The Block System
 
@@ -149,7 +142,6 @@ Future block types may include:
 
 This architecture allows the editor to grow without redesigning chapter structures.
 
-
 ## Scene Block
 
 A Scene Block establishes the current setting of the story.
@@ -167,20 +159,11 @@ Scene blocks can appear anywhere inside a chapter.
 
 When a new Scene Block appears, it replaces the previous active scene.
 
-
 ## Narration Block
 
 Narration Blocks contain descriptive writing.
 
-Narration supports rich text formatting, including:
-
-- Bold
-- Italic
-- Underline
-- Headings
-- Text color
-- Lists
-- Paragraphs
+Narration is authored in Markdown, with formatting previewed inline while source markers remain visible. Supported formatting includes bold, italic, underline, headings, lists, paragraphs, and text color. Color is stored as an inline HTML span, for example `<span style="color:#00ddff">blue text</span>`; clear text color unwraps the selected color span.
 
 Example uses:
 
@@ -188,7 +171,6 @@ Example uses:
 - Character thoughts
 - Internal monologues
 - Dramatic emphasis
-
 
 ## Dialogue Block
 
@@ -211,7 +193,6 @@ Future additions may include:
 - Voice clips
 - Portrait animations
 
-
 # Characters
 
 Characters have a grid directory at `/characters` and an individual profile at `/characters/:id`.
@@ -221,12 +202,11 @@ Their JSON files support:
 - Any number of named color-sheet categories, each with multiple hex colors
 - Repeatable information and battle fields, including gender, race, hometown, affiliation, role, clan deity, affinity, weapon, and class
 - Relationships that link to another character by ID and include a relationship type
-- Multiple rich-text concept sections
+- Multiple Markdown concept sections
 
 Profiles are read-only by default. Unlock and enable Edit Mode to edit fields; empty profile fields are omitted in read mode. Character data is saved in the local draft and included in the exported per-character JSON files.
 
 Dialogue Blocks reference characters by ID rather than storing duplicated information. This allows character changes to automatically update throughout every chapter.
-
 
 # Reading Mode
 
@@ -266,7 +246,6 @@ Dialogue
 
 This creates a slower, more immersive reading experience while preserving a linear narrative.
 
-
 # Edit Mode
 
 When running locally, chapters may be opened in Edit Mode.
@@ -284,25 +263,9 @@ When published to GitHub Pages, Edit Mode is disabled.
 
 Readers only have access to Reading Mode.
 
+# Markdown
 
-# Rich Text
-
-Narration and Dialogue support formatted text.
-
-The current plan is to use a rich text editor capable of generating HTML stored inside project files.
-
-Supported formatting includes:
-
-- Bold
-- Italic
-- Underline
-- Headings
-- Colors
-- Lists
-- Paragraphs
-
-This allows expressive writing without inventing a custom markup language.
-
+Narration, Dialogue, and character concept sections store Markdown source. Editing fields style Markdown inline while keeping the source markers visible; reading/profile views render Markdown through Angular's HTML sanitizer. Existing local drafts and published chapter files that still contain rich-text HTML are converted to Markdown when loaded.
 
 # Project Structure (Planned)
 
@@ -324,7 +287,6 @@ story/
 └── generated/
 ```
 
-
 # Data Philosophy
 
 Story Drafts Studio is designed around **human-readable files**.
@@ -339,7 +301,6 @@ Files should remain easy to inspect, edit, and version through Git.
 
 The current preferred format is JSON.
 
-
 # Technical Stack
 
 Current technologies:
@@ -352,7 +313,6 @@ Current technologies:
 - GitHub Pages
 
 Future technologies may evolve as the project grows.
-
 
 # Current Scope (MVP)
 
@@ -372,7 +332,6 @@ The first version focuses on the essentials.
 - Reading mode
 - Local file generation
 - GitHub Pages publishing
-
 
 ### Future Features
 
@@ -394,7 +353,6 @@ Potential future additions include:
 - Asset manager
 - Plugin support
 
-
 # Out of Scope
 
 Story Drafts Studio is intentionally **not** trying to become:
@@ -407,7 +365,6 @@ Story Drafts Studio is intentionally **not** trying to become:
 - A game engine
 
 Stories are intentionally designed to be **linear**.
-
 
 # Project Status
 
@@ -424,4 +381,3 @@ As a personal project, features and architecture may evolve significantly over t
 Many writing tools excel at either note-taking or game development, but few focus on creating a comfortable environment for writing **linear visual novel style stories**.
 
 Story Drafts Studio aims to bridge that gap by combining structured writing, reusable story components, and an immersive reading experience into a single local-first application.
-

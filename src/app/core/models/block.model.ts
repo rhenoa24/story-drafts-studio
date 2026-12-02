@@ -17,8 +17,8 @@ export interface SceneBlock extends BaseBlock {
 /** Descriptive writing: scene description, thoughts, internal monologue. */
 export interface NarrationBlock extends BaseBlock {
   type: 'narration';
-  /** Rich text stored as HTML, per the project's data philosophy */
-  html: string;
+  /** Markdown source. */
+  markdown: string;
 }
 
 /** A single spoken line, referencing a Character by id. */
@@ -26,8 +26,8 @@ export interface DialogueBlock extends BaseBlock {
   type: 'dialogue';
   characterId: string;
   isUnknown?: boolean;
-  /** Rich text stored as HTML, per the project's data philosophy */
-  html: string;
+  /** Markdown source. */
+  markdown: string;
   align: 'left' | 'right';
 }
 
@@ -38,8 +38,8 @@ export function createEmptyBlock(type: BlockType, id: string): Block {
     case 'scene':
       return { id, type, locationName: 'New Location', pointOfView: '', backgroundLabel: '' };
     case 'narration':
-      return { id, type, html: '' };
+      return { id, type, markdown: '' };
     case 'dialogue':
-      return { id, type, characterId: '', isUnknown: false, html: '', align: 'left' };
+      return { id, type, characterId: '', isUnknown: false, markdown: '', align: 'left' };
   }
 }

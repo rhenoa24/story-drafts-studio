@@ -55,8 +55,21 @@
   scroll-behavior: smooth;
 }
 
-.stage-scroll ::ng-deep p {
-  margin: 0;
+.stage-scroll ::ng-deep .markdown-content > * {
+  margin: 0 0 0.75em;
+}
+
+.stage-scroll ::ng-deep .markdown-content ul,
+.stage-scroll ::ng-deep .markdown-content ol {
+  display: inline-block;
+  text-align: left;
+}
+
+.stage-scroll ::ng-deep .markdown-content blockquote {
+  margin-inline: 0;
+  padding-left: 12px;
+  border-left: 3px solid var(--rule);
+  color: var(--ink-soft);
 }
 
 .feed {

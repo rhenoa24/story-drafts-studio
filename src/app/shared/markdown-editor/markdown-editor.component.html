@@ -1,0 +1,65 @@
+<div class="toolbar" aria-label="Markdown formatting">
+  <button
+    type="button"
+    class="btn subtle"
+    title="Bold"
+    (mousedown)="$event.preventDefault()"
+    (click)="formatBold()"
+  >
+    <app-icon icon="bold"></app-icon>
+  </button>
+  <button
+    type="button"
+    class="btn subtle"
+    title="Italic"
+    (mousedown)="$event.preventDefault()"
+    (click)="formatItalic()"
+  >
+    <app-icon icon="italic"></app-icon>
+  </button>
+  <button
+    type="button"
+    class="btn subtle"
+    title="Underline"
+    (mousedown)="$event.preventDefault()"
+    (click)="formatUnderline()"
+  >
+    <app-icon icon="underline"></app-icon>
+  </button>
+  <label class="color-picker btn subtle" title="Text color" (mousedown)="saveSelection()">
+    <span class="color-swatch" [style.backgroundColor]="selectedColor"></span>
+    <input type="color" [value]="selectedColor" (change)="setTextColor($event)" />
+  </label>
+  <button
+    type="button"
+    class="btn subtle"
+    title="Clear text color"
+    (mousedown)="$event.preventDefault()"
+    (click)="clearTextColor()"
+  >
+    <app-icon icon="eraser"></app-icon>
+  </button>
+</div>
+
+<label class="editor-panel">
+  <span class="eyebrow">{{ label }} source</span>
+  <div class="markdown-input" [class.focused]="isFocused">
+    <div
+      #highlight
+      class="markdown-highlight"
+      aria-hidden="true"
+      [innerHTML]="highlightSource()"
+    ></div>
+    <textarea
+      #source
+      class="markdown-source"
+      [attr.aria-label]="label + ' Markdown source'"
+      [rows]="rows"
+      [value]="markdown"
+      (input)="onInput($event)"
+      (scroll)="syncScroll($event)"
+      (focus)="isFocused = true"
+      (blur)="isFocused = false"
+    ></textarea>
+  </div>
+</label>

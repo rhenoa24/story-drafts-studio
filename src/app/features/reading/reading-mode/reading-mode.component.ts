@@ -9,7 +9,6 @@ import {
   signal,
 } from '@angular/core';
 
-import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { StoryDataService } from '../../../core/services/story-data.service';
@@ -18,6 +17,7 @@ import { EditModeService } from '../../../core/services/edit-mode.service';
 import { Block, SceneBlock } from '../../../core/models';
 import { IconComponent } from '../../../shared/icon/icon.component';
 import { readableTextColor } from '../../../core/utils/color.util';
+import { MarkdownService } from '../../../core/services/markdown.service';
 
 @Component({
   selector: 'app-reading-mode',
@@ -30,7 +30,7 @@ export class ReadingModeComponent implements OnDestroy {
   private readonly route = inject(ActivatedRoute);
   private readonly store = inject(StoryDataService);
   private readonly sceneMedia = inject(SceneMediaService);
-  private readonly sanitizer = inject(DomSanitizer);
+  readonly markdown = inject(MarkdownService);
   readonly editMode = inject(EditModeService);
 
   /** Reactive route param - updates even when Angular reuses this component instance across /read/:id navigations. */
@@ -148,7 +148,4 @@ export class ReadingModeComponent implements OnDestroy {
     return readableTextColor(this.characterColor(id));
   }
 
-  trustedHtml(html: string): SafeHtml {
-    return this.sanitizer.bypassSecurityTrustHtml(html);
-  }
 }

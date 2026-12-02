@@ -3,9 +3,7 @@ import { editModeGuard } from './core/guards/edit-mode.guard';
 
 import { CollectionListComponent } from './features/collections/collection-list/collection-list.component';
 import { CharacterManagerComponent } from './features/characters/character-manager/character-manager.component';
-import { ChapterEditorComponent } from './features/chapters/chapter-editor/chapter-editor.component';
 import { ChapterListComponent } from './features/chapters/chapter-list/chapter-list.component';
-import { ReadingModeComponent } from './features/reading/reading-mode/reading-mode.component';
 import { WelcomeScreenComponent } from './features/welcome/welcome-screen/welcome-screen.component';
 
 export const routes: Routes = [
@@ -37,11 +35,17 @@ export const routes: Routes = [
   {
     path: 'chapters/:id/edit',
     canActivate: [editModeGuard],
-    component: ChapterEditorComponent,
+    loadComponent: () =>
+      import('./features/chapters/chapter-editor/chapter-editor.component').then(
+        (component) => component.ChapterEditorComponent,
+      ),
   },
   {
     path: 'read/:id',
-    component: ReadingModeComponent,
+    loadComponent: () =>
+      import('./features/reading/reading-mode/reading-mode.component').then(
+        (component) => component.ReadingModeComponent,
+      ),
   },
   { path: '**', redirectTo: '' },
 ];

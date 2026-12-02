@@ -227,8 +227,8 @@
           <app-icon icon="delete"></app-icon>
         </button>
       </div>
-      <app-character-concept-editor [html]="section.html"
-        (htmlChange)="updateConcept(character, index, { html: $event })" />
+      <app-markdown-editor [markdown]="section.markdown" label="Concept" [rows]="6"
+        (markdownChange)="updateConcept(character, index, { markdown: $event })"></app-markdown-editor>
     </article>
     }
     <button class="btn subtle add-row" type="button" (click)="addConcept(character)">
@@ -236,12 +236,12 @@
     </button>
     } @else {
     @for (section of character.concept; track $index) {
-    @if (section.heading.trim() || hasRichTextContent(section.html)) {
+    @if (section.heading.trim() || hasMarkdownContent(section.markdown)) {
     <article class="concept-section read-concept">
       @if (section.heading.trim()) {
       <h3>{{ section.heading }}</h3>
       }
-      <div class="concept-content" [innerHTML]="section.html"></div>
+      <div class="concept-content" [innerHTML]="markdown.render(section.markdown)"></div>
     </article>
     }
     }
