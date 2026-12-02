@@ -3,11 +3,19 @@
   "colorSheet": [
     {
       "name": "Hair",
-      "colors": []
+      "colors": [
+        "#317f12",
+        "#cad74c",
+        "#FF8761"
+      ]
     },
     {
       "name": "Eyes",
-      "colors": []
+      "colors": [
+        "#1c6e2a",
+        "#28b344",
+        "#ffff87"
+      ]
     },
     {
       "name": "Attire",
@@ -15,7 +23,25 @@
     },
     {
       "name": "Skin Tone",
-      "colors": []
+      "colors": [
+        "#f2ebb4",
+        "#f1cd91"
+      ]
+    },
+    {
+      "name": "Feathers",
+      "colors": [
+        "#1c5d13",
+        "#6fbc1b",
+        "#c9d651"
+      ]
+    },
+    {
+      "name": "Beads",
+      "colors": [
+        "#f9cf83",
+        "#FF8761"
+      ]
     }
   ],
   "information": [

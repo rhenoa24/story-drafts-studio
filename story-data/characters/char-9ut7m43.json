@@ -3,11 +3,18 @@
   "colorSheet": [
     {
       "name": "Hair",
-      "colors": []
+      "colors": [
+        "#3f1577",
+        "#200357"
+      ]
     },
     {
       "name": "Eyes",
-      "colors": []
+      "colors": [
+        "#4c2718",
+        "#8f4005",
+        "#ed6000"
+      ]
     },
     {
       "name": "Attire",
@@ -15,7 +22,15 @@
     },
     {
       "name": "Skin Tone",
-      "colors": []
+      "colors": [
+        "#b46b4a"
+      ]
+    },
+    {
+      "name": "Earring",
+      "colors": [
+        "#ff8800"
+      ]
     }
   ],
   "information": [

@@ -3,11 +3,18 @@
   "colorSheet": [
     {
       "name": "Hair",
-      "colors": []
+      "colors": [
+        "#3788d7",
+        "#14b3b7"
+      ]
     },
     {
       "name": "Eyes",
-      "colors": []
+      "colors": [
+        "#02636a",
+        "#1786a2",
+        "#12d2f3"
+      ]
     },
     {
       "name": "Attire",
@@ -15,7 +22,24 @@
     },
     {
       "name": "Skin Tone",
-      "colors": []
+      "colors": [
+        "#f4d9d2"
+      ]
+    },
+    {
+      "name": "Fins",
+      "colors": [
+        "#6be4dd",
+        "#2d44c5",
+        "#9e4fb5",
+        "#33afc5"
+      ]
+    },
+    {
+      "name": "Bow",
+      "colors": [
+        "#d7eef4"
+      ]
     }
   ],
   "information": [

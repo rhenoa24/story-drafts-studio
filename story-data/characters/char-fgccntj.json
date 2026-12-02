@@ -3,11 +3,17 @@
   "colorSheet": [
     {
       "name": "Hair",
-      "colors": []
+      "colors": [
+        "#f7b869"
+      ]
     },
     {
       "name": "Eyes",
-      "colors": []
+      "colors": [
+        "#7d0808",
+        "#aa341e",
+        "#cf533b"
+      ]
     },
     {
       "name": "Attire",
@@ -15,7 +21,15 @@
     },
     {
       "name": "Skin Tone",
-      "colors": []
+      "colors": [
+        "#f8cea6"
+      ]
+    },
+    {
+      "name": "Ribbon",
+      "colors": [
+        "#b22f1c"
+      ]
     }
   ],
   "information": [
