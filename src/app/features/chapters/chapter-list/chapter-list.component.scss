@@ -30,23 +30,6 @@
     overflow: hidden;
 }
 
-.chapter-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 10px 14px;
-    border-bottom: 1px dashed var(--rule);
-}
-
-.chapter-row:last-child {
-    border-bottom: none;
-}
-
-.chapter-title {
-    font-family: var(--font-body);
-    flex: 1;
-}
-
 .chapter-collections {
     color: var(--ink-soft);
     font-size: 12px;

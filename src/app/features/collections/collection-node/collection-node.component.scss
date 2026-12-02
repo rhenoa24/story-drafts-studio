@@ -39,17 +39,7 @@
 }
 
 .chapter-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 4px 8px 18px;
-  border-bottom: 1px dashed var(--rule);
-  flex-wrap: wrap;
-}
-
-.chapter-title {
-  flex: 1;
-  font-family: var(--font-body);
+  padding: 8px 0px 8px 18px;
 }
 
 .children {
