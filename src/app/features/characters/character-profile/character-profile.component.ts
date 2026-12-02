@@ -15,15 +15,23 @@ import { StoryDataService } from '../../../core/services/story-data.service';
 import { publicAssetUrl } from '../../../core/utils/public-asset-url.util';
 import { IconComponent } from '../../../shared/icon/icon.component';
 import { MarkdownEditorComponent } from '../../../shared/markdown-editor/markdown-editor.component';
-import { CopyableColorSwatchComponent } from '../../../shared/copyable-color-swatch.component';
+import { CopyableColorSwatchComponent } from '../../../shared/copyable-color-swatch/copyable-color-swatch.component';
 import { MarkdownService } from '../../../core/services/markdown.service';
+import { ColorPickerComponent } from '../../../shared/color-picker/color-picker.component';
 
 type FieldCollection = 'information' | 'battle';
 
 @Component({
   selector: 'app-character-profile',
   standalone: true,
-  imports: [FormsModule, RouterLink, IconComponent, MarkdownEditorComponent, CopyableColorSwatchComponent],
+  imports: [
+    FormsModule,
+    RouterLink,
+    IconComponent,
+    MarkdownEditorComponent,
+    CopyableColorSwatchComponent,
+    ColorPickerComponent,
+  ],
   templateUrl: './character-profile.component.html',
   styleUrl: './character-profile.component.scss',
 })

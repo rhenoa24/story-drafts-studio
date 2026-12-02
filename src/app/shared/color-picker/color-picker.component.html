@@ -1,0 +1,43 @@
+<div class="picker-shell">
+  <button type="button" class="color-picker color-picker-trigger btn subtle" [style.backgroundColor]="color"
+    [attr.aria-label]="ariaLabel" [attr.aria-haspopup]="'dialog'" [attr.aria-expanded]="isOpen" [title]="ariaLabel"
+    (click)="toggleOpen()">
+  </button>
+
+  @if (isOpen) {
+  <section class="picker-popover" role="dialog" [attr.aria-label]="ariaLabel + ' picker'">
+    <div class="picker-tabs" aria-label="Color options">
+      <button type="button" class="btn subtle" [class.active]="activeTab === 'custom'"
+        [attr.aria-pressed]="activeTab === 'custom'" (click)="activeTab = 'custom'">Custom</button>
+      <button type="button" class="btn subtle" [class.active]="activeTab === 'preset'"
+        [attr.aria-pressed]="activeTab === 'preset'" (click)="activeTab = 'preset'">Preset</button>
+    </div>
+
+    @if (activeTab === 'custom') {
+    <div class="picker-content custom-picker">
+      <input type="color" [value]="color" (change)="setCustomColor($event)" />
+      <code>{{ color }}</code>
+      <button type="button" class="btn subtle" (click)="pasteFromClipboard()">
+        <app-icon icon="clipboard"></app-icon>
+      </button>
+    </div>
+    } @else {
+    <div class="picker-content preset-picker">
+      @if (presets.length) {
+      @for (preset of presets; track preset.color) {
+      <button type="button" class="preset-color"
+        [attr.aria-label]="'Use ' + preset.color + ' from ' + preset.characterNames.join(', ')"
+        (click)="selectPreset(preset.color)">
+        <span class="color-preview" [style.backgroundColor]="preset.color"></span>
+        <span class="preset-names">{{ preset.characterNames.join(', ') }}</span>
+        <code>{{ preset.color }}</code>
+      </button>
+      }
+      } @else {
+      <p>No character nameplate colors available.</p>
+      }
+    </div>
+    }
+  </section>
+  }
+</div>

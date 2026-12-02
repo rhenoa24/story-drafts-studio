@@ -9,6 +9,7 @@ import {
 } from '@angular/core';
 import { MarkdownService } from '../../core/services/markdown.service';
 import { IconComponent } from '../icon/icon.component';
+import { ColorPickerComponent } from '../color-picker/color-picker.component';
 
 interface SelectionRange {
   start: number;
@@ -23,7 +24,7 @@ interface ColorSpanRange extends SelectionRange {
 @Component({
   selector: 'app-markdown-editor',
   standalone: true,
-  imports: [IconComponent],
+  imports: [IconComponent, ColorPickerComponent],
   templateUrl: './markdown-editor.component.html',
   styleUrl: './markdown-editor.component.scss',
 })
@@ -72,8 +73,8 @@ export class MarkdownEditorComponent {
     this.savedSelection = this.getSelection();
   }
 
-  setTextColor(event: Event): void {
-    this.selectedColor = (event.target as HTMLInputElement).value;
+  setTextColor(color: string): void {
+    this.selectedColor = color;
     const selection = this.savedSelection;
     this.savedSelection = null;
     if (!selection || selection.start === selection.end) return;

@@ -29,11 +29,8 @@
           <input type="text" placeholder="portrait.png" [ngModel]="character.profilePhoto"
             (ngModelChange)="updateCharacter(character.id, { profilePhoto: $event })" />
         </label>
-        <label class="color-picker btn subtle" title="Nameplate color"
-          [style.backgroundColor]="character.nameplateColor">
-          <input type="color" aria-label="Nameplate color" [ngModel]="character.nameplateColor"
-            (ngModelChange)="updateCharacter(character.id, { nameplateColor: $event })" />
-        </label>
+        <app-color-picker [color]="character.nameplateColor" ariaLabel="Nameplate color"
+          (colorChange)="updateCharacter(character.id, { nameplateColor: $event })" />
         <code>{{ character.nameplateColor }}</code>
       </div>
       <textarea rows="3" aria-label="Character description" placeholder="Character description"
@@ -69,10 +66,8 @@
         <div class="swatches">
           @for (color of category.colors; track $index; let colorIndex = $index) {
           <div class="color-item">
-            <label class="color-picker btn subtle" [title]="category.name + ' color'" [style.backgroundColor]="color">
-              <input type="color" [attr.aria-label]="category.name + ' color'" [ngModel]="color"
-                (ngModelChange)="updateColor(character, categoryIndex, colorIndex, $event)" />
-            </label>
+            <app-color-picker [color]="color" [ariaLabel]="category.name + ' color'"
+              (colorChange)="updateColor(character, categoryIndex, colorIndex, $event)" />
             <code>{{ color }}</code>
             <button class="btn danger icon-only" type="button" aria-label="Delete color"
               (click)="removeColor(character, categoryIndex, colorIndex)">

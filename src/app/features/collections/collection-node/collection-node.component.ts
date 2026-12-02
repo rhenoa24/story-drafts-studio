@@ -6,11 +6,12 @@ import { BackgroundMusicService } from '../../../core/services/background-music.
 import { EditModeService } from '../../../core/services/edit-mode.service';
 import { readableTextColor } from '../../../core/utils/color.util';
 import { IconComponent } from '../../../shared/icon/icon.component';
+import { ColorPickerComponent } from '../../../shared/color-picker/color-picker.component';
 
 @Component({
   selector: 'app-collection-node',
   standalone: true,
-  imports: [RouterLink, CollectionNodeComponent, IconComponent],
+  imports: [RouterLink, CollectionNodeComponent, IconComponent, ColorPickerComponent],
   templateUrl: './collection-node.component.html',
   styleUrl: './collection-node.component.scss',
 })
@@ -60,8 +61,7 @@ export class CollectionNodeComponent {
     this._isEditingThisNode.update((editing) => !editing);
   }
 
-  updateSpineColor(event: Event): void {
-    const spineColor = (event.currentTarget as HTMLInputElement).value;
+  updateSpineColor(spineColor: string): void {
     this.store.setCollectionSpineColor(this.collection.id, spineColor);
     this.changed.emit();
   }

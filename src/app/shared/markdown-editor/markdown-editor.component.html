@@ -10,10 +10,8 @@
     (click)="formatUnderline()">
     <app-icon icon="underline"></app-icon>
   </button>
-  <label class="color-picker btn subtle" title="Text color" (mousedown)="saveSelection()"
-    [style.backgroundColor]="selectedColor">
-    <input type="color" [value]="selectedColor" (change)="setTextColor($event)" />
-  </label>
+  <app-color-picker [color]="selectedColor" ariaLabel="Text color"
+    (mousedown)="saveSelection()" (colorChange)="setTextColor($event)" />
   <button type="button" class="btn subtle" title="Clear text color" (mousedown)="$event.preventDefault()"
     (click)="clearTextColor()">
     <app-icon icon="eraser"></app-icon>

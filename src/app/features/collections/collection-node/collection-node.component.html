@@ -11,10 +11,9 @@
       @if (editMode.isEditModeEnabled()) {
       <span class="node-actions">
         @if (isEditingThisNode()) {
-        <label class="color-picker btn subtle" title="Spine color" [style.backgroundColor]="collection.spineColor">
-          <input type="color" [attr.aria-label]="'Spine color for ' + collection.name" [value]="collection.spineColor"
-            (input)="updateSpineColor($event)" />
-        </label>
+        <app-color-picker [color]="collection.spineColor"
+          [ariaLabel]="'Spine color for ' + collection.name"
+          (colorChange)="updateSpineColor($event)" />
         @if (rootIndex !== undefined) {
         <button class="btn subtle" (click)="moveRootCollectionUp()" [disabled]="rootIndex === 0">
           <app-icon icon="arrowUp"></app-icon>
