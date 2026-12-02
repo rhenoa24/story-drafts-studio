@@ -26,6 +26,23 @@ function newId(prefix: string): string {
   return `${prefix}-${Math.random().toString(36).slice(2, 9)}`;
 }
 
+function emptyCharacterProfile(): Pick<
+  Character,
+  'profilePhoto' | 'colorSheet' | 'information' | 'relationships' | 'battle' | 'concept'
+> {
+  return {
+    profilePhoto: '',
+    colorSheet: ['Hair', 'Eyes', 'Attire', 'Skin Tone'].map((name) => ({ name, colors: [] })),
+    information: ['Gender', 'Race', 'Hometown', 'Affiliation', 'Role'].map((label) => ({
+      label,
+      value: '',
+    })),
+    relationships: [],
+    battle: ['Clan Deity', 'Affinity', 'Weapon'].map((label) => ({ label, value: '' })),
+    concept: [],
+  };
+}
+
 function seedState(): StoredState {
   return {
     collections: structuredClone(SEED_COLLECTIONS),
@@ -90,7 +107,20 @@ export class StoryDataService {
   private applyState(state: StoredState): void {
     this._collections.set(state.collections ?? []);
     this._chapters.set(state.chapters ?? []);
-    this._characters.set(state.characters ?? []);
+    this._characters.set(
+      (state.characters ?? []).map((character) => {
+        const defaults = emptyCharacterProfile();
+        return {
+          ...defaults,
+          ...character,
+          colorSheet: character.colorSheet ?? defaults.colorSheet,
+          information: character.information ?? defaults.information,
+          relationships: character.relationships ?? defaults.relationships,
+          battle: character.battle ?? defaults.battle,
+          concept: character.concept ?? defaults.concept,
+        };
+      }),
+    );
   }
 
   private loadLocalDraft(): StoredState | null {
@@ -402,6 +432,7 @@ export class StoryDataService {
       name,
       description: '',
       nameplateColor: '#3A5A6E',
+      ...emptyCharacterProfile(),
     };
     this._characters.update((all) => [...all, character]);
     this.persist();

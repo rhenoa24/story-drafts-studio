@@ -2,5 +2,26 @@
   "id": "char-su5l4wq",
   "name": "Guardian Arcadia",
   "description": "",
-  "nameplateColor": "#009AB2"
+  "nameplateColor": "#009AB2",
+  "profilePhoto": "",
+  "colorSheet": [
+    { "name": "Hair", "colors": [] },
+    { "name": "Eyes", "colors": [] },
+    { "name": "Attire", "colors": [] },
+    { "name": "Skin Tone", "colors": [] }
+  ],
+  "information": [
+    { "label": "Gender", "value": "" },
+    { "label": "Race", "value": "" },
+    { "label": "Hometown", "value": "" },
+    { "label": "Affiliation", "value": "" },
+    { "label": "Role", "value": "" }
+  ],
+  "relationships": [],
+  "battle": [
+    { "label": "Clan Deity", "value": "" },
+    { "label": "Affinity", "value": "" },
+    { "label": "Weapon", "value": "" }
+  ],
+  "concept": []
 }

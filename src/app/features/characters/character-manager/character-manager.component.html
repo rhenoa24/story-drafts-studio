@@ -1,69 +1,48 @@
 <div class="page">
-    <div class="page-head">
-        <div>
-            <span class="eyebrow">Cast</span>
-            <h1>Characters</h1>
-        </div>
-        @if (editMode.isEditModeEnabled()) {
-        <button class="btn primary" (click)="add()">
-            <app-icon icon="addCharacter"></app-icon>
-            &nbsp;
-            <span>New Character</span>
-        </button>
-        }
+  <div class="page-head">
+    <div>
+      <span class="eyebrow">Cast</span>
+      <h1>Characters</h1>
     </div>
-
-    @if (store.characters().length === 0) {
-    <p class="empty">
-        @if (editMode.isEditModeEnabled()) {
-        No characters yet. Dialogue Blocks reference characters from here.
-        } @else {
-        No characters yet.
-        }
-    </p>
+    @if (editMode.isEditModeEnabled()) {
+    <button class="btn primary" (click)="add()">
+      <app-icon icon="addCharacter"></app-icon>&nbsp;<span>New Character</span>
+    </button>
     }
+  </div>
 
-    <ul class="cards">
-        @for (char of store.characters(); track char.id) {
-        <li class="card" [style.borderLeftColor]="char.nameplateColor">
-            @if (editMode.isEditModeEnabled()) {
+  @if (store.characters().length === 0) {
+  <p class="empty">
+    @if (editMode.isEditModeEnabled()) {
+    No characters yet. Dialogue Blocks reference characters from here.
+    } @else {
+    No characters yet.
+    }
+  </p>
+  }
 
-            <div class="row">
-                <div class="color-control">
-                    <span class="swatch clickable" [style.background]="char.nameplateColor"
-                        (click)="colorPicker.click()"></span>
-
-                    <input type="text" class="color-input" [style.background]="char.nameplateColor"
-                        [style.color]="readableTextColor(char.nameplateColor)" [ngModel]="char.nameplateColor"
-                        (ngModelChange)="store.updateCharacter(char.id, { nameplateColor: $event })" />
-
-                    <input #colorPicker type="color" class="native-color-picker" [value]="char.nameplateColor"
-                        (input)="store.updateCharacter(char.id, { nameplateColor: colorPicker.value })" />
-                </div>
-
-                <input type="text" [ngModel]="char.name"
-                    (ngModelChange)="store.updateCharacter(char.id, { name: $event })" />
-
-                <button class="btn danger" (click)="store.deleteCharacter(char.id)">
-                    <app-icon icon="delete"></app-icon>
-                </button>
-            </div>
-
-            <textarea rows="2" [ngModel]="char.description"
-                (ngModelChange)="store.updateCharacter(char.id, { description: $event })"></textarea>
-            }
-
-
-            @else {
-            <div class="row read-only">
-                <span class="swatch" [style.background]="char.nameplateColor"></span>
-                <span class="char-name">{{ char.name }}</span>
-            </div>
-            @if (char.description) {
-            <p class="char-description">{{ char.description }}</p>
-            }
-            }
-        </li>
+  <ul class="cards">
+    @for (character of store.characters(); track character.id) {
+    <li class="card" [style.borderColor]="character.nameplateColor">
+      <a class="card-link" [routerLink]="['/characters', character.id]">
+        @if (profilePhotoUrl(character.profilePhoto); as photoUrl) {
+        <img class="portrait" [src]="photoUrl" [alt]="character.name" />
+        } @else {
+        <div class="portrait placeholder" aria-hidden="true">
+          {{ character.name.charAt(0) }}
+        </div>
         }
-    </ul>
+        <span class="char-name">{{ character.name }}</span>
+      </a>
+
+      @if (editMode.isEditModeEnabled()) {
+      <button class="btn danger delete" type="button" [attr.aria-label]="'Delete ' + character.name"
+        (click)="store.deleteCharacter(character.id)">
+        <app-icon icon="delete"></app-icon>
+      </button>
+      }
+
+    </li>
+    }
+  </ul>
 </div>

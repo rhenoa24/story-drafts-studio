@@ -1,18 +1,21 @@
-import { Component } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { DOCUMENT } from '@angular/common';
+import { Component, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { StoryDataService } from '../../../core/services/story-data.service';
 import { EditModeService } from '../../../core/services/edit-mode.service';
 import { IconComponent } from '../../../shared/icon/icon.component';
-import { readableTextColor } from '../../../core/utils/color.util';
+import { publicAssetUrl } from '../../../core/utils/public-asset-url.util';
 
 @Component({
   selector: 'app-character-manager',
   standalone: true,
-  imports: [FormsModule, IconComponent],
+  imports: [RouterLink, IconComponent],
   templateUrl: './character-manager.component.html',
   styleUrl: './character-manager.component.scss',
 })
 export class CharacterManagerComponent {
+  private readonly document = inject(DOCUMENT);
+
   constructor(
     readonly store: StoryDataService,
     readonly editMode: EditModeService,
@@ -24,8 +27,9 @@ export class CharacterManagerComponent {
     this.store.addCharacter(name);
   }
 
-  /** Readable text color for the hex input, whose background is the color it displays. */
-  readableTextColor(hex: string): string {
-    return readableTextColor(hex);
+  profilePhotoUrl(filename: string): string | null {
+    const safeFilename = filename.trim();
+    if (!safeFilename || safeFilename.includes('/') || safeFilename.includes('\\')) return null;
+    return publicAssetUrl(`images/profile/${safeFilename}`, this.document.baseURI);
   }
 }

@@ -6,12 +6,30 @@ export const SEED_CHARACTERS: Character[] = [
     name: 'Mira',
     description: 'A cartographer who has stopped trusting maps.',
     nameplateColor: '#3A5A6E',
+    profilePhoto: '',
+    colorSheet: ['Hair', 'Eyes', 'Attire', 'Skin Tone'].map((name) => ({ name, colors: [] })),
+    information: ['Gender', 'Race', 'Hometown', 'Affiliation', 'Role'].map((label) => ({
+      label,
+      value: '',
+    })),
+    relationships: [],
+    battle: ['Clan Deity', 'Affinity', 'Weapon'].map((label) => ({ label, value: '' })),
+    concept: [],
   },
   {
     id: 'char-holt',
     name: 'Holt',
     description: 'A lighthouse keeper with too much time to think.',
     nameplateColor: '#7A2E3A',
+    profilePhoto: '',
+    colorSheet: ['Hair', 'Eyes', 'Attire', 'Skin Tone'].map((name) => ({ name, colors: [] })),
+    information: ['Gender', 'Race', 'Hometown', 'Affiliation', 'Role'].map((label) => ({
+      label,
+      value: '',
+    })),
+    relationships: [],
+    battle: ['Clan Deity', 'Affinity', 'Weapon'].map((label) => ({ label, value: '' })),
+    concept: [],
   },
 ];
 

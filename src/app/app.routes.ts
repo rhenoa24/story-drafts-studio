@@ -24,6 +24,13 @@ export const routes: Routes = [
     component: CharacterManagerComponent,
   },
   {
+    path: 'characters/:id',
+    loadComponent: () =>
+      import('./features/characters/character-profile/character-profile.component').then(
+        (component) => component.CharacterProfileComponent,
+      ),
+  },
+  {
     path: 'chapters',
     component: ChapterListComponent,
   },

@@ -214,26 +214,18 @@ Future additions may include:
 
 # Characters
 
-Characters act as reusable templates.
+Characters have a grid directory at `/characters` and an individual profile at `/characters/:id`.
+Their JSON files support:
 
-Current properties:
+- Name, description, nameplate color, and a profile photo filename from `public/images/profile/`
+- Any number of named color-sheet categories, each with multiple hex colors
+- Repeatable information and battle fields, including gender, race, hometown, affiliation, role, clan deity, affinity, and weapon
+- Relationships that link to another character by ID and include a relationship type
+- Multiple rich-text concept sections
 
-- Name
-- Description
-- Nameplate color
+Profiles are read-only by default. Unlock and enable Edit Mode to edit fields; empty profile fields are omitted in read mode. Character data is saved in the local draft and included in the exported per-character JSON files.
 
-Future ideas:
-
-- Sprites
-- Expressions
-- Alternate outfits
-- Pronouns
-- Aliases
-- Default emotions
-
-Dialogue Blocks reference characters by ID rather than storing repeated information.
-
-This allows changes to automatically update throughout every chapter.
+Dialogue Blocks reference characters by ID rather than storing duplicated information. This allows character changes to automatically update throughout every chapter.
 
 
 # Reading Mode
