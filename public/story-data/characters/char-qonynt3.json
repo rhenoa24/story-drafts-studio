@@ -3,11 +3,23 @@
   "colorSheet": [
     {
       "name": "Hair",
-      "colors": []
+      "colors": [
+        "#a9599f",
+        "#10182b",
+        "#1f3358",
+        "#311e41",
+        "#121e34",
+        "#0d4850"
+      ]
     },
     {
       "name": "Eyes",
-      "colors": []
+      "colors": [
+        "#d36800",
+        "#f18d00",
+        "#faec25",
+        "#f8f47c"
+      ]
     },
     {
       "name": "Attire",
@@ -15,7 +27,18 @@
     },
     {
       "name": "Skin Tone",
-      "colors": []
+      "colors": [
+        "#f5d9c1"
+      ]
+    },
+    {
+      "name": "Ribbon",
+      "colors": [
+        "#6f2c00",
+        "#c48500",
+        "#d36704",
+        "#fce82c"
+      ]
     }
   ],
   "information": [

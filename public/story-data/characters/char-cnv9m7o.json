@@ -3,11 +3,18 @@
   "colorSheet": [
     {
       "name": "Hair",
-      "colors": []
+      "colors": [
+        "#a2130b",
+        "#de5334"
+      ]
     },
     {
       "name": "Eyes",
-      "colors": []
+      "colors": [
+        "#1a3c1b",
+        "#355e33",
+        "#179140"
+      ]
     },
     {
       "name": "Attire",
@@ -15,7 +22,24 @@
     },
     {
       "name": "Skin Tone",
-      "colors": []
+      "colors": [
+        "#d58248",
+        "#ffbe60"
+      ]
+    },
+    {
+      "name": "Bandana",
+      "colors": [
+        "#28262b",
+        "#6f411f",
+        "#ffc25a"
+      ]
+    },
+    {
+      "name": "Horn",
+      "colors": [
+        "#5d362f"
+      ]
     }
   ],
   "information": [
