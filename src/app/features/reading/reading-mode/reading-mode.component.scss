@@ -23,12 +23,6 @@
   font-size: 13px;
 }
 
-.toolbar {
-  display: flex;
-  gap: 6px;
-  margin-bottom: 6px;
-}
-
 .chapter-title {
   flex: 1;
   font-family: var(--font-display);
@@ -160,6 +154,4 @@
 
 .empty {
   padding: 40px;
-  color: var(--ink-soft);
-  font-style: italic;
 }

@@ -1,6 +1,7 @@
 import { DOCUMENT } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { Character } from '../../../core/models';
 import { StoryDataService } from '../../../core/services/story-data.service';
 import { EditModeService } from '../../../core/services/edit-mode.service';
 import { IconComponent } from '../../../shared/icon/icon.component';
@@ -25,6 +26,11 @@ export class CharacterManagerComponent {
     const name = prompt('Character name?', 'New Character');
     if (!name) return;
     this.store.addCharacter(name);
+  }
+
+  remove(character: Character): void {
+    if (!confirm(`Delete "${character.name}"? This cannot be undone.`)) return;
+    this.store.deleteCharacter(character.id);
   }
 
   profilePhotoUrl(filename: string): string | null {

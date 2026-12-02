@@ -33,7 +33,8 @@
             "styles": [
               "src/styles.scss",
               "src/app/shared/flairs/animations.scss",
-              "src/app/shared/flairs/buttons.scss"
+              "src/app/shared/flairs/buttons.scss",
+              "src/app/shared/flairs/page-template.scss"
             ]
           },
           "configurations": {
