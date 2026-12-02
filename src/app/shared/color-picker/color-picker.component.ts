@@ -10,6 +10,7 @@ import {
 } from '@angular/core';
 import { StoryDataService } from '../../core/services/story-data.service';
 import { IconComponent } from '../icon/icon.component';
+import { CopyableColorSwatchComponent } from '../copyable-color-swatch/copyable-color-swatch.component';
 
 interface ColorPreset {
   color: string;
@@ -35,7 +36,7 @@ function normalizeHexColor(value: string): string | null {
   host: {
     '[class.open]': 'isOpen',
   },
-  imports: [IconComponent],
+  imports: [IconComponent, CopyableColorSwatchComponent],
 })
 export class ColorPickerComponent {
   @Input({ required: true }) color!: string;

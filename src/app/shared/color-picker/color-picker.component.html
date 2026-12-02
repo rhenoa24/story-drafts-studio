@@ -16,7 +16,7 @@
     @if (activeTab === 'custom') {
     <div class="picker-content custom-picker">
       <input type="color" [value]="color" (change)="setCustomColor($event)" />
-      <code>{{ color }}</code>
+      <app-copyable-color-swatch [color]="color" [showHex]="true" />
       <button type="button" class="btn subtle" (click)="pasteFromClipboard()">
         <app-icon icon="clipboard"></app-icon>
       </button>

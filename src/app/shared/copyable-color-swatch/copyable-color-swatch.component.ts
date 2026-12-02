@@ -1,5 +1,5 @@
 import { DOCUMENT } from '@angular/common';
-import { Component, Input, inject } from '@angular/core';
+import { Component, DestroyRef, Input, inject, signal } from '@angular/core';
 import { readableTextColor } from '../../core/utils/color.util';
 import { IconComponent } from '../icon/icon.component';
 
@@ -15,12 +15,22 @@ export class CopyableColorSwatchComponent {
   @Input() showHex = false;
 
   private readonly document = inject(DOCUMENT);
+  private readonly destroyRef = inject(DestroyRef);
+  private copyFeedbackTimer: ReturnType<typeof setTimeout> | undefined;
+  readonly copied = signal(false);
+
+  constructor() {
+    this.destroyRef.onDestroy(() => {
+      if (this.copyFeedbackTimer !== undefined) clearTimeout(this.copyFeedbackTimer);
+    });
+  }
 
   get textColor(): string {
     return readableTextColor(this.color);
   }
 
   async copyColor(): Promise<void> {
+    this.showCopiedFeedback();
     const clipboard = this.document.defaultView?.navigator.clipboard;
     if (!clipboard) {
       console.error('Could not copy color to clipboard: Clipboard API is unavailable.');
@@ -32,5 +42,15 @@ export class CopyableColorSwatchComponent {
     } catch (error) {
       console.error('Could not copy color to clipboard.', error);
     }
+  }
+
+  private showCopiedFeedback(): void {
+    if (this.copied()) return;
+    this.copied.set(true);
+    if (this.copyFeedbackTimer !== undefined) clearTimeout(this.copyFeedbackTimer);
+    this.copyFeedbackTimer = setTimeout(() => {
+      this.copied.set(false);
+      this.copyFeedbackTimer = undefined;
+    }, 1000);
   }
 }

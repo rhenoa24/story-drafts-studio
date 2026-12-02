@@ -5,3 +5,6 @@
   <span>{{ color }}</span>&nbsp;<app-icon icon="copy"></app-icon>
   }
 </button>
+@if (copied()) {
+  <span class="copy-feedback" role="status" aria-live="polite">Copied!</span>
+}

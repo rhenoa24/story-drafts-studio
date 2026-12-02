@@ -11,8 +11,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 34px;
-  min-height: 34px;
+  min-width: 35px;
+  min-height: 35px;
   padding: 4px;
 }
 
@@ -86,6 +86,7 @@
     height: 36px;
     padding: 2px;
     cursor: pointer;
+    flex: 1;
   }
 }
 
@@ -103,11 +104,11 @@
   color: inherit;
   text-align: left;
   cursor: pointer;
-}
 
-.preset-color:hover,
-.preset-color:focus-visible {
-  background: var(--paper);
+  &:hover,
+  &:focus-visible {
+    background: var(--paper);
+  }
 }
 
 .preset-names {
@@ -116,10 +117,4 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-.picker-error {
-  margin: 0;
-  color: var(--dialogue);
-  font-size: 12px;
 }
