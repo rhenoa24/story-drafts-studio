@@ -1,0 +1,67 @@
+{
+  "profilePhoto": "argyll.jpg",
+  "colorSheet": [
+    {
+      "name": "Hair",
+      "colors": []
+    },
+    {
+      "name": "Eyes",
+      "colors": []
+    },
+    {
+      "name": "Attire",
+      "colors": []
+    },
+    {
+      "name": "Skin Tone",
+      "colors": []
+    }
+  ],
+  "information": [
+    {
+      "label": "Gender",
+      "value": ""
+    },
+    {
+      "label": "Race",
+      "value": ""
+    },
+    {
+      "label": "Hometown",
+      "value": ""
+    },
+    {
+      "label": "Affiliation",
+      "value": ""
+    },
+    {
+      "label": "Role",
+      "value": ""
+    }
+  ],
+  "relationships": [],
+  "battle": [
+    {
+      "label": "Clan Deity",
+      "value": ""
+    },
+    {
+      "label": "Affinity",
+      "value": ""
+    },
+    {
+      "label": "Weapon",
+      "value": ""
+    },
+    {
+      "label": "Class",
+      "value": ""
+    }
+  ],
+  "concept": [],
+  "id": "char-m29n70z",
+  "name": "Argyll",
+  "description": "Champion of the Ark",
+  "nameplateColor": "#8dbea0"
+}

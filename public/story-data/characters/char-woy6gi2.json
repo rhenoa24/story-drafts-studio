@@ -1,9 +1,5 @@
 {
-  "id": "char-woy6gi2",
-  "name": "Gladius",
-  "description": "The Crown Prince of Regalia on a journey to find the Crystal and restore peace in the realm. Gladius harbors a mysterious affliction of deep grief and sorrow from a far-off memory that couldn't be recalled.",
-  "nameplateColor": "#006931",
-  "profilePhoto": "",
+  "profilePhoto": "gladius.jpg",
   "colorSheet": [
     {
       "name": "Hair",
@@ -63,5 +59,9 @@
       "value": ""
     }
   ],
-  "concept": []
+  "concept": [],
+  "id": "char-woy6gi2",
+  "name": "Gladius",
+  "description": "The Crown Prince of Regalia on a journey to find the Crystal and restore peace in the realm. Gladius harbors a mysterious affliction of deep grief and sorrow from a far-off memory that couldn't be recalled.",
+  "nameplateColor": "#507411"
 }
