@@ -10,29 +10,6 @@ import { SceneBlock } from '../../../../core/models';
   styleUrl: './scene-block-editor.component.scss'
 })
 export class SceneBlockEditorComponent {
-  readonly backgroundOptions = [
-    'city.jpg',
-    'creek.jpg',
-    'forest.jpg',
-    'lab.jpg',
-    'menu.jpg',
-    'ruins.jpg',
-    'sunrise.jpg',
-    'sunset.jpg',
-    'underwater.jpg',
-  ];
-  readonly musicOptions = [
-    'argyll.ogg',
-    'atlas.ogg',
-    'gladius.ogg',
-    'kokoro.ogg',
-    'niro.ogg',
-    'nona.ogg',
-    'octavio.ogg',
-    'saburo.ogg',
-    'ventus.ogg',
-  ];
-
   @Input({ required: true }) block!: SceneBlock;
   @Output() patch = new EventEmitter<Partial<SceneBlock>>();
 }
