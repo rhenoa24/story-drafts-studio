@@ -35,51 +35,42 @@
   "information": [
     {
       "label": "Gender",
-      "value": "Male"
+      "value": ""
     },
     {
       "label": "Race",
-      "value": "Human"
+      "value": ""
     },
     {
       "label": "Hometown",
-      "value": "Golden Creek"
+      "value": ""
     },
     {
       "label": "Affiliation",
-      "value": "Knights of the Round"
-    },
-    {
-      "label": "Occupation",
-      "value": "Informant / Carpenter"
-    }
-  ],
-  "relationships": [
-    {
-      "characterId": "char-8bysmld",
-      "type": "Combat Partner"
-    }
-  ],
-  "battle": [
-    {
-      "label": "Clan Deity",
-      "value": "Odin"
-    },
-    {
-      "label": "Affinity",
-      "value": "Metal"
-    },
-    {
-      "label": "Weapon",
-      "value": "Longsword"
-    },
-    {
-      "label": "Class",
-      "value": "Samurai"
+      "value": ""
     },
     {
       "label": "Role",
-      "value": "Melee DPS"
+      "value": ""
+    }
+  ],
+  "relationships": [],
+  "battle": [
+    {
+      "label": "Clan Deity",
+      "value": ""
+    },
+    {
+      "label": "Affinity",
+      "value": ""
+    },
+    {
+      "label": "Weapon",
+      "value": ""
+    },
+    {
+      "label": "Class",
+      "value": ""
     }
   ],
   "concept": [],

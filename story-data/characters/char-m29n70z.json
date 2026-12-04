@@ -37,51 +37,42 @@
   "information": [
     {
       "label": "Gender",
-      "value": "Male"
+      "value": ""
     },
     {
       "label": "Race",
-      "value": "Elf"
+      "value": ""
     },
     {
       "label": "Hometown",
-      "value": "Sylva Phantasia"
+      "value": ""
     },
     {
       "label": "Affiliation",
-      "value": "Knights of the Round"
-    },
-    {
-      "label": "Occupation",
-      "value": "Pilot / Goldsmith"
-    }
-  ],
-  "relationships": [
-    {
-      "characterId": "char-9ut7m43",
-      "type": "Combat Partner"
-    }
-  ],
-  "battle": [
-    {
-      "label": "Guardian Deity",
-      "value": "The Ark"
-    },
-    {
-      "label": "Affinity",
-      "value": "Arcane"
-    },
-    {
-      "label": "Weapon",
-      "value": "Planisphere"
-    },
-    {
-      "label": "Class",
-      "value": "Astrologian"
+      "value": ""
     },
     {
       "label": "Role",
-      "value": "Support"
+      "value": ""
+    }
+  ],
+  "relationships": [],
+  "battle": [
+    {
+      "label": "Clan Deity",
+      "value": ""
+    },
+    {
+      "label": "Affinity",
+      "value": ""
+    },
+    {
+      "label": "Weapon",
+      "value": ""
+    },
+    {
+      "label": "Class",
+      "value": ""
     }
   ],
   "concept": [],

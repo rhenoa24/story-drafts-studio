@@ -1,0 +1,26 @@
+{
+  "id": "codex-zayqut7",
+  "title": "Guardians",
+  "sections": [
+    {
+      "type": "text",
+      "heading": "",
+      "markdown": "Guardians are mystical beings, each gifted by the ancient guardian's power. They protect all creatures under their respective Domain. Similar to their master, they channel their gifts of powerful magic unto their Champions, who are deemed worthy by them and succeeded in their prepared Trials.\n\nAs new life came and adapted to their environment, the Domains evolved different races which resembles their protector guardian. These people formed their own nations revering their own Guardians, forming their own culture and civilizations."
+    },
+    {
+      "type": "text",
+      "heading": "The Primordial",
+      "markdown": "### <span style=\"color:#A2130B\">Ifrit</span>\n### <span style=\"color:#3788D7\">Leviathan</span>\n### <span style=\"color:#F7B869\">Odin</span>\n### <span style=\"color:#590193\">Ramuh</span>\n### <span style=\"color:#CD6218\">Titan</span>\n### <span style=\"color:#F7BEDE\">Bahamut</span>\n### <span style=\"color:#691232\">Diabolos</span>"
+    },
+    {
+      "type": "text",
+      "heading": "The Artificial",
+      "markdown": "### <span style=\"color:#8DBEA0\">Ark</span>\n### <span style=\"color:#99B7C4\">Alexander</span>"
+    },
+    {
+      "type": "text",
+      "heading": "The Newborn",
+      "markdown": "### <span style=\"color:#317F12\">Sylph</span>\n### <span style=\"color:#BCC0F8\">Fenrir</span>"
+    }
+  ]
+}

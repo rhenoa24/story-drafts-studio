@@ -45,51 +45,42 @@
   "information": [
     {
       "label": "Gender",
-      "value": "Female"
+      "value": ""
     },
     {
       "label": "Race",
-      "value": "Wyrmkin"
+      "value": ""
     },
     {
       "label": "Hometown",
-      "value": "Serpent Nest"
+      "value": ""
     },
     {
       "label": "Affiliation",
-      "value": "Knights of the Round"
-    },
-    {
-      "label": "Occupation",
-      "value": "Vice Captain / Fisher"
-    }
-  ],
-  "relationships": [
-    {
-      "characterId": "char-cnv9m7o",
-      "type": "Partner in Command"
-    }
-  ],
-  "battle": [
-    {
-      "label": "Clan Deity",
-      "value": "Leviathan"
-    },
-    {
-      "label": "Affinity",
-      "value": "Water"
-    },
-    {
-      "label": "Weapon",
-      "value": "Spear"
-    },
-    {
-      "label": "Class",
-      "value": "Dragoon"
+      "value": ""
     },
     {
       "label": "Role",
-      "value": "Melee DPS"
+      "value": ""
+    }
+  ],
+  "relationships": [],
+  "battle": [
+    {
+      "label": "Clan Deity",
+      "value": ""
+    },
+    {
+      "label": "Affinity",
+      "value": ""
+    },
+    {
+      "label": "Weapon",
+      "value": ""
+    },
+    {
+      "label": "Class",
+      "value": ""
     }
   ],
   "concept": [],

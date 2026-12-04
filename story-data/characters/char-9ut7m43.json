@@ -36,51 +36,42 @@
   "information": [
     {
       "label": "Gender",
-      "value": "Female"
+      "value": ""
     },
     {
       "label": "Race",
-      "value": "Dwarf-Elf"
+      "value": ""
     },
     {
       "label": "Hometown",
-      "value": "Subterranean Port"
+      "value": ""
     },
     {
       "label": "Affiliation",
-      "value": "Knights of the Round"
-    },
-    {
-      "label": "Occupation",
-      "value": "Blacksmith"
-    }
-  ],
-  "relationships": [
-    {
-      "characterId": "char-m29n70z",
-      "type": "Combat Partner"
-    }
-  ],
-  "battle": [
-    {
-      "label": "Clan Deity",
-      "value": "Titan"
-    },
-    {
-      "label": "Affinity",
-      "value": "Earth"
-    },
-    {
-      "label": "Weapon",
-      "value": "Gauntlets"
-    },
-    {
-      "label": "Class",
-      "value": "Pugilist"
+      "value": ""
     },
     {
       "label": "Role",
-      "value": "Tank / Melee DPS"
+      "value": ""
+    }
+  ],
+  "relationships": [],
+  "battle": [
+    {
+      "label": "Clan Deity",
+      "value": ""
+    },
+    {
+      "label": "Affinity",
+      "value": ""
+    },
+    {
+      "label": "Weapon",
+      "value": ""
+    },
+    {
+      "label": "Class",
+      "value": ""
     }
   ],
   "concept": [],

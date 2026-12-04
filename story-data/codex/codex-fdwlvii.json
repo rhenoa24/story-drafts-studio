@@ -4,31 +4,6 @@
   "sections": [
     {
       "type": "text",
-      "heading": "Arcadia",
-      "markdown": "Arcadia is a floating continent surrounded by tall mountain ranges obscuring what is beyond. It has a vast biodiversity with different kinds of life inhabiting on it. These inhabitants do not know what exactly is beyond their borders, the common knowledge was there was nothing but an endless sea of clouds that can be seen on the other side of the mountains peak. Such knowledge actually speaks truth and it is only an unsolved mystery as ages goes by. Instead of wondering what is beyond, its people focuses on defending itself from a common enemy: Fiends and Daemons; which spawn from the depth of the continent's earth called as Gates of the Abyss.\n\nThe very nature of this environment reveals a deeper history before the events of The Crystal of Light Project.\n\nThere are four founding kingdoms, Regalia, Caeruleum, Navitas and Sylva. There are Temples across the continent where divine beings known as Guardians who conducts Trials to find someone worthy as their Champions. The Kingdom of Regalia gathers all Champions, representing different races, who will protect the Crystal, its people and mainly accompanying the Crystal's Champion on their pilgrimage as the prophecy speaks of."
-    },
-    {
-      "type": "text",
-      "heading": "Kingdom of Regalia",
-      "markdown": "Coast Apricus [Ifrit's Domain]\nMt. Igneus [Ifrit's Temple]\nGolden Creek [Odin's Domain]\nKami Shrine [Odin's Temple]"
-    },
-    {
-      "type": "text",
-      "heading": "Caeruleum Sea",
-      "markdown": "Serpent Nest [Leviathan's Domain]\nPristis Sanctum [Leviathan's Temple]\nMagus Cape [Ramuh's Temple]"
-    },
-    {
-      "type": "text",
-      "heading": "Navitas Central City",
-      "markdown": "Subterranean Port [Titan + Ramuh Domain]\nLost Fortress [Alexander's Temple]\nLair Vanus [Diabolos's Temple]"
-    },
-    {
-      "type": "text",
-      "heading": "Sylva Phantasia ",
-      "markdown": "Petra Plateau [Titan's Temple]\nWindy Meadow [Garuda's Domain]\nFrigid Cove [Fenrir's Domain]\nDragon's Den [Bahamut's Temple]"
-    },
-    {
-      "type": "text",
       "heading": "",
       "markdown": "The world's locations are envisioned to be vast and diverse environments. Each project title focuses on a main setting where the events unfold primarily"
     },
@@ -36,6 +11,51 @@
       "type": "photo",
       "filename": "menu.jpg",
       "caption": ""
+    },
+    {
+      "type": "text",
+      "heading": "Arcadia",
+      "markdown": "Arcadia is a floating continent surrounded by tall mountain ranges obscuring what is beyond. It has a vast biodiversity with different kinds of life inhabiting on it. These inhabitants do not know what exactly is beyond their borders, the common knowledge was there was nothing but an endless sea of clouds that can be seen on the other side of the mountains peak. Such knowledge actually speaks truth and it is only an unsolved mystery as ages goes by. Instead of wondering what is beyond, its people focuses on defending itself from a common enemy: Fiends and Daemons; which spawn from the depth of the continent's earth called as Gates of the Abyss.\n\nThe very nature of this environment reveals a deeper history before the events of The Crystal of Light Project.\n\nThere are four founding kingdoms, Regalia, Caeruleum, Navitas and Sylva. There are Temples across the continent where divine beings known as Guardians who conducts Trials to find someone worthy as their Champions. The Kingdom of Regalia gathers all Champions, representing different races, who will protect the Crystal, its people and mainly accompanying the Crystal's Champion on their pilgrimage as the prophecy speaks of."
+    },
+    {
+      "type": "photo",
+      "filename": "sunrise.jpg",
+      "caption": ""
+    },
+    {
+      "type": "text",
+      "heading": "Kingdom of Regalia",
+      "markdown": "Coast Apricus [Ifrit's Domain]\nMt. Igneus [Ifrit's Temple]\nGolden Creek [Odin's Domain]\nKami Shrine [Odin's Temple]"
+    },
+    {
+      "type": "photo",
+      "filename": "underwater.jpg",
+      "caption": ""
+    },
+    {
+      "type": "text",
+      "heading": "Caeruleum Sea",
+      "markdown": "Serpent Nest [Leviathan's Domain]\nPristis Sanctum [Leviathan's Temple]\nMagus Cape [Ramuh's Temple]"
+    },
+    {
+      "type": "photo",
+      "filename": "city.jpg",
+      "caption": ""
+    },
+    {
+      "type": "text",
+      "heading": "Navitas Central City",
+      "markdown": "Subterranean Port [Titan + Ramuh Domain]\nLost Fortress [Alexander's Temple]\nLair Vanus [Diabolos's Temple]"
+    },
+    {
+      "type": "photo",
+      "filename": "forest.jpg",
+      "caption": ""
+    },
+    {
+      "type": "text",
+      "heading": "Sylva Phantasia ",
+      "markdown": "Petra Plateau [Titan's Temple]\nWindy Meadow [Garuda's Domain]\nFrigid Cove [Fenrir's Domain]\nDragon's Den [Bahamut's Temple]"
     }
   ],
   "nameplateColor": "#5184d2"

@@ -56,43 +56,35 @@
     },
     {
       "label": "Affiliation",
-      "value": "Knights of the Round"
+      "value": "King's Glaive"
     },
     {
-      "label": "Occupation",
-      "value": "Crown Advisor, Mentor, Bodyguard, Commander"
+      "label": "Role",
+      "value": "Crown Advisor, Mentor, Bodyguard"
     }
   ],
   "relationships": [
     {
       "characterId": "char-woy6gi2",
-      "type": "Royal Duty and Closest Friend"
-    },
-    {
-      "characterId": "char-1spqxcx",
-      "type": "Missing Twin"
+      "type": "His Duty and Closest Friend"
     }
   ],
   "battle": [
     {
       "label": "Clan Deity",
-      "value": "???"
+      "value": ""
     },
     {
       "label": "Affinity",
-      "value": "Physical Amplification"
+      "value": ""
     },
     {
       "label": "Weapon",
-      "value": "Dual Blades"
+      "value": ""
     },
     {
       "label": "Class",
-      "value": "Rouge"
-    },
-    {
-      "label": "Role",
-      "value": "Melee DPS / Tank"
+      "value": ""
     }
   ],
   "concept": [],
