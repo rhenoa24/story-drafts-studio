@@ -95,6 +95,17 @@ export class CodexArticleComponent {
     this.updateArticle(article.id, { sections });
   }
 
+  moveSection(article: CodexArticle, index: number, offset: -1 | 1): void {
+    const target = index + offset;
+    if (!Number.isInteger(index) || index < 0 || target < 0 || target >= article.sections.length) {
+      return;
+    }
+
+    const sections = [...article.sections];
+    [sections[index], sections[target]] = [sections[target], sections[index]];
+    this.updateArticle(article.id, { sections });
+  }
+
   removeSection(article: CodexArticle, index: number): void {
     this.updateArticle(article.id, {
       sections: article.sections.filter((_, sectionIndex) => sectionIndex !== index),

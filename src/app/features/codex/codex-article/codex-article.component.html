@@ -44,6 +44,14 @@
     <div class="section-heading">
       <input aria-label="Concept section heading" placeholder="Section heading" [ngModel]="section.heading"
         (ngModelChange)="updateTextSection(article, index, { heading: $event })" />
+      <button class="btn subtle icon-only" type="button" aria-label="Move text section up"
+        [disabled]="index === 0" (click)="moveSection(article, index, -1)">
+        <app-icon icon="arrowUp"></app-icon>
+      </button>
+      <button class="btn subtle icon-only" type="button" aria-label="Move text section down"
+        [disabled]="index === article.sections.length - 1" (click)="moveSection(article, index, 1)">
+        <app-icon icon="arrowDown"></app-icon>
+      </button>
       <button class="btn danger icon-only" type="button" aria-label="Delete text section"
         (click)="removeSection(article, index)">
         <app-icon icon="delete"></app-icon>
@@ -67,6 +75,14 @@
   <section class="codex-section photo-section">
     <div class="section-heading">
       <span class="eyebrow">Photo section</span>
+      <button class="btn subtle icon-only" type="button" aria-label="Move photo section up"
+        [disabled]="index === 0" (click)="moveSection(article, index, -1)">
+        <app-icon icon="arrowUp"></app-icon>
+      </button>
+      <button class="btn subtle icon-only" type="button" aria-label="Move photo section down"
+        [disabled]="index === article.sections.length - 1" (click)="moveSection(article, index, 1)">
+        <app-icon icon="arrowDown"></app-icon>
+      </button>
       <button class="btn danger icon-only" type="button" aria-label="Delete photo section"
         (click)="removeSection(article, index)">
         <app-icon icon="delete"></app-icon>

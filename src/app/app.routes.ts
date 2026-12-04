@@ -21,18 +21,22 @@ export const routes: Routes = [
   {
     path: 'collections',
     component: CollectionListComponent,
+    data: { bgm: 'music/rain_stops_goodbye.ogg' },
   },
   {
     path: 'characters',
     component: CharacterManagerComponent,
+    data: { bgm: 'music/rain_stops_goodbye.ogg' },
   },
   {
     path: 'chapters',
     component: ChapterListComponent,
+    data: { bgm: 'music/rain_stops_goodbye.ogg' },
   },
   {
     path: 'codex',
     component: CodexListComponent,
+    data: { bgm: 'music/rain_stops_goodbye.ogg' },
   },
   //
   {
@@ -44,14 +48,17 @@ export const routes: Routes = [
     path: 'chapters/:id/edit',
     canActivate: [editModeGuard],
     component: ChapterEditorComponent,
+    data: { bgm: 'music/rain_stops_goodbye.ogg' },
   },
   {
     path: 'characters/:id',
-    component: CharacterProfileComponent
+    component: CharacterProfileComponent,
+    data: { bgm: 'music/rain_stops_goodbye.ogg' },
   },
   {
     path: 'codex/:id',
     component: CodexArticleComponent,
+    data: { bgm: 'music/rain_stops_goodbye.ogg' },
   },
   //
   { path: '**', redirectTo: '' },
