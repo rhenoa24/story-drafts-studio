@@ -147,3 +147,22 @@ a.btn {
 .concept-heading {
     margin-bottom: 10px;
 }
+
+.concept-content table {
+
+    width: 100%;
+    border-collapse: collapse;
+
+    th,
+    td {
+        padding: 10px 14px;
+        text-align: left;
+        border-bottom: 1px solid var(--rule);
+    }
+
+    th {
+        background-color: var(--rule);
+        font-weight: 600;
+    }
+
+}

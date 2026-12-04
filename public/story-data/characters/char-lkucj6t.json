@@ -67,7 +67,7 @@
     },
     {
       "label": "Affinity",
-      "value": "Light"
+      "value": "Dark"
     },
     {
       "label": "Weapon",
@@ -75,11 +75,11 @@
     },
     {
       "label": "Class",
-      "value": "Paladin"
+      "value": "Dark Knight"
     },
     {
       "label": "Role",
-      "value": "Tank"
+      "value": " Tank / DPS"
     }
   ],
   "concept": [],
