@@ -1,0 +1,132 @@
+{
+  "id": "chap-m4s0mxu",
+  "title": "Into the Royal Catacomb",
+  "collectionIds": [
+    "col-fyz0qm5"
+  ],
+  "blocks": [
+    {
+      "id": "blk-hq4ahxy",
+      "type": "scene",
+      "locationName": "Underground Regalia",
+      "pointOfView": "Gladius",
+      "backgroundLabel": "ruins.jpg",
+      "musicFilename": "synchronicity_1.ogg"
+    },
+    {
+      "id": "blk-0an2cj7",
+      "type": "narration",
+      "markdown": "It is rather dark down here."
+    },
+    {
+      "id": "blk-nj5kne7",
+      "type": "narration",
+      "markdown": "I entered with my eyes closed, torch in hand, in the hope that my sight would adjust more readily. I do hope the precaution proves worthwhile. I can already hear the stone entrance closing behind me."
+    },
+    {
+      "id": "blk-kcxia1x",
+      "type": "narration",
+      "markdown": "The air carries the scent of moss, accompanied by a faint trace of peppermint. How peculiar."
+    },
+    {
+      "id": "blk-c12istu",
+      "type": "narration",
+      "markdown": "At the very least, it is a welcome improvement over the musty stench I had half-expected to find, much like that of Father's old chests."
+    },
+    {
+      "id": "blk-5fwiyyl",
+      "type": "narration",
+      "markdown": "I can hear the faint scrape of my shoes against the ground.\nCurious. I would almost swear I am walking upon carpet."
+    },
+    {
+      "id": "blk-m15y6ej",
+      "type": "narration",
+      "markdown": "I can say with some certainty that this place has been remarkably well maintained. Father did mention that no one had set foot down here in ages. Could it be the work of some preservation magic?"
+    },
+    {
+      "id": "blk-ubxy32f",
+      "type": "dialogue",
+      "characterId": "char-woy6gi2",
+      "isUnknown": false,
+      "markdown": "\"Here I go, Father...\"",
+      "align": "left"
+    },
+    {
+      "id": "blk-gfg031x",
+      "type": "narration",
+      "markdown": "I drew a deep breath and slowly opened my eyes. The light of my torch could illuminate only so much, yet the architecture was unmistakably familiar."
+    },
+    {
+      "id": "blk-jz3ajva",
+      "type": "narration",
+      "markdown": "It bore a striking resemblance to that of our castle above. Perhaps, much like our traditions, the principles of its construction have remained unchanged through the ages."
+    },
+    {
+      "id": "blk-snmz6h5",
+      "type": "dialogue",
+      "characterId": "char-woy6gi2",
+      "isUnknown": false,
+      "markdown": "\"Hello..?\"",
+      "align": "left"
+    },
+    {
+      "id": "blk-0sswnwu",
+      "type": "narration",
+      "markdown": "I called into the darkness, curious to gauge the sheer scale of the underground structure."
+    },
+    {
+      "id": "blk-9cdp2j0",
+      "type": "narration",
+      "markdown": "My voice reverberated against the stone walls, returning to me with an echo that spoke of immense depth and breadth. It reminded me of the interior of a grand cathedral."
+    },
+    {
+      "id": "blk-lof487c",
+      "type": "narration",
+      "markdown": "A royal emerald carpet stretched along my path as I descended the flight of stairs. I can only hope this means I shan't have to contend with an elaborate maze to find my way through."
+    },
+    {
+      "id": "blk-zk7bql3",
+      "type": "narration",
+      "markdown": "From where I stood, I could just make out several branching corridors below."
+    },
+    {
+      "id": "blk-8n39u05",
+      "type": "narration",
+      "markdown": "One of the corridors appears to be faintly illuminated...? Considering these catacombs lie beneath the castle grounds, I cannot imagine what might be casting light down here."
+    },
+    {
+      "id": "blk-41ueyi9",
+      "type": "narration",
+      "markdown": "My hurried footsteps reverberated through the otherwise empty grand hall. Even the flame of my torch seemed to cower before the majesty of this ancient place."
+    },
+    {
+      "id": "blk-qvqhymu",
+      "type": "narration",
+      "markdown": "I was just about to turn right when—"
+    },
+    {
+      "id": "blk-n21h5dt",
+      "type": "dialogue",
+      "characterId": "char-woy6gi2",
+      "isUnknown": false,
+      "markdown": "# \"Ahh!!\"",
+      "align": "left"
+    },
+    {
+      "id": "blk-ms40eae",
+      "type": "dialogue",
+      "characterId": "char-1spqxcx",
+      "isUnknown": true,
+      "markdown": "# \"Gah!! What's a person doing down here?!\"",
+      "align": "right"
+    },
+    {
+      "id": "blk-qffv5pc",
+      "type": "dialogue",
+      "characterId": "char-woy6gi2",
+      "isUnknown": false,
+      "markdown": "### Well! I might very well ask you the same!!",
+      "align": "left"
+    }
+  ]
+}

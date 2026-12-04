@@ -1,0 +1,266 @@
+{
+  "id": "chap-jxsuxzj",
+  "title": "A Stranger in the Catacomb",
+  "collectionIds": [
+    "col-fyz0qm5"
+  ],
+  "blocks": [
+    {
+      "id": "blk-p01ic5j",
+      "type": "scene",
+      "locationName": "Underground Regalia",
+      "pointOfView": "Gladius",
+      "backgroundLabel": "ruins.jpg",
+      "musicFilename": "synchronicity_2.ogg"
+    },
+    {
+      "id": "blk-sehk74x",
+      "type": "dialogue",
+      "characterId": "char-woy6gi2",
+      "isUnknown": false,
+      "markdown": "\"You gave me quite a fright. Might I ask how you came to be down here?\"",
+      "align": "left"
+    },
+    {
+      "id": "blk-mkldktg",
+      "type": "dialogue",
+      "characterId": "char-1spqxcx",
+      "isUnknown": true,
+      "markdown": "\"I fell from up there!\"",
+      "align": "right"
+    },
+    {
+      "id": "blk-o80npu9",
+      "type": "narration",
+      "markdown": "The girl pointed upwards, and my gaze followed her gesture as best it could through the enveloping darkness. To my surprise, a ray of sunlight greeted me. There, high above, was a wide opening in the ceiling!"
+    },
+    {
+      "id": "blk-e0sga0t",
+      "type": "dialogue",
+      "characterId": "char-woy6gi2",
+      "isUnknown": false,
+      "markdown": "\"That is quite a drop! Are you quite certain you are unharmed, milady?\"",
+      "align": "left"
+    },
+    {
+      "id": "blk-8c344s4",
+      "type": "narration",
+      "markdown": "She scoffed, even allowing herself a small laugh."
+    },
+    {
+      "id": "blk-8xemu9l",
+      "type": "dialogue",
+      "characterId": "char-1spqxcx",
+      "isUnknown": true,
+      "markdown": "\"Well, I did manage to break my fall before I hit the ground.\"",
+      "align": "right"
+    },
+    {
+      "id": "blk-qy02tqw",
+      "type": "narration",
+      "markdown": "She then proceeded to wave a rather long wooden branch in my direction."
+    },
+    {
+      "id": "blk-y8x1hfj",
+      "type": "dialogue",
+      "characterId": "char-1spqxcx",
+      "isUnknown": true,
+      "markdown": "\"You see, I'm something of a mage myself.\"",
+      "align": "right"
+    },
+    {
+      "id": "blk-b6nrdrk",
+      "type": "dialogue",
+      "characterId": "char-woy6gi2",
+      "isUnknown": false,
+      "markdown": "\"How remarkable! I've always wanted to meet a mage in person.\"",
+      "align": "left"
+    },
+    {
+      "id": "blk-8210na4",
+      "type": "dialogue",
+      "characterId": "char-woy6gi2",
+      "isUnknown": false,
+      "markdown": "\"Unfortunately, much of my youth was spent within the confines of my own quarters.\"",
+      "align": "left"
+    },
+    {
+      "id": "blk-uyff4i2",
+      "type": "dialogue",
+      "characterId": "char-1spqxcx",
+      "isUnknown": true,
+      "markdown": "\"Wow. You've been quite a sheltered boy, huh?\"",
+      "align": "right"
+    },
+    {
+      "id": "blk-6e13ynh",
+      "type": "narration",
+      "markdown": "She remarked with an amused, rather smug tone."
+    },
+    {
+      "id": "blk-pdk81j4",
+      "type": "dialogue",
+      "characterId": "char-woy6gi2",
+      "isUnknown": false,
+      "markdown": "\"Well, I suppose that's true. It does come with being the Crown Prince, after all.\"",
+      "align": "left"
+    },
+    {
+      "id": "blk-f44hd4o",
+      "type": "narration",
+      "markdown": "I could almost hear her jaw snap shut."
+    },
+    {
+      "id": "blk-f5pfeyp",
+      "type": "dialogue",
+      "characterId": "char-1spqxcx",
+      "isUnknown": true,
+      "markdown": "\"H-How remarkable!\"",
+      "align": "right"
+    },
+    {
+      "id": "blk-gssnxw3",
+      "type": "dialogue",
+      "characterId": "char-1spqxcx",
+      "isUnknown": true,
+      "markdown": "\"You see, I've always wanted to meet a prince in person myself!\"",
+      "align": "right"
+    },
+    {
+      "id": "blk-wb5allm",
+      "type": "narration",
+      "markdown": "She recovered rather remarkably quickly, I must say."
+    },
+    {
+      "id": "blk-ryawenv",
+      "type": "narration",
+      "markdown": "I could scarcely make out the finer details of the mysterious figure before me. One thing was certain: I stood considerably taller than her."
+    },
+    {
+      "id": "blk-hgd8lxm",
+      "type": "narration",
+      "markdown": "Her dark cloak seemed to blend seamlessly with the surrounding shadows, obscuring much of her figure."
+    },
+    {
+      "id": "blk-53nlvz4",
+      "type": "narration",
+      "markdown": "As for her face, she appeared to be wearing a carved fox mask. \nYet, even in the faint glow of my torch, I could make out what seemed to be a rather wide, welcoming smile."
+    },
+    {
+      "id": "blk-7f2xnb7",
+      "type": "dialogue",
+      "characterId": "char-woy6gi2",
+      "isUnknown": false,
+      "markdown": "\"Your attire is rather unusual. Might you be a traveler from distant lands?\"",
+      "align": "left"
+    },
+    {
+      "id": "blk-c0ci40l",
+      "type": "dialogue",
+      "characterId": "char-1spqxcx",
+      "isUnknown": true,
+      "markdown": "\"Well... That sure is a polite way to ask someone lost.\"",
+      "align": "right"
+    },
+    {
+      "id": "blk-0xjdz2y",
+      "type": "dialogue",
+      "characterId": "char-1spqxcx",
+      "isUnknown": true,
+      "markdown": "\"I was just strolling through the fields earlier when the ground beneath me started shaking and suddenly gave way.\"",
+      "align": "right"
+    },
+    {
+      "id": "blk-9jkqdrv",
+      "type": "dialogue",
+      "characterId": "char-1spqxcx",
+      "isUnknown": true,
+      "markdown": "\"May I ask where are we, Your Highness?\"",
+      "align": "right"
+    },
+    {
+      "id": "blk-lah455e",
+      "type": "dialogue",
+      "characterId": "char-woy6gi2",
+      "isUnknown": false,
+      "markdown": "\"We are in the Royal Catacombs, where the Founder King of Regalia was laid to rest.\"",
+      "align": "left"
+    },
+    {
+      "id": "blk-508hncz",
+      "type": "dialogue",
+      "characterId": "char-1spqxcx",
+      "isUnknown": true,
+      "markdown": "\"...Am I... going to be arrested for trespassing?!\"",
+      "align": "right"
+    },
+    {
+      "id": "blk-g7ykoqk",
+      "type": "narration",
+      "markdown": "She nervously fidgeted with her wand, and for a moment, I could almost swear her fox mask had taken on an expression of its own."
+    },
+    {
+      "id": "blk-ln5c2bw",
+      "type": "dialogue",
+      "characterId": "char-woy6gi2",
+      "isUnknown": false,
+      "markdown": "\"Certainly not! You fell through the roof, after all.\"",
+      "align": "left"
+    },
+    {
+      "id": "blk-0rtf8ya",
+      "type": "dialogue",
+      "characterId": "char-woy6gi2",
+      "isUnknown": false,
+      "markdown": "\"If anything, the accident occurred within the royal grounds, and it is our responsibility to see that you are properly compensated.\"",
+      "align": "left"
+    },
+    {
+      "id": "blk-9hb8vpr",
+      "type": "dialogue",
+      "characterId": "char-woy6gi2",
+      "isUnknown": false,
+      "markdown": "\"I could bring the matter before my father at once, especially considering that we are still in the latter stages of our rehabilitation efforts.\"",
+      "align": "left"
+    },
+    {
+      "id": "blk-psy9v40",
+      "type": "dialogue",
+      "characterId": "char-1spqxcx",
+      "isUnknown": true,
+      "markdown": "\"Gah! Do not trouble the Kingdom for that! I am unharmed, see?\"",
+      "align": "right"
+    },
+    {
+      "id": "blk-y5jfwcq",
+      "type": "narration",
+      "markdown": "She still seemed troubled by my presence, despite my reassurances. She lowered her head, and an awkward silence settled between us."
+    },
+    {
+      "id": "blk-f8czbxb",
+      "type": "dialogue",
+      "characterId": "char-woy6gi2",
+      "isUnknown": false,
+      "markdown": "\"My father sent me down here. He mentioned there was something I could retrieve that might prove useful in my quest.\"",
+      "align": "left"
+    },
+    {
+      "id": "blk-ahm6kbc",
+      "type": "dialogue",
+      "characterId": "char-woy6gi2",
+      "isUnknown": false,
+      "markdown": "\"It seems we simply happened to cross paths along the way. Quite the coincidence, wouldn't you say?\"",
+      "align": "left"
+    },
+    {
+      "id": "blk-7xw389m",
+      "type": "narration",
+      "markdown": "I offered her a polite smile, hoping that would suffice for pleasantries.\nMy attention, however, was already returning to the torch. "
+    },
+    {
+      "id": "blk-bm1o1rt",
+      "type": "narration",
+      "markdown": "I was beginning to grow rather concerned about its dwindling flame."
+    }
+  ]
+}
