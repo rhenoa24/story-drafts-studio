@@ -1,40 +1,49 @@
 <div class="fields">
+  @if (block.useCustomSpeaker) {
+  <label class="character">
+    <span class="eyebrow">Speaker name</span>
+    <input type="text" placeholder="NPC name" [ngModel]="block.speakerName ?? ''"
+      (ngModelChange)="patch.emit({ speakerName: $event })" />
+  </label>
+  <label class="nameplate-color">
+    <span class="eyebrow">Nameplate</span>
+    <app-color-picker [color]="block.nameplateColor || '#3A5A6E'" ariaLabel="Nameplate color"
+      (colorChange)="patch.emit({ nameplateColor: $event })" />
+  </label>
+  } @else {
   <label class="character">
     <span class="eyebrow">Character</span>
     <select [ngModel]="block.characterId" (ngModelChange)="patch.emit({ characterId: $event })">
       <option value="" disabled>Choose a character...</option>
       @for (char of characters; track char.id) {
-        <option [value]="char.id">{{ char.name }}</option>
+      <option [value]="char.id">{{ char.name }}</option>
       }
     </select>
   </label>
+  }
 
-  <label class="unknown">
-    <input
-      type="checkbox"
-      [ngModel]="block.isUnknown ?? false"
-      (ngModelChange)="patch.emit({ isUnknown: $event })"
-    />
-    <span>Unknown</span>
-  </label>
+  <div class="checkboxes">
+    <label class="checkbox-field">
+      <input type="checkbox" [ngModel]="block.useCustomSpeaker ?? false"
+        (ngModelChange)="patch.emit({ useCustomSpeaker: $event })" />
+      <span>Custom</span>
+    </label>
+
+    <label class="checkbox-field">
+      <input type="checkbox" [ngModel]="block.isUnknown ?? false" (ngModelChange)="patch.emit({ isUnknown: $event })" />
+      <span>???</span>
+    </label>
+  </div>
 
   <label class="align">
     <span class="eyebrow">Nameplate</span>
     <div class="align-toggle">
-      <button
-        type="button"
-        class="btn subtle"
-        [class.active]="block.align === 'left'"
-        (click)="patch.emit({ align: 'left' })"
-      >
+      <button type="button" class="btn subtle" [class.active]="block.align === 'left'"
+        (click)="patch.emit({ align: 'left' })">
         Left
       </button>
-      <button
-        type="button"
-        class="btn subtle"
-        [class.active]="block.align === 'right'"
-        (click)="patch.emit({ align: 'right' })"
-      >
+      <button type="button" class="btn subtle" [class.active]="block.align === 'right'"
+        (click)="patch.emit({ align: 'right' })">
         Right
       </button>
     </div>
@@ -42,10 +51,6 @@
 </div>
 
 <div class="text-field">
-  <app-markdown-editor
-    [markdown]="block.markdown"
-    label="Dialogue"
-    [rows]="4"
-    (markdownChange)="patch.emit({ markdown: $event })"
-  ></app-markdown-editor>
+  <app-markdown-editor [markdown]="block.markdown" label="Dialogue" [rows]="4"
+    (markdownChange)="patch.emit({ markdown: $event })"></app-markdown-editor>
 </div>

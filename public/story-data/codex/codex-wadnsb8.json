@@ -1,0 +1,37 @@
+{
+  "id": "codex-wadnsb8",
+  "title": "[Initial Draft] Idea: Gladius' Character Struggle",
+  "sections": [
+    {
+      "type": "text",
+      "heading": "",
+      "markdown": "> The main aspect of Gladius’ character is his deep connection to the past, specifically to a character named Noir, who continues to haunt the narrative even 800 years after his fate."
+    },
+    {
+      "type": "text",
+      "heading": "A brief background about Noir",
+      "markdown": "I would describe Noir as a charming character, meant to make the player fall for him regardless of gender. He is an ethereal being who always has a familiar presence beside Gladius during their time together. His sense of maturity and reliability as the King’s advisor forms the foundation of the attraction I want to establish. Just imagine him as someone you find yourself falling for, someone you cannot help but love. A beautiful person.\n\nThe tragedy of his character lies in the fact that he is an immortal being, destined to outlive Gladius and the world he once knew. Yet, through a turn of deliberate events in the past, Noir dies first.\n\nThis death has haunted Gladius across every incarnation over the years and is one of the main mysteries of the story. The present Gladius is unaware of this and has only felt a strange, deep sense of melancholy since birth. The journey will gradually unveil this unresolved grief."
+    },
+    {
+      "type": "text",
+      "heading": "",
+      "markdown": "The player is given the choice to select Gladius’ gender at the start of the story. There are minimal differences to keep the character visually androgynous, leaning slightly masculine to contrast Noir’s androgyny, which leans feminine. In terms of gameplay, the changes are mostly limited to voice acting and certain character interactions where gender becomes a topic, such as in hot spring scenes.\n\nI have also explored an interesting angle with this gender dynamic. For the longest time, I envisioned Gladius as the Crown Prince of Regalia. However, portraying Gladius as a female character proved equally compelling, so I am currently exploring both paths, with a slight preference toward Gladius being female.\n\nI have also considered a way to ensure that the player experiences Gladius’ internal struggle regardless of the selected gender throughout the main story."
+    },
+    {
+      "type": "text",
+      "heading": "If the player chooses Gladius as a female character:",
+      "markdown": "Gladius’ backstory arc revolves around the fact that she is not the Crown Prince, but rather a princess. This is not public knowledge, even among the Round Table, and due to how she presents herself, she is widely perceived as the Crown Prince.\n\nShe gently opens up about this during the trip to the hot springs early in their journey, much to the surprise of the male knights. She explains that, perhaps even with her father’s awareness, it was never made clear. People naturally assume that a king would have a son to inherit the throne. Her social withdrawal at a young age further reinforced this perception.\n\nShe maintains the facade because she wants to be seen as capable of leading her people, rather than as a bride for someone seeking the chance to rule Regalia.\n\n> “I wish to rule my people, as my father and his forefathers did before him. For royalty, it is only natural to see unions as political advantage. Back then, I believed that once the truth came to light, I would be seen as something like a holy grail, a means for someone to easily become king. I do not wish to be merely a bride.\n\n> Like them, I want the chance to claim the throne and be king.\n\n> …But given the situation now, I doubt anyone would even bother to court me. Even if the truth comes to light, it matters far less to me than it once did. It almost makes me laugh, thinking of those childish worries. After this journey… I am certain I will have proven myself to the world, that I am worthy to be their king.”"
+    },
+    {
+      "type": "text",
+      "heading": "If the player chooses Gladius as a male character:",
+      "markdown": "Gladius is the Crown Prince of Regalia, without question. There are no doubts or political struggles surrounding his right to rule or his place as the next in line in his backstory.\n\nHis arc is quieter and more personal, centered on an emotional conflict rooted in his deep affection for Noir. There is a sense of alienation among his peers, who are naturally drawn to the opposite gender. In contrast, Gladius finds himself unable to love or feel attracted to anyone else, despite being able to recognize beauty.\n\nAs more of his memories with Noir resurface, the pain of his unrequited love deepens. This carries greater impact later in the story, when he realizes that the actions of his past incarnations were meant to save the man he loves, only to find himself once again walking the same path in the present.\n\n> “Recalling the memories we shared makes me wish, even if only for a moment, that I could have been your bride.”"
+    },
+    {
+      "type": "text",
+      "heading": "How it connects: Things could've been easier if I was…",
+      "markdown": "If present-day Gladius is female, the flashback segments involving Noir depict Gladius as a prince. In these memories, the struggle with love becomes more pronounced, symbolizing how deeply Gladius’ current incarnation being born as a girl shapes that emotional conflict.\n\nIf present-day Gladius is male, the flashback segments involving Noir depict Gladius as a princess. In this version, the focus shifts toward the struggle of being seen as a capable king, reflecting the deeper desire tied to Gladius being born as a boy in the present incarnation.\n\nIn both versions, Gladius’ struggles with both rulership and love for Noir remain central, regardless of the player’s choice. It's an endless cycle on it's own.\n\n### However, as the story makes clear, *Gladius can never have both.*\n### *Gladius will always be left alone with the crown.*"
+    }
+  ],
+  "nameplateColor": "#507411"
+}

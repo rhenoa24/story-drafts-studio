@@ -46,9 +46,9 @@
 
             @case ('dialogue') {
             <div class="beat dialogue-beat" [class.right]="block.align === 'right'">
-                <div class="nameplate" [style.background]="characterColor(block.characterId)"
-                    [style.color]="characterTextColor(block.characterId)">
-                    {{ block.isUnknown ? '???' : characterName(block.characterId) }}
+                <div class="nameplate" [style.background]="nameplateColor(block)"
+                    [style.color]="nameplateTextColor(block)">
+                    {{ dialogueName(block) }}
                 </div>
 
                 <div class="dialogue-text markdown-content" [innerHTML]="markdown.render(block.markdown)">

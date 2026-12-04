@@ -176,11 +176,11 @@ Example uses:
 
 Dialogue Blocks represent spoken conversations.
 
-Each dialogue references a Character instead of storing duplicated information.
+A dialogue can reference a Character or use a manually entered speaker name and nameplate color for NPCs and one-off voices.
 
 Properties include:
 
-- Character
+- Character or manual speaker name and nameplate color
 - Dialogue text
 - Nameplate alignment (Left / Right)
 
@@ -206,7 +206,7 @@ Their JSON files support:
 
 Profiles are read-only by default. Unlock and enable Edit Mode to edit fields; empty profile fields are omitted in read mode. Character data is saved in the local draft and included in the exported per-character JSON files.
 
-Dialogue Blocks reference characters by ID rather than storing duplicated information. This allows character changes to automatically update throughout every chapter.
+Character-backed Dialogue Blocks reference characters by ID, so character changes automatically update throughout every chapter. Manual speaker names and nameplate colors are stored on the dialogue block for NPCs and one-off voices.
 
 # Codex
 

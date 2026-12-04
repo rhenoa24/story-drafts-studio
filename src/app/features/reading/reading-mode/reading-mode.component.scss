@@ -107,7 +107,7 @@
   font-size: 13px;
 }
 
-.narration-beat {
+* {
   font-family: var(--font-display);
 }
 
@@ -130,7 +130,8 @@
 }
 
 .dialogue-text {
-  font-family: var(--font-body);
+  margin-top: 0.75em;
+  font-size: 20px;
 }
 
 .end-beat {

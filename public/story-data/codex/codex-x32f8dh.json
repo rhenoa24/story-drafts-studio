@@ -1,0 +1,32 @@
+{
+  "id": "codex-x32f8dh",
+  "title": "[Initial Draft] King's Play",
+  "sections": [
+    {
+      "type": "text",
+      "heading": "",
+      "markdown": "Basically, Chess + Game of the Generals + Fire Emblem"
+    },
+    {
+      "type": "text",
+      "heading": "Initial Rules of the Game",
+      "markdown": "1. Depending on the battlefield (midgame chess), there are limited number of Champions to deploy.\n2. Each player can assign a chess piece / position to any Champion. (Pawn, Bishop, Knight, Rook, Queen, King)\n3. However, you only know your positions and you do not know where your opponent King's assigned position.\n4. Both sides will have no prior knowledge what chess pieces are assigned to all Champions. This includes the King piece.\n5. Which player will have the First Turn depends on a coin toss (who plays White/Black)\n6. Both players should have a chance to win by checkmate on the opponent King.\n7. During the game, the king must remember what chess piece each opponent's Champion hold, since it will be revealed once they take a turn or when a King is checked. (The player can mark a champion, like predicting numbers in Sudoku)\n\nIt's important to pick a midgame chess fight as reference where both sides have a chance to win. But hey, since it's playing Chess blindly, maybe a losing side will win with help of absolute blunder. "
+    },
+    {
+      "type": "text",
+      "heading": "Game Phases Idea",
+      "markdown": "Similar to Fire Emblem, the turn-based tactics RPG, character stats matter because that's how you do damage. For now, each champion has default stats / no equipment system / EXP system, you are dealt with the cards given to you."
+    },
+    {
+      "type": "text",
+      "heading": "Player Phase / Enemy Phase",
+      "markdown": "1. Each character have a set amount of range of movement during their turn. It's a free-for-all Player Phase. Turn ends depending on player or when all Champions have done their orders.\n\t- Melee Champions can attack 1 square all sides.\n\t- Ranged Champion can attack with a number of square range.\n\t- The type of weapon they wield affects the range of attacks.\nExamples:\n\t\t- Rufus' Battleaxe can do AoE of 3 horizontal squares on where he faces\n\t\t- Atlas' Spear can attack 2 vertical squares in front of her (piercing)\n\t\t- Gladius' Shield can block incoming attacks on him during Enemy Phase (Defense Stance)\n\t\t- Saburo's Katana can parry incoming attacks on him during Enemy Phase (Defense Stance)\n\t\t- Niro's Magic, Quincy's Gun, Ventus' Bow do ranged attacks. The amount of squares range is based on how capable they are.\n\t\t- Healing magic can be casted to replenish lost HP\n\t- There are a total of 16 Champions to pick from. No duplicates allowed, or maybe there can be, to make it more confusingly fun. It's like RTA, some Champions can be banned from the beginning.\n\t- An Outsider can spectate the game as the Umpire (will have Luna's avatar)\n2. While this is a free-for-all deployment / any position (within the designated areas), chess pieces will still be given to the Champions\n3. Eliminating the King piece may end the game early"
+    },
+    {
+      "type": "text",
+      "heading": "King's Play Phase",
+      "markdown": "1. Turns are now changed to the chess behavior, a player's turn ends when Champion is ordered.\n2. A very high-risk high-reward phase, stats do not matter at all, abilities do nothing. Hitting an enemy will OTK (One Turn Kill), but your enemy can also do that to you.\n3. The player that initiates King's Play Phase gets first turn.\n4. Each player initially gets 3 turns each. But each defeated champion on the board increments this. (pressure tactics?) So, initiating this phase can either give you an absolute win or blunder a loss.\n5. Checkmate ends the game early (without eliminating all pieces)\n"
+    }
+  ],
+  "nameplateColor": "#507411"
+}

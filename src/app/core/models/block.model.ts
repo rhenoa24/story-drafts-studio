@@ -21,10 +21,13 @@ export interface NarrationBlock extends BaseBlock {
   markdown: string;
 }
 
-/** A single spoken line, referencing a Character by id. */
+/** A spoken line with either a linked Character or a manually entered speaker. */
 export interface DialogueBlock extends BaseBlock {
   type: 'dialogue';
-  characterId: string;
+  characterId?: string;
+  useCustomSpeaker?: boolean;
+  speakerName?: string;
+  nameplateColor?: string;
   isUnknown?: boolean;
   /** Markdown source. */
   markdown: string;

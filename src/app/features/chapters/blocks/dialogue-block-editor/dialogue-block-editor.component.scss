@@ -6,7 +6,19 @@
      flex: 1;
  }
 
- .unknown {
+ .custom-speaker {
+     flex-direction: row;
+     align-items: center;
+     align-self: flex-end;
+     padding-bottom: 4px;
+ }
+
+ .nameplate-color {
+     flex: none;
+     min-width: auto;
+ }
+
+ .checkbox-field {
      flex-direction: row;
      align-items: center;
      align-self: flex-end;
@@ -26,4 +38,11 @@
 
  .text-field {
      width: 100%;
+ }
+
+
+ .checkboxes input,
+ .align {
+     min-height: auto;
+     flex: none;
  }

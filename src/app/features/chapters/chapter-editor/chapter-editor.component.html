@@ -1,7 +1,7 @@
 @if (chapter(); as chapter) {
 <div class="page">
     <div class="page-head">
-        <div>
+        <div class="chapter-title">
             <span class="eyebrow">Editing Chapter</span><br>
             <input type="text" class="title-input" [ngModel]="chapter.title"
                 (ngModelChange)="store.renameChapter(chapter.id, $event)" />

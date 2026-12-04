@@ -14,7 +14,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { StoryDataService } from '../../../core/services/story-data.service';
 import { SceneMediaService } from '../../../core/services/scene-media.service';
 import { EditModeService } from '../../../core/services/edit-mode.service';
-import { Block, SceneBlock } from '../../../core/models';
+import { Block, DialogueBlock, SceneBlock } from '../../../core/models';
 import { IconComponent } from '../../../shared/icon/icon.component';
 import { readableTextColor } from '../../../core/utils/color.util';
 import { MarkdownService } from '../../../core/services/markdown.service';
@@ -131,21 +131,26 @@ export class ReadingModeComponent implements OnDestroy {
     });
   }
 
-  characterName(id: string): string {
-    return this.store.characterMap().get(id)?.name ?? 'Unknown';
+  dialogueName(block: DialogueBlock): string {
+    if (block.isUnknown) return '???';
+    if (block.useCustomSpeaker) return block.speakerName?.trim() || 'Unknown';
+    return this.characterName(block.characterId);
   }
 
-  characterColor(id: string): string {
-    return this.store.characterMap().get(id)?.nameplateColor ?? '#3A5A6E';
+  private characterName(id?: string): string {
+    return (id ? this.store.characterMap().get(id)?.name : undefined) ?? 'Unknown';
   }
 
-  /**
-   * Picks a readable nameplate text color for a given background.
-   * Falls back to var(--paper) when the background is bright enough that
-   * white text would lose contrast; otherwise white.
-   */
-  characterTextColor(id: string): string {
-    return readableTextColor(this.characterColor(id));
+  private characterColor(id?: string): string {
+    return (id ? this.store.characterMap().get(id)?.nameplateColor : undefined) ?? '#3A5A6E';
+  }
+
+  nameplateColor(block: DialogueBlock): string {
+    return block.useCustomSpeaker ? block.nameplateColor || '#3A5A6E' : this.characterColor(block.characterId);
+  }
+
+  nameplateTextColor(block: DialogueBlock): string {
+    return readableTextColor(this.nameplateColor(block));
   }
 
 }

@@ -1,0 +1,271 @@
+{
+  "id": "chap-fzbpsa7",
+  "title": "Forgotten Origin of the Daemons",
+  "collectionIds": [
+    "col-1fx4uzi"
+  ],
+  "blocks": [
+    {
+      "id": "blk-yeyukaz",
+      "type": "scene",
+      "locationName": "In The Quiet Town of Arcadia",
+      "pointOfView": "",
+      "backgroundLabel": "rural.jpg",
+      "musicFilename": "patchwork_stacatto.ogg"
+    },
+    {
+      "id": "blk-dnt7454",
+      "type": "narration",
+      "markdown": "Well, this is problematic."
+    },
+    {
+      "id": "blk-6vho6tx",
+      "type": "narration",
+      "markdown": "Out of all the seven guardians, this traveler seems to hail from the one settled farthest from all."
+    },
+    {
+      "id": "blk-ie351op",
+      "type": "narration",
+      "markdown": "This person claims to have traveled from one domain to another for many years just to find her in a very enthusiatic manner."
+    },
+    {
+      "id": "blk-cmmyle6",
+      "type": "narration",
+      "markdown": "Another thing is that the watcher made sure to take a different form each visit."
+    },
+    {
+      "id": "blk-bi4gufn",
+      "type": "narration",
+      "markdown": "A man, a woman, a child, or an animal even. "
+    },
+    {
+      "id": "blk-3vrzbxw",
+      "type": "narration",
+      "markdown": "So the watcher dismisses it as *'you got the wrong person'* but the traveler insists because he has *'an amazing memory.'*"
+    },
+    {
+      "id": "blk-odsrhfo",
+      "type": "narration",
+      "markdown": "## This 'dude', as the people call it, is 'nuts.'"
+    },
+    {
+      "id": "blk-92lr76d",
+      "type": "dialogue",
+      "characterId": "",
+      "isUnknown": false,
+      "markdown": "\"I can never forget the goddess that saved me when I was a child.\"",
+      "align": "left",
+      "useCustomSpeaker": true,
+      "nameplateColor": "#D8185B",
+      "speakerName": "The Traveler"
+    },
+    {
+      "id": "blk-zwmvp2y",
+      "type": "dialogue",
+      "characterId": "",
+      "isUnknown": false,
+      "markdown": "\"I have always been mesmerized by your **<span style=\"color:#F18E00\">golden eyes</span>**, your hair like the **<span style=\"color:#1F3358\">night sky</span>** bathing in the moonlight.\"",
+      "align": "left",
+      "useCustomSpeaker": true,
+      "speakerName": "The Traveler",
+      "nameplateColor": "#D8185B"
+    },
+    {
+      "id": "blk-4zwzwt4",
+      "type": "narration",
+      "markdown": "# This is a bad day to take a form which is an accidental duplicate. "
+    },
+    {
+      "id": "blk-syz0yhg",
+      "type": "narration",
+      "markdown": "And a reminder that humans have significantly shorter lifespan compared to those outside this place, for this person spent countless years jumping from one place to another searching for that form which he still clearly remembers while looking fresh and young."
+    },
+    {
+      "id": "blk-dgdbk1c",
+      "type": "dialogue",
+      "characterId": "",
+      "isUnknown": false,
+      "markdown": "*How many years ago was that exactly, a century feels like it passes in a blink of an eye...*",
+      "align": "right",
+      "useCustomSpeaker": true,
+      "speakerName": "Arcadia",
+      "nameplateColor": "#2483FF"
+    },
+    {
+      "id": "blk-v99swks",
+      "type": "narration",
+      "markdown": "The guardian could look into the past but it's *'such a pain.'*"
+    },
+    {
+      "id": "blk-ewofnv3",
+      "type": "narration",
+      "markdown": "When the traveler was asked, he answers:"
+    },
+    {
+      "id": "blk-m3j8vyp",
+      "type": "dialogue",
+      "characterId": "",
+      "isUnknown": false,
+      "markdown": "\"I dunno but I remember ya!\"",
+      "align": "left",
+      "useCustomSpeaker": true,
+      "nameplateColor": "#D8185B",
+      "speakerName": "The Traveler"
+    },
+    {
+      "id": "blk-dyvidsg",
+      "type": "narration",
+      "markdown": "## What does a person do in this kind of situation..?"
+    },
+    {
+      "id": "blk-qrla8rm",
+      "type": "narration",
+      "markdown": "The watcher as observed all life, but this scenario can't help but feel bizarre. The village elder just chuckled on the story. Out of all that lives, he is the only one that knows the watcher's blending existence."
+    },
+    {
+      "id": "blk-fpoueld",
+      "type": "dialogue",
+      "characterId": "",
+      "isUnknown": false,
+      "markdown": "\"You've watched everything unfold from the beginning and you have more time to spare compared to us all.\"",
+      "align": "left",
+      "useCustomSpeaker": true,
+      "speakerName": "Village Elder",
+      "nameplateColor": "#507411"
+    },
+    {
+      "id": "blk-tknqpwu",
+      "type": "dialogue",
+      "characterId": "",
+      "isUnknown": false,
+      "markdown": "\"You've seen life from start to end, so why not experience it?\"",
+      "align": "left",
+      "useCustomSpeaker": true,
+      "speakerName": "Village Elder",
+      "nameplateColor": "#507411"
+    },
+    {
+      "id": "blk-5up63mr",
+      "type": "narration",
+      "markdown": "The watcher guardian was eventually convinced by the village elder who has been its old friend. It kept its form as the <span style=\"color:#F18E00\">young lady</span>, which features are very significant as you can guess at this point."
+    },
+    {
+      "id": "blk-ox33a9d",
+      "type": "narration",
+      "markdown": "The watcher continued one as this \"**<span style=\"color:#2483FF\">Arcadia</span>**\", whom this traveler \"**<span style=\"color:#d8185b\">Vitas</span>**\" hailing from the domain of <span style=\"color:#691232\">**Diabolos**</span>, is infatuated with."
+    },
+    {
+      "id": "blk-zp0qdpe",
+      "type": "narration",
+      "markdown": "To prevent the young man to know its true origins, she sealed its power away which turns it to an ordinary being as the rest and her body to flesh."
+    },
+    {
+      "id": "blk-6wykt6x",
+      "type": "narration",
+      "markdown": "They interact and learn about one another, to which the watcher gains her sense of humanity more and more. She learned how to feel need, feel pain, feel all shades of blue and of course, she felt ***love***."
+    },
+    {
+      "id": "blk-qvtf1o8",
+      "type": "narration",
+      "markdown": "---"
+    },
+    {
+      "id": "blk-dxpgpz2",
+      "type": "scene",
+      "locationName": "",
+      "pointOfView": "",
+      "backgroundLabel": "star.jpg",
+      "musicFilename": "crescent_moon.ogg"
+    },
+    {
+      "id": "blk-in6jr96",
+      "type": "narration",
+      "markdown": "## The home that <span style=\"color:#d8185b\">**Vitas**</span> and <span style=\"color:#2483FF\">**Arcadia**</span> built eventually bore a bundle of love."
+    },
+    {
+      "id": "blk-4g5psts",
+      "type": "narration",
+      "markdown": "### A child was born, bearing the features of the watcher's <span style=\"color:#F18E00\">disguise</span>."
+    },
+    {
+      "id": "blk-fhsty0j",
+      "type": "narration",
+      "markdown": "Hair as dark as <span style=\"color:#1F3358\">**night**</span>, eyes with <span style=\"color:#F18E00\">**golden**</span> shine. Paired with the father's <span style=\"color:#F4AF0A\">**horns**</span> turned gold and pointed-shaped ears."
+    },
+    {
+      "id": "blk-lczm8er",
+      "type": "narration",
+      "markdown": "It is an otherworldly creature of new <span style=\"color:#D8185B\">***life***</span>."
+    },
+    {
+      "id": "blk-ml29y3t",
+      "type": "narration",
+      "markdown": "But as the watcher becomes more aware of life and slowly realizes how her current state is affecting her body, Her vessel is deteriorating for such form is not meant to be used for a long time without her power. "
+    },
+    {
+      "id": "blk-02pjw9n",
+      "type": "narration",
+      "markdown": "With the strange absence of the traces of the watcher, the other Guardians have also began to seek for its presence."
+    },
+    {
+      "id": "blk-wgcz7jp",
+      "type": "narration",
+      "markdown": "# It is time to go back."
+    },
+    {
+      "id": "blk-o4y3mix",
+      "type": "narration",
+      "markdown": "As the time dawns that the watcher must return to its rightful place, her mortal time to tell **<span style=\"color:#D8185B\">Vitas</span>** the truth marches closer."
+    },
+    {
+      "id": "blk-gpv47ij",
+      "type": "narration",
+      "markdown": "**<span style=\"color:#D8185B\">Vitas</span>**, however, had the gist of it from the very beginning."
+    },
+    {
+      "id": "blk-oxuri54",
+      "type": "narration",
+      "markdown": "During their parting, he thanked her as the watcher, for choosing him to spend a lifetime, even if its short, with him."
+    },
+    {
+      "id": "blk-vs6jwv1",
+      "type": "narration",
+      "markdown": "As the watcher will continue to exist beyond his time, he promises his soul be returned to the sky; *so he will continue to watch over her as a star forevermore.*"
+    },
+    {
+      "id": "blk-s442r12",
+      "type": "narration",
+      "markdown": "The mortal flesh passes and the watcher returns to its spiritual sacred form, time passes so differently and like a blink of an eye; a new star was seen at the night sky."
+    },
+    {
+      "id": "blk-xa1lrtu",
+      "type": "narration",
+      "markdown": "## The <span style=\"color:#F18E00\">child</span>'s flesh and blood carried over to the next generations, forming a new lineage."
+    },
+    {
+      "id": "blk-likbqq4",
+      "type": "narration",
+      "markdown": "# Soon after, they were called as the <span style=\"color:#F18E00\">Daemons</span>, praised for their beauty, strength and intellect."
+    },
+    {
+      "id": "blk-lryyjfq",
+      "type": "narration",
+      "markdown": "## They are called that name for resembling the sacredness of Guardians."
+    },
+    {
+      "id": "blk-1z4b62f",
+      "type": "narration",
+      "markdown": "Time went on, and they've been revered as the strongest territory, even independent of a Guardian's protection."
+    },
+    {
+      "id": "blk-qhubafm",
+      "type": "narration",
+      "markdown": "Little did any living being knew, the daemons are direct descendants of the <span style=\"color:#2483FF\">ancient guardian</span>."
+    },
+    {
+      "id": "blk-2h0vggr",
+      "type": "narration",
+      "markdown": "### *And soon, will be its very downfall.*"
+    }
+  ]
+}

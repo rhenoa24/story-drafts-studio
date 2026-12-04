@@ -1,0 +1,64 @@
+{
+  "id": "chap-al4dxax",
+  "title": "Synergies: Interactions",
+  "collectionIds": [
+    "col-r9qhwxx"
+  ],
+  "blocks": [
+    {
+      "id": "blk-bhmml0i",
+      "type": "narration",
+      "markdown": "# Forced Hand"
+    },
+    {
+      "id": "blk-g08msfm",
+      "type": "dialogue",
+      "characterId": "char-fgccntj",
+      "isUnknown": false,
+      "markdown": "\"Argyll, give me this card\"",
+      "align": "left"
+    },
+    {
+      "id": "blk-w79gdgw",
+      "type": "dialogue",
+      "characterId": "char-m29n70z",
+      "isUnknown": false,
+      "markdown": "\"Well, that's just not fair for the others!\"",
+      "align": "right"
+    },
+    {
+      "id": "blk-vxk0viv",
+      "type": "dialogue",
+      "characterId": "char-fgccntj",
+      "isUnknown": false,
+      "markdown": "\"But you always do it for me anyways.\"",
+      "align": "left"
+    },
+    {
+      "id": "blk-foc7to2",
+      "type": "narration",
+      "markdown": "---"
+    },
+    {
+      "id": "blk-yjsa9kw",
+      "type": "narration",
+      "markdown": "# Full Gambit"
+    },
+    {
+      "id": "blk-asdwsad",
+      "type": "dialogue",
+      "characterId": "char-1spqxcx",
+      "isUnknown": false,
+      "markdown": "\"Argyll, I draw four!\"",
+      "align": "left"
+    },
+    {
+      "id": "blk-p7asmtj",
+      "type": "dialogue",
+      "characterId": "char-m29n70z",
+      "isUnknown": false,
+      "markdown": "\"It's not THAT game!\"",
+      "align": "right"
+    }
+  ]
+}
