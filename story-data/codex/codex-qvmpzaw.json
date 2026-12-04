@@ -6,11 +6,6 @@
       "type": "text",
       "heading": "",
       "markdown": "| Elements | Synergies |\n|---|---|\n| Astral + Steel | Forced Hand |\n| Astral + Aether | Full Gambit |\n| Fire + Water | Boiling Depths |\n| Fire + Wind | Fanning Flames |\n| Water + Wind | Tornado |\n| Fire + Earth | Magma |\n| Wind + Ice | Hailstorm |\n| Ice + Water | Avalanche |\n| Earth + Astral | Meteor |\n| Fire + Astral | Supernova |\n| Void + Dragon | Cataclysm |\n| Lightning + Water | Electrocute |\n| Lightning + Steel | Superconductor |\n| Lightning + Fire | Overcharge |"
-    },
-    {
-      "type": "text",
-      "heading": "Interactions",
-      "markdown": "- **Forced Hand**\n\"Argyll, give me this card\"\n\"Well, that's just not fair for the others!\"\n\"But you always do it for me anyways.\"\n\n- **Full Gambit**\n\"Argyll, I draw four!\"\n\"It's not THAT game!\"\n\n- **Boiling Depths**\n- **Fanning Flames**\n- **Tornado**\n- **Magma**\n- **Hailstorm**\n- **Avalanche**\n- **Meteor**\n- **Supernova**\n- **Cataclysm**\n- **Electrocute**\n- **Superconductor**\n- **Overcharge**"
     }
   ]
 }

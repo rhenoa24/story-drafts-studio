@@ -1,8 +1,8 @@
 {
   "id": "chap-orpg03k",
-  "title": "[Initial Draft] The Tale of Arcadia",
+  "title": "The Tale of Arcadia",
   "collectionIds": [
-    "col-fey2v92"
+    "col-1fx4uzi"
   ],
   "blocks": [
     {
@@ -26,7 +26,7 @@
     {
       "id": "blk-giugptl",
       "type": "narration",
-      "markdown": "The guardian gave each a **name** as its first gift."
+      "markdown": "The guardian gave each a **<span style=\"color:#2483FF\">name</span>** as its first gift."
     },
     {
       "id": "blk-6os72a4",
@@ -46,7 +46,7 @@
     {
       "id": "blk-m9ord7z",
       "type": "narration",
-      "markdown": "In the end, the ancient guardian shared all of its own, had nothing left but its eyes that see the past, present, and future."
+      "markdown": "In the end, the ancient guardian shared all of its own, had nothing left but its eyes that see the <span style=\"color:#507411\">**past**</span>, <span style=\"color:#F4AF0A\">**present**</span>, and <span style=\"color:#2483FF\">**future**</span>."
     },
     {
       "id": "blk-dptstyb",
@@ -54,9 +54,15 @@
       "markdown": "With this, the guardian was satisfied and said:"
     },
     {
-      "id": "blk-9niuxqi",
-      "type": "narration",
-      "markdown": "*\"With these gifts, go forth and become the new guardians of this world.\"*"
+      "id": "blk-llkio6p",
+      "type": "dialogue",
+      "characterId": "char-6aqio28",
+      "isUnknown": false,
+      "markdown": "\"With these gifts, go forth and become the new guardians of this world.\"",
+      "align": "left",
+      "useCustomSpeaker": true,
+      "speakerName": "The Ancient Guardian",
+      "nameplateColor": "#2483FF"
     },
     {
       "id": "blk-fpc1q3x",
@@ -97,6 +103,87 @@
       "id": "blk-zn296w9",
       "type": "narration",
       "markdown": "Life naturally wants to give something in return. Surprised, the old guardian explained:"
+    },
+    {
+      "id": "blk-fjwgyrm",
+      "type": "dialogue",
+      "characterId": "",
+      "isUnknown": false,
+      "markdown": "\"I am a powerless guardian. I simply watch this world. I no longer have the power to give protection.\"",
+      "align": "left",
+      "useCustomSpeaker": true,
+      "speakerName": "The Ancient Guardian",
+      "nameplateColor": "#2483FF"
+    },
+    {
+      "id": "blk-id61cjj",
+      "type": "dialogue",
+      "characterId": "",
+      "isUnknown": false,
+      "markdown": "\"This safe haven is a gift more than enough. Let us return the favor by offering something you can't have.\"",
+      "align": "right",
+      "useCustomSpeaker": true,
+      "speakerName": "Humans",
+      "nameplateColor": "#507411"
+    },
+    {
+      "id": "blk-oou6ouu",
+      "type": "narration",
+      "markdown": "As the ancient guardian already knew what it is like to have everything, it, however, lacked one thing."
+    },
+    {
+      "id": "blk-y9fzxnb",
+      "type": "narration",
+      "markdown": "# **A <span style=\"color:#2483FF\">name</span>.**"
+    },
+    {
+      "id": "blk-4n5ctnt",
+      "type": "dialogue",
+      "characterId": "",
+      "isUnknown": false,
+      "markdown": "\"With this peaceful, quiet life as a gift, we name you, <span style=\"color:#2483FF\">Arcadia</span>. And with it, we shall now name this land after you.\"",
+      "align": "right",
+      "useCustomSpeaker": true,
+      "speakerName": "Humans",
+      "nameplateColor": "#507411"
+    },
+    {
+      "id": "blk-awbfzja",
+      "type": "narration",
+      "markdown": "And so the ancient guardian retired, changing forms to visit one successor's domain to another."
+    },
+    {
+      "id": "blk-l8pbs9s",
+      "type": "narration",
+      "markdown": "Blending in as a helping hand. "
+    },
+    {
+      "id": "blk-83epc66",
+      "type": "narration",
+      "markdown": " Just as somebody with the name <span style=\"color:#2483FF\">Arcadia</span>."
+    },
+    {
+      "id": "blk-38jynga",
+      "type": "scene",
+      "locationName": "",
+      "pointOfView": "",
+      "backgroundLabel": "star.jpg",
+      "musicFilename": "crescent_moon.ogg"
+    },
+    {
+      "id": "blk-mva57no",
+      "type": "narration",
+      "markdown": "Time went on as endless as the horizon, the watcher witnessed the return to the sky and fall. "
+    },
+    {
+      "id": "blk-ir7zmnm",
+      "type": "narration",
+      "markdown": "With each person happy on their own, under their guardian's protection, the watcher was greeted with a surprise..."
+    },
+    {
+      "id": "blk-okw4b4q",
+      "type": "narration",
+      "markdown": "### In the land far away from the rest, a traveler appears, claiming it has finally found the girl named <span style=\"color:#2483FF\">Arcadia</span>."
     }
   ]
 }

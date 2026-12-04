@@ -1,0 +1,21 @@
+{
+  "id": "codex-hbqgrnz",
+  "title": "[Initial Draft] Fragmentary Passage",
+  "sections": [
+    {
+      "type": "text",
+      "heading": "",
+      "markdown": "The gift of Lingering Touch is the ability to see memories of the past and attains them as Memory Fragments. Connecting particular fragments unlocks a \"fragmentary passage\", as the name suggests–a story that was severed and wasn't told. This mechanic works as visual cues for puzzle solving segments but mainly on expanding the lore further by revealing side stories of certain characters."
+    },
+    {
+      "type": "text",
+      "heading": "Memories of the Recent Past",
+      "markdown": "**Echo of a Memory**\nThis is a recollection of Gladius' Memory Fragments.\n\n**Anthem of a Heart**\nThis is a recollection of Luna's Memory Fragments.\n\n**Song of a Swan**\nThis is a recollection of Luci's Memory Fragments.\n\n**Hymn of a Guardian**\nThis is a recollection of Aedel's Memory Fragments.\n\n**Overture of a Journey**\nThis is a recollection of Niro's recent Memory Fragments."
+    },
+    {
+      "type": "text",
+      "heading": "Memories of the Distant Past",
+      "markdown": "**Refrain of a Carol**\nThis is a collection of Noel's Memory Fragments.\n\n**Requiem of a Dream**\nThis is a collection of Noir's Memory Fragments.\n\n**Ballad of a Star**\nThis is a collection of Stella's Memory Fragments.\n\n**Prelude of a Legend**\nThis is a collection of Nox's Memory Fragments."
+    }
+  ]
+}
