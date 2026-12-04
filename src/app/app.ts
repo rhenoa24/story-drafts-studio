@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
+import { Component, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
   NavigationEnd,
@@ -19,6 +20,8 @@ import { WelcomeScreenComponent } from './features/welcome/welcome-screen/welcom
   styleUrl: './app.scss',
 })
 export class App {
+  private readonly document = inject(DOCUMENT);
+
   isWelcomeScreen = false;
   editKeywordInvalid = false;
 
@@ -30,6 +33,7 @@ export class App {
   ) {
     this.router.events.pipe(takeUntilDestroyed()).subscribe((event) => {
       if (event instanceof NavigationEnd) {
+        this.scrollToTop();
         let activatedRoute = this.router.routerState.snapshot.root;
         while (activatedRoute.firstChild) {
           activatedRoute = activatedRoute.firstChild;
@@ -37,6 +41,20 @@ export class App {
         const track = activatedRoute.data['bgm'];
         this.backgroundMusic.setTrack(typeof track === 'string' ? track : null);
       }
+    });
+  }
+
+  private scrollToTop(): void {
+    const view = this.document.defaultView;
+    if (!view) return;
+
+    view.requestAnimationFrame(() => {
+      const main = this.document.querySelector<HTMLElement>('.shell-main');
+      if (main) {
+        main.scrollTop = 0;
+        main.scrollLeft = 0;
+      }
+      view.scrollTo(0, 0);
     });
   }
 

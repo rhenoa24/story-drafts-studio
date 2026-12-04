@@ -36,13 +36,14 @@ export const routes: Routes = [
   },
   //
   {
+    path: 'read/:id',
+    component: ReadingModeComponent,
+  },
+  //
+  {
     path: 'chapters/:id/edit',
     canActivate: [editModeGuard],
     component: ChapterEditorComponent,
-  },
-  {
-    path: 'read/:id',
-    component: ReadingModeComponent,
   },
   {
     path: 'characters/:id',
