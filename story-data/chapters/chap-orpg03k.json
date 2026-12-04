@@ -1,0 +1,102 @@
+{
+  "id": "chap-orpg03k",
+  "title": "[Initial Draft] The Tale of Arcadia",
+  "collectionIds": [
+    "col-fey2v92"
+  ],
+  "blocks": [
+    {
+      "id": "blk-cy3e8l7",
+      "type": "scene",
+      "locationName": "",
+      "pointOfView": "",
+      "backgroundLabel": "star.jpg",
+      "musicFilename": "crescent_moon.ogg"
+    },
+    {
+      "id": "blk-hi9gc9k",
+      "type": "narration",
+      "markdown": "One day, seven of the brightest stars fell down the earth."
+    },
+    {
+      "id": "blk-3g49pli",
+      "type": "narration",
+      "markdown": "The guardian picked up these stars one by one and with it came life."
+    },
+    {
+      "id": "blk-giugptl",
+      "type": "narration",
+      "markdown": "The guardian gave each a **name** as its first gift."
+    },
+    {
+      "id": "blk-6os72a4",
+      "type": "narration",
+      "markdown": "As life grew, the desire to explore the earth grew as well. "
+    },
+    {
+      "id": "blk-0p2jzyz",
+      "type": "narration",
+      "markdown": "When the right time came, the ancient guardian gave a part of itself."
+    },
+    {
+      "id": "blk-1sq27uk",
+      "type": "narration",
+      "markdown": "Like beautiful jewelry, a unique set for each. Whatever power they desired, the guardian gave them as a parting gift."
+    },
+    {
+      "id": "blk-m9ord7z",
+      "type": "narration",
+      "markdown": "In the end, the ancient guardian shared all of its own, had nothing left but its eyes that see the past, present, and future."
+    },
+    {
+      "id": "blk-dptstyb",
+      "type": "narration",
+      "markdown": "With this, the guardian was satisfied and said:"
+    },
+    {
+      "id": "blk-9niuxqi",
+      "type": "narration",
+      "markdown": "*\"With these gifts, go forth and become the new guardians of this world.\"*"
+    },
+    {
+      "id": "blk-fpc1q3x",
+      "type": "narration",
+      "markdown": "A million stars fell down the earth thus a million life was newly born."
+    },
+    {
+      "id": "blk-0bgxeck",
+      "type": "narration",
+      "markdown": "Like their predecessor, the seven guardians gathered theirs, shared their gifts and they soon began to shine like their own."
+    },
+    {
+      "id": "blk-7e37f40",
+      "type": "narration",
+      "markdown": "As life continues to grow and evolve, they have built their own society and civilizations in honor of the guardian that protects them. "
+    },
+    {
+      "id": "blk-r62auvd",
+      "type": "narration",
+      "markdown": "As more stars come down the earth, it can't be helped to leave some of it behind."
+    },
+    {
+      "id": "blk-m7ssyzq",
+      "type": "narration",
+      "markdown": "The old guardian that simply watched, took pity and picked up these fragile stars."
+    },
+    {
+      "id": "blk-wd0f9ys",
+      "type": "narration",
+      "markdown": "It took them to a land far away from the rest."
+    },
+    {
+      "id": "blk-lft6cs8",
+      "type": "narration",
+      "markdown": "Here, these stars could thrive and live in peace without the need for power and gifts."
+    },
+    {
+      "id": "blk-zn296w9",
+      "type": "narration",
+      "markdown": "Life naturally wants to give something in return. Surprised, the old guardian explained:"
+    }
+  ]
+}
