@@ -2,13 +2,6 @@
     margin-bottom: 32px;
 }
 
-.section h2 {
-    font-family: var(--font-display);
-    font-size: 18px;
-    font-weight: 600;
-    margin: 0 0 4px;
-}
-
 .count {
     color: var(--ink-soft);
     font-weight: 400;
@@ -20,24 +13,9 @@
     margin: 0 0 12px;
 }
 
-.chapter-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    background: var(--paper-raised);
-    border: 1px solid var(--rule);
-    border-radius: var(--radius);
-    overflow: hidden;
-}
-
 .chapter-collections {
     color: var(--ink-soft);
     font-size: 12px;
-}
-
-.chapter-actions {
-    display: flex;
-    gap: 6px;
 }
 
 .badge {

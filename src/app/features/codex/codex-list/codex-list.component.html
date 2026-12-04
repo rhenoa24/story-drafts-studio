@@ -14,11 +14,11 @@
   @if (store.codex().length === 0) {
   <p class="empty">No Codex articles yet.</p>
   } @else {
-  <ul class="codex-list">
+  <ul class="chapter-list">
     @for (article of store.codex(); track article.id) {
-    <li class="codex-row">
-      <a class="article-title" [routerLink]="['/codex', article.id]">{{ article.title }}</a>
-      <span class="article-actions">
+    <li class="chapter-row">
+      <a class="chapter-title" [routerLink]="['/codex', article.id]">{{ article.title }}</a>
+      <span class="chapter-actions">
         @if (editMode.isEditModeEnabled()) {
         <a class="btn subtle" [routerLink]="['/codex', article.id]" [queryParams]="{ edit: true }"
           [attr.aria-label]="'Edit ' + article.title">

@@ -117,11 +117,27 @@ h1 {
     }
 }
 
+.chapter-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    background: var(--paper-raised);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
 .chapter-title {
     flex: 1;
     font-family: var(--font-body);
     line-height: normal;
 }
+
+.chapter-actions {
+    display: flex;
+    gap: 6px;
+}
+
 
 a.btn {
     line-height: normal;
