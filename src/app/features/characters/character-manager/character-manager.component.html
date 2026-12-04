@@ -1,57 +1,49 @@
 <div class="page">
   <div class="page-head">
     <div>
-      <span class="eyebrow">Cast</span>
+      <span class="eyebrow">Story Drafts Studio</span>
       <h1>Characters</h1>
     </div>
     @if (editMode.isEditModeEnabled()) {
-      <button class="btn primary" (click)="add()">
-        <app-icon icon="addCharacter"></app-icon>&nbsp;<span>New Character</span>
-      </button>
+    <button class="btn primary" (click)="add()">
+      <app-icon icon="addCharacter"></app-icon>&nbsp;<span>New Character</span>
+    </button>
     }
   </div>
 
   @if (store.characters().length === 0) {
-    <p class="empty">
-      @if (editMode.isEditModeEnabled()) {
-        No characters yet. Dialogue Blocks reference characters from here.
-      } @else {
-        No characters yet.
-      }
-    </p>
+  <p class="empty">
+    @if (editMode.isEditModeEnabled()) {
+    No characters yet. Dialogue Blocks reference characters from here.
+    } @else {
+    No characters yet.
+    }
+  </p>
   }
 
   <ul class="cards">
     @for (character of store.characters(); track character.id) {
-      <li class="card">
-        <a
-          class="spine"
-          [routerLink]="['/characters', character.id]"
-          [style.backgroundColor]="character.nameplateColor"
-          [style.color]="nameplateTextColor(character.nameplateColor)"
-          ><span class="spine-label">{{ character.name }}</span></a
-        >
-        <a class="card-link" [routerLink]="['/characters', character.id]">
-          @if (profilePhotoUrl(character.profilePhoto); as photoUrl) {
-            <img class="portrait" [src]="photoUrl" [alt]="character.name" />
-          } @else {
-            <div class="portrait placeholder" aria-hidden="true">
-              {{ character.name.charAt(0) }}
-            </div>
-          }
-        </a>
-
-        @if (editMode.isEditModeEnabled()) {
-          <button
-            class="btn danger delete"
-            type="button"
-            [attr.aria-label]="'Delete ' + character.name"
-            (click)="remove(character)"
-          >
-            <app-icon icon="delete"></app-icon>
-          </button>
+    <li class="card">
+      <a class="spine" [routerLink]="['/characters', character.id]" [style.backgroundColor]="character.nameplateColor"
+        [style.color]="nameplateTextColor(character.nameplateColor)"><span class="spine-label">{{ character.name
+          }}</span></a>
+      <a class="card-link" [routerLink]="['/characters', character.id]">
+        @if (profilePhotoUrl(character.profilePhoto); as photoUrl) {
+        <img class="portrait" [src]="photoUrl" [alt]="character.name" />
+        } @else {
+        <div class="portrait placeholder" aria-hidden="true">
+          {{ character.name.charAt(0) }}
+        </div>
         }
-      </li>
+      </a>
+
+      @if (editMode.isEditModeEnabled()) {
+      <button class="btn danger delete" type="button" [attr.aria-label]="'Delete ' + character.name"
+        (click)="remove(character)">
+        <app-icon icon="delete"></app-icon>
+      </button>
+      }
+    </li>
     }
   </ul>
 </div>

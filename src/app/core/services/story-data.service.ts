@@ -7,6 +7,7 @@ import {
   Chapter,
   Character,
   Collection,
+  CodexArticle,
   createEmptyBlock,
   DEFAULT_COLLECTION_SPINE_COLOR,
 } from '../models';
@@ -24,12 +25,14 @@ interface StoredState {
   collections: Collection[];
   chapters: Chapter[];
   characters: Character[];
+  codex?: CodexArticle[];
 }
 
 interface Manifest {
   collectionIds: string[];
   chapterIds: string[];
   characterIds: string[];
+  codexIds?: string[];
 }
 
 function newId(prefix: string): string {
@@ -58,6 +61,7 @@ function seedState(): StoredState {
     collections: structuredClone(SEED_COLLECTIONS),
     chapters: structuredClone(SEED_CHAPTERS),
     characters: structuredClone(SEED_CHARACTERS),
+    codex: [],
   };
 }
 
@@ -74,6 +78,8 @@ function seedState(): StoredState {
  * `story-data/` file structure so it can be copied into `public/story-data/`
  * and committed to Git.
  *
+ * Codex articles share the same published JSON and local-draft lifecycle as the other story data.
+ *
  * A chapter's `collectionIds` and each `Collection.chapterIds` are kept as
  * two sides of the same relationship. Every mutator below that touches one
  * side updates the other in the same call, so callers never need to
@@ -85,11 +91,13 @@ export class StoryDataService {
   private readonly _collections = signal<Collection[]>([]);
   private readonly _chapters = signal<Chapter[]>([]);
   private readonly _characters = signal<Character[]>([]);
+  private readonly _codex = signal<CodexArticle[]>([]);
   private readonly _ready = signal(false);
 
   readonly collections = this._collections.asReadonly();
   readonly chapters = this._chapters.asReadonly();
   readonly characters = this._characters.asReadonly();
+  readonly codex = this._codex.asReadonly();
 
   /** True once the initial load (localStorage draft or published files) has resolved. */
   readonly ready = this._ready.asReadonly();
@@ -110,6 +118,7 @@ export class StoryDataService {
     const published = await this.loadPublishedFiles();
 
     const draft = this.loadLocalDraft();
+    if (draft && !draft.codex) draft.codex = published?.codex ?? [];
     this.applyState(draft ?? published ?? seedState());
 
     this._ready.set(true);
@@ -159,6 +168,12 @@ export class StoryDataService {
         };
       }),
     );
+    this._codex.set(
+      (state.codex ?? []).map((article) => ({
+        ...article,
+        sections: article.sections ?? [],
+      })),
+    );
   }
 
   private loadLocalDraft(): StoredState | null {
@@ -187,7 +202,7 @@ export class StoryDataService {
     const manifest = await this.fetchJson<Manifest>(`${STORY_DATA_PATH}/manifest.json`);
     if (!manifest) return null;
 
-    const [collections, chapters, characters] = await Promise.all([
+    const [collections, chapters, characters, codex] = await Promise.all([
       Promise.all(
         (manifest.collectionIds ?? []).map((id) =>
           this.fetchJson<Collection>(`${STORY_DATA_PATH}/collections/${id}.json`),
@@ -203,12 +218,18 @@ export class StoryDataService {
           this.fetchJson<Character>(`${STORY_DATA_PATH}/characters/${id}.json`),
         ),
       ),
+      Promise.all(
+        (manifest.codexIds ?? []).map((id) =>
+          this.fetchJson<CodexArticle>(`${STORY_DATA_PATH}/codex/${id}.json`),
+        ),
+      ),
     ]);
 
     return {
       collections: collections.filter((c): c is Collection => !!c),
       chapters: chapters.filter((c): c is Chapter => !!c),
       characters: characters.filter((c): c is Character => !!c),
+      codex: codex.filter((article): article is CodexArticle => !!article),
     };
   }
 
@@ -220,6 +241,7 @@ export class StoryDataService {
       collections: this._collections(),
       chapters: this._chapters(),
       characters: this._characters(),
+      codex: this._codex(),
     };
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   }
@@ -500,6 +522,31 @@ export class StoryDataService {
     this.persist();
   }
 
+  // ---------- codex ----------
+
+  addCodexArticle(title: string): CodexArticle {
+    const article: CodexArticle = {
+      id: newId('codex'),
+      title,
+      sections: [],
+    };
+    this._codex.update((all) => [...all, article]);
+    this.persist();
+    return article;
+  }
+
+  updateCodexArticle(id: string, patch: Partial<CodexArticle>): void {
+    this._codex.update((all) =>
+      all.map((article) => (article.id === id ? { ...article, ...patch } : article)),
+    );
+    this.persist();
+  }
+
+  deleteCodexArticle(id: string): void {
+    this._codex.update((all) => all.filter((article) => article.id !== id));
+    this.persist();
+  }
+
   // ---------- export: human-readable project files ----------
 
   /**
@@ -514,11 +561,13 @@ export class StoryDataService {
     const collections = this._collections();
     const chapters = this._chapters();
     const characters = this._characters();
+    const codex = this._codex();
 
     const manifest: Manifest = {
       collectionIds: collections.map((c) => c.id),
       chapterIds: chapters.map((c) => c.id),
       characterIds: characters.map((c) => c.id),
+      codexIds: codex.map((article) => article.id),
     };
 
     const zip = new JSZip();
@@ -535,6 +584,9 @@ export class StoryDataService {
 
     const charactersFolder = root.folder('characters')!;
     for (const c of characters) charactersFolder.file(`${c.id}.json`, json(c));
+
+    const codexFolder = root.folder('codex')!;
+    for (const article of codex) codexFolder.file(`${article.id}.json`, json(article));
 
     const blob = await zip.generateAsync({ type: 'blob' });
     const url = URL.createObjectURL(blob);
@@ -558,6 +610,7 @@ export class StoryDataService {
       collections: this._collections(),
       chapters: this._chapters(),
       characters: this._characters(),
+      codex: this._codex(),
     };
   }
 }

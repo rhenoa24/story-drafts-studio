@@ -1,7 +1,7 @@
 <div class="page">
     <div class="page-head">
         <div>
-            <span class="eyebrow">Library</span>
+            <span class="eyebrow">Story Drafts Studio</span>
             <h1>Collections</h1>
         </div>
         @if (editMode.isEditModeEnabled()) {
@@ -17,8 +17,7 @@
     } @else {
     <ul class="root-list">
         @for (root of roots; track root.id; let i = $index) {
-        <app-collection-node [collection]="root" [rootIndex]="i" [rootCount]="roots.length"
-            (changed)="refresh()" />
+        <app-collection-node [collection]="root" [rootIndex]="i" [rootCount]="roots.length" (changed)="refresh()" />
         }
     </ul>
     }

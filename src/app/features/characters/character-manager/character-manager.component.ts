@@ -21,10 +21,10 @@ export class CharacterManagerComponent {
   constructor(
     readonly store: StoryDataService,
     readonly editMode: EditModeService,
-  ) {}
+  ) { }
 
   add(): void {
-    const name = prompt('Character name?', 'New Character');
+    const name = prompt('New character name?', 'New Character');
     if (!name) return;
     this.store.addCharacter(name);
   }

@@ -5,6 +5,11 @@ import { CollectionListComponent } from './features/collections/collection-list/
 import { CharacterManagerComponent } from './features/characters/character-manager/character-manager.component';
 import { ChapterListComponent } from './features/chapters/chapter-list/chapter-list.component';
 import { WelcomeScreenComponent } from './features/welcome/welcome-screen/welcome-screen.component';
+import { CharacterProfileComponent } from './features/characters/character-profile/character-profile.component';
+import { CodexListComponent } from './features/codex/codex-list/codex-list.component';
+import { CodexArticleComponent } from './features/codex/codex-article/codex-article.component';
+import { ChapterEditorComponent } from './features/chapters/chapter-editor/chapter-editor.component';
+import { ReadingModeComponent } from './features/reading/reading-mode/reading-mode.component';
 
 export const routes: Routes = [
   {
@@ -22,30 +27,31 @@ export const routes: Routes = [
     component: CharacterManagerComponent,
   },
   {
-    path: 'characters/:id',
-    loadComponent: () =>
-      import('./features/characters/character-profile/character-profile.component').then(
-        (component) => component.CharacterProfileComponent,
-      ),
-  },
-  {
     path: 'chapters',
     component: ChapterListComponent,
   },
   {
+    path: 'codex',
+    component: CodexListComponent,
+  },
+  //
+  {
     path: 'chapters/:id/edit',
     canActivate: [editModeGuard],
-    loadComponent: () =>
-      import('./features/chapters/chapter-editor/chapter-editor.component').then(
-        (component) => component.ChapterEditorComponent,
-      ),
+    component: ChapterEditorComponent,
   },
   {
     path: 'read/:id',
-    loadComponent: () =>
-      import('./features/reading/reading-mode/reading-mode.component').then(
-        (component) => component.ReadingModeComponent,
-      ),
+    component: ReadingModeComponent,
   },
+  {
+    path: 'characters/:id',
+    component: CharacterProfileComponent
+  },
+  {
+    path: 'codex/:id',
+    component: CodexArticleComponent,
+  },
+  //
   { path: '**', redirectTo: '' },
 ];

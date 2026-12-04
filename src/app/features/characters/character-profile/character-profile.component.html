@@ -1,420 +1,296 @@
 @if (character(); as character) {
-  <main class="page">
-    <div class="profile-toolbar">
-      <a class="btn subtle" routerLink="/characters">
-        <app-icon icon="arrowLeft"></app-icon>&nbsp;<span>Return to Characters</span>
-      </a>
-      <div class="toolbar-actions">
-        @if (editMode.isEditModeEnabled()) {
-          <button
-            class="btn"
-            type="button"
-            [attr.aria-pressed]="isEditing()"
-            [attr.aria-label]="isEditing() ? 'Switch to read mode' : 'Edit character profile'"
-            [title]="isEditing() ? 'Read mode' : 'Edit profile'"
-            (click)="toggleProfileEditing()"
-          >
-            <app-icon [icon]="isEditing() ? 'done' : 'edit'"></app-icon>
-          </button>
-        }
-      </div>
-    </div>
-
-    <header class="profile-hero" [style.borderTopColor]="character.nameplateColor">
-      @if (profilePhotoUrl(character.profilePhoto); as photoUrl) {
-        <img class="profile-photo" [src]="photoUrl" [alt]="character.name" />
+<main class="page">
+  <div class="profile-toolbar">
+    <a class="btn subtle" routerLink="/characters">
+      <app-icon icon="arrowLeft"></app-icon>&nbsp;<span>Return to Characters</span>
+    </a>
+    <div class="toolbar-actions">
+      @if (editMode.isEditModeEnabled()) {
+      <button class="btn subtle" type="button" [attr.aria-pressed]="isEditing()"
+        [attr.aria-label]="isEditing() ? 'Switch to read mode' : 'Edit character profile'"
+        [title]="isEditing() ? 'Read mode' : 'Edit profile'" (click)="toggleProfileEditing()">
+        <app-icon [icon]="isEditing() ? 'done' : 'edit'"></app-icon>
+      </button>
       }
-      <div class="hero-copy">
-        @if (isEditing()) {
-          <input
-            class="name-input"
-            aria-label="Character name"
-            [ngModel]="character.name"
-            (ngModelChange)="updateCharacter(character.id, { name: $event })"
-          />
-          <div class="toolbar-actions">
-            <label class="photo-input">
-              <span>Display Image</span>
-              <input
-                type="text"
-                placeholder="portrait.png"
-                [ngModel]="character.profilePhoto"
-                (ngModelChange)="updateCharacter(character.id, { profilePhoto: $event })"
-              />
-            </label>
-            <app-color-picker
-              [color]="character.nameplateColor"
-              ariaLabel="Nameplate color"
-              (colorChange)="updateCharacter(character.id, { nameplateColor: $event })"
-            />
-            <code>{{ character.nameplateColor }}</code>
-          </div>
-          <textarea
-            rows="3"
-            aria-label="Character description"
-            placeholder="Character description"
-            [ngModel]="character.description"
-            (ngModelChange)="updateCharacter(character.id, { description: $event })"
-          ></textarea>
-        } @else {
-          <span class="eyebrow">Character profile</span>
-          <h1>{{ character.name }}</h1>
-          <app-copyable-color-swatch [color]="character.nameplateColor" [showHex]="true" />
-          @if (character.description.trim()) {
-            <p class="description">{{ character.description }}</p>
-          }
-        }
+    </div>
+  </div>
+
+  <header class="profile-hero" [style.borderTopColor]="character.nameplateColor">
+    @if (profilePhotoUrl(character.profilePhoto); as photoUrl) {
+    <img class="profile-photo" [src]="photoUrl" [alt]="character.name" />
+    }
+    <div class="hero-copy">
+      @if (isEditing()) {
+      <input class="name-input" aria-label="Character name" [ngModel]="character.name"
+        (ngModelChange)="updateCharacter(character.id, { name: $event })" />
+      <div class="toolbar-actions">
+        <label class="photo-input">
+          <span>Display Image</span>
+          <input type="text" placeholder="portrait.png" [ngModel]="character.profilePhoto"
+            (ngModelChange)="updateCharacter(character.id, { profilePhoto: $event })" />
+        </label>
+        <app-color-picker [color]="character.nameplateColor" ariaLabel="Nameplate color"
+          (colorChange)="updateCharacter(character.id, { nameplateColor: $event })" />
+        <code>{{ character.nameplateColor }}</code>
       </div>
-    </header>
+      <textarea rows="3" aria-label="Character description" placeholder="Character description"
+        [ngModel]="character.description"
+        (ngModelChange)="updateCharacter(character.id, { description: $event })"></textarea>
+      } @else {
+      <span class="eyebrow">Character profile</span>
+      <h1>{{ character.name }}</h1>
+      <app-copyable-color-swatch [color]="character.nameplateColor" [showHex]="true" />
+      @if (character.description.trim()) {
+      <p class="description">{{ character.description }}</p>
+      }
+      }
+    </div>
+  </header>
 
-    @if (isEditing() || hasAnyColor(character)) {
-      <section class="profile-section">
-        <h2>Color sheet</h2>
-        @if (isEditing()) {
-          <div class="color-categories">
-            @for (category of character.colorSheet; track $index; let categoryIndex = $index) {
-              <div class="color-category">
-                <div class="category-heading">
-                  <input
-                    aria-label="Color category"
-                    [ngModel]="category.name"
-                    (ngModelChange)="
+  @if (isEditing() || hasAnyColor(character)) {
+  <section class="profile-section">
+    <h2>Color sheet</h2>
+    @if (isEditing()) {
+    <div class="color-categories">
+      @for (category of character.colorSheet; track $index; let categoryIndex = $index) {
+      <div class="color-category">
+        <div class="category-heading">
+          <input aria-label="Color category" [ngModel]="category.name" (ngModelChange)="
                       updateColorCategory(character, categoryIndex, { name: $event })
-                    "
-                  />
-                  <button
-                    class="btn danger icon-only"
-                    type="button"
-                    aria-label="Delete color category"
-                    (click)="removeColorCategory(character, categoryIndex)"
-                  >
-                    <app-icon icon="delete"></app-icon>
-                  </button>
-                </div>
-                <div class="swatches">
-                  @for (color of category.colors; track $index; let colorIndex = $index) {
-                    <div class="color-item">
-                      <app-color-picker
-                        [color]="color"
-                        [ariaLabel]="category.name + ' color'"
-                        (colorChange)="updateColor(character, categoryIndex, colorIndex, $event)"
-                      />
-                      <code>{{ color }}</code>
-                      <button
-                        class="btn danger icon-only"
-                        type="button"
-                        aria-label="Delete color"
-                        (click)="removeColor(character, categoryIndex, colorIndex)"
-                      >
-                        <app-icon icon="delete"></app-icon>
-                      </button>
-                    </div>
-                  }
-                  <button
-                    class="btn subtle"
-                    type="button"
-                    (click)="addColor(character, categoryIndex)"
-                  >
-                    Add color
-                  </button>
-                </div>
-              </div>
-            }
-          </div>
-          <button class="btn subtle add-row" type="button" (click)="addColorCategory(character)">
-            Add color category
+                    " />
+          <button class="btn danger icon-only" type="button" aria-label="Delete color category"
+            (click)="removeColorCategory(character, categoryIndex)">
+            <app-icon icon="delete"></app-icon>
           </button>
-        } @else {
-          <div class="color-categories">
-            @for (category of character.colorSheet; track $index) {
-              @if (category.colors.length) {
-                <div class="color-category read-category">
-                  @if (category.name.trim()) {
-                    <h3>{{ category.name }}</h3>
-                  }
-                  <div class="swatches">
-                    @for (color of category.colors; track $index) {
-                      <app-copyable-color-swatch [color]="color" />
-                    }
-                  </div>
-                </div>
-              }
-            }
+        </div>
+        <div class="swatches">
+          @for (color of category.colors; track $index; let colorIndex = $index) {
+          <div class="color-item">
+            <app-color-picker [color]="color" [ariaLabel]="category.name + ' color'"
+              (colorChange)="updateColor(character, categoryIndex, colorIndex, $event)" />
+            <code>{{ color }}</code>
+            <button class="btn danger icon-only" type="button" aria-label="Delete color"
+              (click)="removeColor(character, categoryIndex, colorIndex)">
+              <app-icon icon="delete"></app-icon>
+            </button>
           </div>
-        }
-      </section>
-    }
-
-    @if (isEditing() || hasInformation(character)) {
-      <section class="profile-section">
-        <h2>Information</h2>
-        @if (isEditing()) {
-          <div class="field-list">
-            @for (field of character.information; track $index; let index = $index) {
-              <div class="field-row">
-                <input
-                  aria-label="Information field name"
-                  [ngModel]="field.label"
-                  (ngModelChange)="updateField(character, 'information', index, { label: $event })"
-                />
-                <input
-                  aria-label="Information value"
-                  [ngModel]="field.value"
-                  (ngModelChange)="updateField(character, 'information', index, { value: $event })"
-                />
-                <button
-                  class="btn subtle icon-only"
-                  type="button"
-                  aria-label="Move information field up"
-                  [disabled]="index === 0"
-                  (click)="moveField(character, 'information', index, -1)"
-                >
-                  <app-icon icon="arrowUp"></app-icon>
-                </button>
-                <button
-                  class="btn subtle icon-only"
-                  type="button"
-                  aria-label="Move information field down"
-                  [disabled]="index === character.information.length - 1"
-                  (click)="moveField(character, 'information', index, 1)"
-                >
-                  <app-icon icon="arrowDown"></app-icon>
-                </button>
-                <button
-                  class="btn danger icon-only"
-                  type="button"
-                  aria-label="Delete information field"
-                  (click)="removeField(character, 'information', index)"
-                >
-                  <app-icon icon="delete"></app-icon>
-                </button>
-              </div>
-            }
-          </div>
-          <button
-            class="btn subtle add-row"
-            type="button"
-            (click)="addField(character, 'information')"
-          >
-            Add information field
-          </button>
-          <h3>Relationships</h3>
-          @for (relationship of character.relationships; track $index; let index = $index) {
-            <div class="field-row relationship-edit">
-              <select
-                aria-label="Related character"
-                [ngModel]="relationship.characterId"
-                (ngModelChange)="updateRelationship(character, index, { characterId: $event })"
-              >
-                <option value="">Choose a character</option>
-                @for (other of store.characters(); track other.id) {
-                  @if (other.id !== character.id) {
-                    <option [value]="other.id">{{ other.name }}</option>
-                  }
-                }
-              </select>
-              <input
-                aria-label="Relationship type"
-                placeholder="Relationship type"
-                [ngModel]="relationship.type"
-                (ngModelChange)="updateRelationship(character, index, { type: $event })"
-              />
-              <button
-                class="btn subtle icon-only"
-                type="button"
-                aria-label="Move relationship up"
-                [disabled]="index === 0"
-                (click)="moveRelationship(character, index, -1)"
-              >
-                <app-icon icon="arrowUp"></app-icon>
-              </button>
-              <button
-                class="btn subtle icon-only"
-                type="button"
-                aria-label="Move relationship down"
-                [disabled]="index === character.relationships.length - 1"
-                (click)="moveRelationship(character, index, 1)"
-              >
-                <app-icon icon="arrowDown"></app-icon>
-              </button>
-              <button
-                class="btn danger icon-only"
-                type="button"
-                aria-label="Delete relationship"
-                (click)="removeRelationship(character, index)"
-              >
-                <app-icon icon="delete"></app-icon>
-              </button>
-            </div>
           }
-          <button class="btn subtle add-row" type="button" (click)="addRelationship(character)">
-            Add relationship
+          <button class="btn subtle" type="button" (click)="addColor(character, categoryIndex)">
+            Add color
           </button>
-        } @else {
-          <dl class="fact-list">
-            @for (field of character.information; track $index) {
-              @if (field.label.trim() && field.value.trim()) {
-                <div class="fact">
-                  <dt>{{ field.label }}</dt>
-                  <dd>{{ field.value }}</dd>
-                </div>
-              }
-            }
-
-            @if (character.relationships.length) {
-              <div class="fact relationship">
-                <dt>Relationships</dt>
-                <dd>
-                  @for (relationship of character.relationships; track $index) {
-                    @if (relatedCharacter(relationship.characterId); as related) {
-                      <div>
-                        <a [routerLink]="['/characters', related.id]">{{ related.name }}</a>
-                        @if (relationship.type.trim()) {
-                          &nbsp;<em class="subtle">({{ relationship.type }})</em>
-                        }
-                      </div>
-                    }
-                  }
-                </dd>
-              </div>
-            }
-          </dl>
+        </div>
+      </div>
+      }
+    </div>
+    <button class="btn subtle add-row" type="button" (click)="addColorCategory(character)">
+      Add color category
+    </button>
+    } @else {
+    <div class="color-categories">
+      @for (category of character.colorSheet; track $index) {
+      @if (category.colors.length) {
+      <div class="color-category read-category">
+        @if (category.name.trim()) {
+        <h3>{{ category.name }}</h3>
         }
-      </section>
+        <div class="swatches">
+          @for (color of category.colors; track $index) {
+          <app-copyable-color-swatch [color]="color" />
+          }
+        </div>
+      </div>
+      }
+      }
+    </div>
     }
+  </section>
+  }
 
-    @if (isEditing() || hasBattle(character)) {
-      <section class="profile-section">
-        <h2>Battle</h2>
-        @if (isEditing()) {
-          <div class="field-list">
-            @for (field of character.battle; track $index; let index = $index) {
-              <div class="field-row">
-                <input
-                  aria-label="Battle field name"
-                  [ngModel]="field.label"
-                  (ngModelChange)="updateField(character, 'battle', index, { label: $event })"
-                />
-                <input
-                  aria-label="Battle value"
-                  [ngModel]="field.value"
-                  (ngModelChange)="updateField(character, 'battle', index, { value: $event })"
-                />
-                <button
-                  class="btn subtle icon-only"
-                  type="button"
-                  aria-label="Move battle field up"
-                  [disabled]="index === 0"
-                  (click)="moveField(character, 'battle', index, -1)"
-                >
-                  <app-icon icon="arrowUp"></app-icon>
-                </button>
-                <button
-                  class="btn subtle icon-only"
-                  type="button"
-                  aria-label="Move battle field down"
-                  [disabled]="index === character.battle.length - 1"
-                  (click)="moveField(character, 'battle', index, 1)"
-                >
-                  <app-icon icon="arrowDown"></app-icon>
-                </button>
-                <button
-                  class="btn danger icon-only"
-                  type="button"
-                  aria-label="Delete battle field"
-                  (click)="removeField(character, 'battle', index)"
-                >
-                  <app-icon icon="delete"></app-icon>
-                </button>
-              </div>
+  @if (isEditing() || hasInformation(character)) {
+  <section class="profile-section">
+    <h2>Information</h2>
+    @if (isEditing()) {
+    <div class="field-list">
+      @for (field of character.information; track $index; let index = $index) {
+      <div class="field-row">
+        <input aria-label="Information field name" [ngModel]="field.label"
+          (ngModelChange)="updateField(character, 'information', index, { label: $event })" />
+        <input aria-label="Information value" [ngModel]="field.value"
+          (ngModelChange)="updateField(character, 'information', index, { value: $event })" />
+        <button class="btn subtle icon-only" type="button" aria-label="Move information field up"
+          [disabled]="index === 0" (click)="moveField(character, 'information', index, -1)">
+          <app-icon icon="arrowUp"></app-icon>
+        </button>
+        <button class="btn subtle icon-only" type="button" aria-label="Move information field down"
+          [disabled]="index === character.information.length - 1"
+          (click)="moveField(character, 'information', index, 1)">
+          <app-icon icon="arrowDown"></app-icon>
+        </button>
+        <button class="btn danger icon-only" type="button" aria-label="Delete information field"
+          (click)="removeField(character, 'information', index)">
+          <app-icon icon="delete"></app-icon>
+        </button>
+      </div>
+      }
+    </div>
+    <button class="btn subtle add-row" type="button" (click)="addField(character, 'information')">
+      Add information field
+    </button>
+    <h3>Relationships</h3>
+    @for (relationship of character.relationships; track $index; let index = $index) {
+    <div class="field-row relationship-edit">
+      <select aria-label="Related character" [ngModel]="relationship.characterId"
+        (ngModelChange)="updateRelationship(character, index, { characterId: $event })">
+        <option value="">Choose a character</option>
+        @for (other of store.characters(); track other.id) {
+        @if (other.id !== character.id) {
+        <option [value]="other.id">{{ other.name }}</option>
+        }
+        }
+      </select>
+      <input aria-label="Relationship type" placeholder="Relationship type" [ngModel]="relationship.type"
+        (ngModelChange)="updateRelationship(character, index, { type: $event })" />
+      <button class="btn subtle icon-only" type="button" aria-label="Move relationship up" [disabled]="index === 0"
+        (click)="moveRelationship(character, index, -1)">
+        <app-icon icon="arrowUp"></app-icon>
+      </button>
+      <button class="btn subtle icon-only" type="button" aria-label="Move relationship down"
+        [disabled]="index === character.relationships.length - 1" (click)="moveRelationship(character, index, 1)">
+        <app-icon icon="arrowDown"></app-icon>
+      </button>
+      <button class="btn danger icon-only" type="button" aria-label="Delete relationship"
+        (click)="removeRelationship(character, index)">
+        <app-icon icon="delete"></app-icon>
+      </button>
+    </div>
+    }
+    <button class="btn subtle add-row" type="button" (click)="addRelationship(character)">
+      Add relationship
+    </button>
+    } @else {
+    <dl class="fact-list">
+      @for (field of character.information; track $index) {
+      @if (field.label.trim() && field.value.trim()) {
+      <div class="fact">
+        <dt>{{ field.label }}</dt>
+        <dd>{{ field.value }}</dd>
+      </div>
+      }
+      }
+
+      @if (character.relationships.length) {
+      <div class="fact relationship">
+        <dt>Relationships</dt>
+        <dd>
+          @for (relationship of character.relationships; track $index) {
+          @if (relatedCharacter(relationship.characterId); as related) {
+          <div>
+            <a [routerLink]="['/characters', related.id]">{{ related.name }}</a>
+            @if (relationship.type.trim()) {
+            &nbsp;<em class="subtle">({{ relationship.type }})</em>
             }
           </div>
-          <button class="btn subtle add-row" type="button" (click)="addField(character, 'battle')">
-            Add battle field
-          </button>
-        } @else {
-          <dl class="fact-list">
-            @for (field of character.battle; track $index) {
-              @if (field.label.trim() && field.value.trim()) {
-                <div class="fact">
-                  <dt>{{ field.label }}</dt>
-                  <dd>{{ field.value }}</dd>
-                </div>
-              }
-            }
-          </dl>
-        }
-      </section>
+          }
+          }
+        </dd>
+      </div>
+      }
+    </dl>
     }
+  </section>
+  }
 
-    @if (isEditing() || hasConcept(character)) {
-      <section class="profile-section">
-        <h2>Concept</h2>
-        @if (isEditing()) {
-          @for (section of character.concept; track $index; let index = $index) {
-            <article class="concept-section">
-              <div class="concept-heading">
-                <input
-                  aria-label="Concept section heading"
-                  [ngModel]="section.heading"
-                  (ngModelChange)="updateConcept(character, index, { heading: $event })"
-                />
-                <button
-                  class="btn subtle icon-only"
-                  type="button"
-                  aria-label="Move concept section up"
-                  [disabled]="index === 0"
-                  (click)="moveConcept(character, index, -1)"
-                >
-                  <app-icon icon="arrowUp"></app-icon>
-                </button>
-                <button
-                  class="btn subtle icon-only"
-                  type="button"
-                  aria-label="Move concept section down"
-                  [disabled]="index === character.concept.length - 1"
-                  (click)="moveConcept(character, index, 1)"
-                >
-                  <app-icon icon="arrowDown"></app-icon>
-                </button>
-                <button
-                  class="btn danger icon-only"
-                  type="button"
-                  aria-label="Delete concept section"
-                  (click)="removeConcept(character, index)"
-                >
-                  <app-icon icon="delete"></app-icon>
-                </button>
-              </div>
-              <app-markdown-editor
-                [markdown]="section.markdown"
-                label="Concept"
-                [rows]="6"
-                (markdownChange)="updateConcept(character, index, { markdown: $event })"
-              ></app-markdown-editor>
-            </article>
-          }
-          <button class="btn subtle add-row" type="button" (click)="addConcept(character)">
-            Add concept section
-          </button>
-        } @else {
-          @for (section of character.concept; track $index) {
-            @if (section.heading.trim() || hasMarkdownContent(section.markdown)) {
-              <article class="concept-section read-concept">
-                @if (section.heading.trim()) {
-                  <h3>{{ section.heading }}</h3>
-                }
-                <div class="concept-content" [innerHTML]="markdown.render(section.markdown)"></div>
-              </article>
-            }
-          }
-        }
-      </section>
+  @if (isEditing() || hasBattle(character)) {
+  <section class="profile-section">
+    <h2>Battle</h2>
+    @if (isEditing()) {
+    <div class="field-list">
+      @for (field of character.battle; track $index; let index = $index) {
+      <div class="field-row">
+        <input aria-label="Battle field name" [ngModel]="field.label"
+          (ngModelChange)="updateField(character, 'battle', index, { label: $event })" />
+        <input aria-label="Battle value" [ngModel]="field.value"
+          (ngModelChange)="updateField(character, 'battle', index, { value: $event })" />
+        <button class="btn subtle icon-only" type="button" aria-label="Move battle field up" [disabled]="index === 0"
+          (click)="moveField(character, 'battle', index, -1)">
+          <app-icon icon="arrowUp"></app-icon>
+        </button>
+        <button class="btn subtle icon-only" type="button" aria-label="Move battle field down"
+          [disabled]="index === character.battle.length - 1" (click)="moveField(character, 'battle', index, 1)">
+          <app-icon icon="arrowDown"></app-icon>
+        </button>
+        <button class="btn danger icon-only" type="button" aria-label="Delete battle field"
+          (click)="removeField(character, 'battle', index)">
+          <app-icon icon="delete"></app-icon>
+        </button>
+      </div>
+      }
+    </div>
+    <button class="btn subtle add-row" type="button" (click)="addField(character, 'battle')">
+      Add battle field
+    </button>
+    } @else {
+    <dl class="fact-list">
+      @for (field of character.battle; track $index) {
+      @if (field.label.trim() && field.value.trim()) {
+      <div class="fact">
+        <dt>{{ field.label }}</dt>
+        <dd>{{ field.value }}</dd>
+      </div>
+      }
+      }
+    </dl>
     }
-  </main>
+  </section>
+  }
+
+  @if (isEditing() || hasConcept(character)) {
+  <section class="profile-section">
+    <h2>Concept</h2>
+    @if (isEditing()) {
+    @for (section of character.concept; track $index; let index = $index) {
+    <article class="concept-section">
+      <div class="concept-heading">
+        <input aria-label="Concept section heading" [ngModel]="section.heading"
+          (ngModelChange)="updateConcept(character, index, { heading: $event })" />
+        <button class="btn subtle icon-only" type="button" aria-label="Move concept section up" [disabled]="index === 0"
+          (click)="moveConcept(character, index, -1)">
+          <app-icon icon="arrowUp"></app-icon>
+        </button>
+        <button class="btn subtle icon-only" type="button" aria-label="Move concept section down"
+          [disabled]="index === character.concept.length - 1" (click)="moveConcept(character, index, 1)">
+          <app-icon icon="arrowDown"></app-icon>
+        </button>
+        <button class="btn danger icon-only" type="button" aria-label="Delete concept section"
+          (click)="removeConcept(character, index)">
+          <app-icon icon="delete"></app-icon>
+        </button>
+      </div>
+      <app-markdown-editor [markdown]="section.markdown" label="Concept" [rows]="6"
+        (markdownChange)="updateConcept(character, index, { markdown: $event })"></app-markdown-editor>
+    </article>
+    }
+    <button class="btn subtle add-row" type="button" (click)="addConcept(character)">
+      Add concept section
+    </button>
+    } @else {
+    @for (section of character.concept; track $index) {
+    @if (section.heading.trim() || hasMarkdownContent(section.markdown)) {
+    <article class="concept-section read-concept">
+      @if (section.heading.trim()) {
+      <h3>{{ section.heading }}</h3>
+      }
+      <div class="concept-content" [innerHTML]="markdown.render(section.markdown)"></div>
+    </article>
+    }
+    }
+    }
+  </section>
+  }
+</main>
 } @else {
-  <main class="profile-page not-found">
-    <p class="empty">Character not found.</p>
-    <a class="btn subtle" routerLink="/characters">Back to characters</a>
-  </main>
+<main class="profile-page not-found">
+  <p class="empty">Character not found.</p>
+  <a class="btn subtle" routerLink="/characters">Return to characters</a>
+</main>
 }

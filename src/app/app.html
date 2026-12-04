@@ -5,6 +5,7 @@
             <a routerLink="/collections" routerLinkActive="active">Collections</a>
             <a routerLink="/chapters" routerLinkActive="active">Chapters</a>
             <a routerLink="/characters" routerLinkActive="active">Characters</a>
+            <a routerLink="/codex" routerLinkActive="active">Codex</a>
         </nav>
 
         @if (!editMode.isEditModeToggleUnlocked()) {
@@ -19,10 +20,7 @@
         <button class="btn subtle" (click)="export()">Export Project Files</button>
         }
         }
-
         }
-
-
     </header>
     <main class="shell-main">
         <router-outlet (activate)="onRouteActivate($event)" />

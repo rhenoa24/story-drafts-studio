@@ -1,0 +1,118 @@
+@if (article(); as article) {
+<main class="page codex-page">
+  <div class="profile-toolbar">
+    <a class="btn subtle" routerLink="/codex">
+      <app-icon icon="arrowLeft"></app-icon>&nbsp;<span>Return to Codex</span>
+    </a>
+    <div class="toolbar-actions">
+      @if (editMode.isEditModeEnabled()) {
+      <button class="btn subtle" type="button" [attr.aria-pressed]="isEditing()"
+        [attr.aria-label]="isEditing() ? 'Switch to read mode' : 'Edit Codex article'"
+        [title]="isEditing() ? 'Read mode' : 'Edit article'" (click)="toggleEditing()">
+        <app-icon [icon]="isEditing() ? 'done' : 'edit'"></app-icon>
+      </button>
+      }
+    </div>
+  </div>
+
+  <header class="codex-hero" [style.borderTopColor]="article.nameplateColor || 'var(--rule)'">
+    <div class="hero-copy">
+      @if (isEditing()) {
+      <input class="title-input" aria-label="Article title" [ngModel]="article.title"
+        (ngModelChange)="updateArticle(article.id, { title: $event })" />
+      <div class="hero-color">
+        <span class="eyebrow">Optional nameplate color</span>
+        <app-color-picker [color]="article.nameplateColor || '#003c97'" ariaLabel="Article nameplate color"
+          (colorChange)="setNameplateColor(article.id, $event)" />
+        @if (article.nameplateColor) {
+        <button class="btn subtle" type="button" (click)="updateArticle(article.id, { nameplateColor: undefined })">
+          Clear color
+        </button>
+        }
+      </div>
+      } @else {
+      <span class="eyebrow">Codex article</span>
+      <h1>{{ article.title }}</h1>
+      }
+    </div>
+  </header>
+
+  @for (section of article.sections; track $index; let index = $index) {
+  @if (section.type === 'text') {
+  @if (isEditing()) {
+  <section class="codex-section">
+    <div class="section-heading">
+      <input aria-label="Concept section heading" placeholder="Section heading" [ngModel]="section.heading"
+        (ngModelChange)="updateTextSection(article, index, { heading: $event })" />
+      <button class="btn danger icon-only" type="button" aria-label="Delete text section"
+        (click)="removeSection(article, index)">
+        <app-icon icon="delete"></app-icon>
+      </button>
+    </div>
+    <app-markdown-editor [markdown]="section.markdown" label="Concept section" [rows]="8"
+      (markdownChange)="updateTextSection(article, index, { markdown: $event })"></app-markdown-editor>
+  </section>
+  } @else if (hasSectionContent(section)) {
+  <section class="codex-section">
+    @if (section.heading.trim()) {
+    <h2>{{ section.heading }}</h2>
+    }
+    @if (section.markdown.trim()) {
+    <div class="concept-content" [innerHTML]="markdown.render(section.markdown)"></div>
+    }
+  </section>
+  }
+  } @else {
+  @if (isEditing()) {
+  <section class="codex-section photo-section">
+    <div class="section-heading">
+      <span class="eyebrow">Photo section</span>
+      <button class="btn danger icon-only" type="button" aria-label="Delete photo section"
+        (click)="removeSection(article, index)">
+        <app-icon icon="delete"></app-icon>
+      </button>
+    </div>
+    <label class="photo-field">
+      <span>Image filename (from public/images/codex/)</span>
+      <input type="text" placeholder="image.jpg" [ngModel]="section.filename"
+        (ngModelChange)="updatePhotoSection(article, index, { filename: $event })" />
+    </label>
+    <label class="photo-field">
+      <span>Caption / image description</span>
+      <input type="text" [ngModel]="section.caption"
+        (ngModelChange)="updatePhotoSection(article, index, { caption: $event })" />
+    </label>
+    @if (photoUrl(section.filename); as url) {
+    <img class="article-photo" [src]="url" [alt]="section.caption || article.title" />
+    }
+  </section>
+  } @else if (hasSectionContent(section)) {
+  @if (photoUrl(section.filename); as url) {
+  <figure class="codex-section photo-section read-photo">
+    <img class="article-photo" [src]="url" [alt]="section.caption || article.title" />
+    @if (section.caption.trim()) {
+    <figcaption>{{ section.caption }}</figcaption>
+    }
+  </figure>
+  }
+  }
+  }
+  }
+
+  @if (isEditing()) {
+  <div class="section-actions">
+    <button class="btn subtle" type="button" (click)="addTextSection(article)">
+      <app-icon icon="add"></app-icon>&nbsp;Add text section
+    </button>
+    <button class="btn subtle" type="button" (click)="addPhotoSection(article)">
+      <app-icon icon="add"></app-icon>&nbsp;Add photo section
+    </button>
+  </div>
+  }
+</main>
+} @else {
+<main class="page not-found">
+  <p class="empty">Codex article not found.</p>
+  <a class="btn subtle" routerLink="/codex">Return to Codex</a>
+</main>
+}

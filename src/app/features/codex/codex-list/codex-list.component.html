@@ -1,0 +1,39 @@
+<div class="page">
+  <div class="page-head">
+    <div>
+      <span class="eyebrow">Story Drafts Studio</span>
+      <h1>Codex</h1>
+    </div>
+    @if (editMode.isEditModeEnabled()) {
+    <button class="btn primary" type="button" (click)="addArticle()">
+      <app-icon icon="add"></app-icon>&nbsp;<span>New Article</span>
+    </button>
+    }
+  </div>
+
+  @if (store.codex().length === 0) {
+  <p class="empty">No Codex articles yet.</p>
+  } @else {
+  <ul class="codex-list">
+    @for (article of store.codex(); track article.id) {
+    <li class="codex-row">
+      <span class="article-color" [style.backgroundColor]="article.nameplateColor || 'transparent'"></span>
+      <a class="article-title" [routerLink]="['/codex', article.id]">{{ article.title }}</a>
+      <span class="article-actions">
+        @if (editMode.isEditModeEnabled()) {
+        <a class="btn subtle" [routerLink]="['/codex', article.id]" [queryParams]="{ edit: true }"
+          [attr.aria-label]="'Edit ' + article.title">
+          <app-icon icon="edit"></app-icon>
+        </a>
+        <button class="btn danger" type="button" [attr.aria-label]="'Delete ' + article.title"
+          (click)="remove(article)">
+          <app-icon icon="delete"></app-icon>
+        </button>
+        }
+        <a class="btn subtle" [routerLink]="['/codex', article.id]">Read</a>
+      </span>
+    </li>
+    }
+  </ul>
+  }
+</div>
