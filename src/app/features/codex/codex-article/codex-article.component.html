@@ -73,7 +73,7 @@
       </button>
     </div>
     <label class="photo-field">
-      <span>Image filename (from public/images/codex/)</span>
+      <span>Image filename (from public/images/)</span>
       <input type="text" placeholder="image.jpg" [ngModel]="section.filename"
         (ngModelChange)="updatePhotoSection(article, index, { filename: $event })" />
     </label>
@@ -88,12 +88,12 @@
   </section>
   } @else if (hasSectionContent(section)) {
   @if (photoUrl(section.filename); as url) {
-  <figure class="codex-section photo-section read-photo">
+  <div class="codex-section photo-section read-photo">
     <img class="article-photo" [src]="url" [alt]="section.caption || article.title" />
     @if (section.caption.trim()) {
     <figcaption>{{ section.caption }}</figcaption>
     }
-  </figure>
+  </div>
   }
   }
   }

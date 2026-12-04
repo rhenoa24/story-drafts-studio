@@ -75,11 +75,11 @@ h1 {
   overflow-wrap: anywhere;
 }
 
-:host ::ng-deep .concept-content > :first-child {
+:host ::ng-deep .concept-content> :first-child {
   margin-top: 0;
 }
 
-:host ::ng-deep .concept-content > :last-child {
+:host ::ng-deep .concept-content> :last-child {
   margin-bottom: 0;
 }
 
@@ -96,7 +96,6 @@ h1 {
   display: block;
   max-width: 100%;
   max-height: 680px;
-  margin: 18px auto 0;
   object-fit: contain;
   border-radius: var(--radius);
 }
@@ -119,6 +118,7 @@ h1 {
 }
 
 @media (max-width: 600px) {
+
   .codex-hero,
   .codex-section {
     padding: 16px;

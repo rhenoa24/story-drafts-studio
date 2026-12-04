@@ -109,7 +109,7 @@ export class CodexArticleComponent {
   photoUrl(filename: string): string | null {
     const safeFilename = filename.trim();
     if (!safeFilename || safeFilename.includes('/') || safeFilename.includes('\\')) return null;
-    return publicAssetUrl(`images/codex/${safeFilename}`, this.document.baseURI);
+    return publicAssetUrl(`images/${safeFilename}`, this.document.baseURI);
   }
 
   deleteArticle(article: CodexArticle): void {

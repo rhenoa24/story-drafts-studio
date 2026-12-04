@@ -210,7 +210,7 @@ Dialogue Blocks reference characters by ID rather than storing duplicated inform
 
 # Codex
 
-Codex is a separate article library at `/codex` for world notes and reference material outside the chapter-reading flow. Each article can have an optional nameplate color and any number of Markdown text sections and photo sections. Photo section filenames resolve under `public/images/codex/`. Codex JSON files are listed by `codexIds` in `story-data/manifest.json`, saved in the local draft, and included in exported project files.
+Codex is a separate article library at `/codex` for world notes and reference material outside the chapter-reading flow. Each article can have an optional nameplate color and any number of Markdown text sections and photo sections. Photo section filenames resolve under `public/images/`. Codex JSON files are listed by `codexIds` in `story-data/manifest.json`, saved in the local draft, and included in exported project files.
 
 # Reading Mode
 

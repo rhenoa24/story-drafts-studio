@@ -17,7 +17,6 @@
   <ul class="codex-list">
     @for (article of store.codex(); track article.id) {
     <li class="codex-row">
-      <span class="article-color" [style.backgroundColor]="article.nameplateColor || 'transparent'"></span>
       <a class="article-title" [routerLink]="['/codex', article.id]">{{ article.title }}</a>
       <span class="article-actions">
         @if (editMode.isEditModeEnabled()) {
