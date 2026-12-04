@@ -30,26 +30,31 @@
   "information": [
     {
       "label": "Gender",
-      "value": ""
+      "value": "Determinant"
     },
     {
       "label": "Race",
-      "value": "Human"
+      "value": "Human (+Thorkin)"
     },
     {
       "label": "Hometown",
-      "value": "Kingdom of Regalia"
+      "value": "Regalia"
     },
     {
       "label": "Affiliation",
       "value": ""
     },
     {
-      "label": "Role",
+      "label": "Occupation",
       "value": "Crown Prince"
     }
   ],
-  "relationships": [],
+  "relationships": [
+    {
+      "characterId": "char-qonynt3",
+      "type": "???"
+    }
+  ],
   "battle": [
     {
       "label": "Clan Deity",
@@ -66,6 +71,10 @@
     {
       "label": "Class",
       "value": "Knight"
+    },
+    {
+      "label": "Role",
+      "value": "Support / Tank / DPS"
     }
   ],
   "concept": [],

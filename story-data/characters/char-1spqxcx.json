@@ -35,42 +35,59 @@
   "information": [
     {
       "label": "Gender",
-      "value": ""
+      "value": "Female"
     },
     {
       "label": "Race",
-      "value": ""
+      "value": "Daemonkin(?)"
     },
     {
       "label": "Hometown",
-      "value": ""
+      "value": "???"
     },
     {
       "label": "Affiliation",
-      "value": ""
+      "value": "Knights of the Round"
     },
     {
-      "label": "Role",
-      "value": ""
+      "label": "Occupation",
+      "value": "Scout / Miner"
     }
   ],
-  "relationships": [],
+  "relationships": [
+    {
+      "characterId": "char-4p7wnjx",
+      "type": "Confidant"
+    },
+    {
+      "characterId": "char-6aqio28",
+      "type": "???"
+    },
+    {
+      "characterId": "char-woy6gi2",
+      "type": "Good Friends"
+    }
+  ],
   "battle": [
     {
       "label": "Clan Deity",
-      "value": ""
+      "value": "???"
     },
     {
       "label": "Affinity",
-      "value": ""
+      "value": "Magical Amplification"
     },
     {
       "label": "Weapon",
-      "value": ""
+      "value": "Tree Branches, Pebbles"
     },
     {
       "label": "Class",
-      "value": ""
+      "value": "Thaumaturge"
+    },
+    {
+      "label": "Role",
+      "value": "Ranged DPS"
     }
   ],
   "concept": [],
