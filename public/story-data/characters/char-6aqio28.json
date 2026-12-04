@@ -30,26 +30,39 @@
   "information": [
     {
       "label": "Gender",
-      "value": ""
+      "value": "Appears Feminine"
     },
     {
       "label": "Race",
-      "value": ""
+      "value": "Doll-like"
     },
     {
       "label": "Hometown",
-      "value": ""
+      "value": "???"
     },
     {
       "label": "Affiliation",
-      "value": ""
+      "value": "King's Glaives (?)"
     },
     {
-      "label": "Role",
-      "value": ""
+      "label": "Occupation",
+      "value": "Bookkeeper"
     }
   ],
-  "relationships": [],
+  "relationships": [
+    {
+      "characterId": "char-1spqxcx",
+      "type": "???"
+    },
+    {
+      "characterId": "char-4p7wnjx",
+      "type": "Confidant"
+    },
+    {
+      "characterId": "char-qdvnag8",
+      "type": "Master"
+    }
+  ],
   "battle": [
     {
       "label": "Clan Deity",
