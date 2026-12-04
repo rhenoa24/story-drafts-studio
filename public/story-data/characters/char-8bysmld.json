@@ -37,51 +37,42 @@
   "information": [
     {
       "label": "Gender",
-      "value": "Female"
+      "value": ""
     },
     {
       "label": "Race",
-      "value": "Levinkin"
+      "value": ""
     },
     {
       "label": "Hometown",
-      "value": "Navitas Central City"
+      "value": ""
     },
     {
       "label": "Affiliation",
-      "value": "Knights of the Round"
-    },
-    {
-      "label": "Occupation",
-      "value": "Engineer"
-    }
-  ],
-  "relationships": [
-    {
-      "characterId": "char-fgccntj",
-      "type": "Combat Partner"
-    }
-  ],
-  "battle": [
-    {
-      "label": "Clan Deity",
-      "value": "Ramuh"
-    },
-    {
-      "label": "Affinity",
-      "value": "Lightning"
-    },
-    {
-      "label": "Weapon",
-      "value": "Magicite Pistols"
-    },
-    {
-      "label": "Class",
-      "value": "Machinist"
+      "value": ""
     },
     {
       "label": "Role",
-      "value": "Ranged DPS"
+      "value": ""
+    }
+  ],
+  "relationships": [],
+  "battle": [
+    {
+      "label": "Clan Deity",
+      "value": ""
+    },
+    {
+      "label": "Affinity",
+      "value": ""
+    },
+    {
+      "label": "Weapon",
+      "value": ""
+    },
+    {
+      "label": "Class",
+      "value": ""
     }
   ],
   "concept": [],

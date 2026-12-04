@@ -45,51 +45,42 @@
   "information": [
     {
       "label": "Gender",
-      "value": "Male"
+      "value": ""
     },
     {
       "label": "Race",
-      "value": "Pyrekin"
+      "value": ""
     },
     {
       "label": "Hometown",
-      "value": "Coast Apricus"
+      "value": ""
     },
     {
       "label": "Affiliation",
-      "value": "Knights of the Round"
-    },
-    {
-      "label": "Occupation",
-      "value": "Captain / Culinarian"
-    }
-  ],
-  "relationships": [
-    {
-      "characterId": "char-0te3m9x",
-      "type": "Partner in Command"
-    }
-  ],
-  "battle": [
-    {
-      "label": "Clan Deity",
-      "value": "Ifrit"
-    },
-    {
-      "label": "Affinity",
-      "value": "Fire"
-    },
-    {
-      "label": "Weapon",
-      "value": "Battleaxe"
-    },
-    {
-      "label": "Class",
-      "value": "Warrior"
+      "value": ""
     },
     {
       "label": "Role",
-      "value": "Tank"
+      "value": ""
+    }
+  ],
+  "relationships": [],
+  "battle": [
+    {
+      "label": "Clan Deity",
+      "value": ""
+    },
+    {
+      "label": "Affinity",
+      "value": ""
+    },
+    {
+      "label": "Weapon",
+      "value": ""
+    },
+    {
+      "label": "Class",
+      "value": ""
     }
   ],
   "concept": [],

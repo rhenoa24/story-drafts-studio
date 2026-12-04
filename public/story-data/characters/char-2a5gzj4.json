@@ -47,55 +47,42 @@
   "information": [
     {
       "label": "Gender",
-      "value": "Male"
+      "value": ""
     },
     {
       "label": "Race",
-      "value": "Sylph"
+      "value": ""
     },
     {
       "label": "Hometown",
-      "value": "Windy Meadow"
+      "value": ""
     },
     {
       "label": "Affiliation",
-      "value": "Knights of the Round"
-    },
-    {
-      "label": "Occupation",
-      "value": "Assistant / Weaver"
-    }
-  ],
-  "relationships": [
-    {
-      "characterId": "char-v60h7cx",
-      "type": "Parent?"
-    },
-    {
-      "characterId": "char-b4un032",
-      "type": "Half-sister?"
-    }
-  ],
-  "battle": [
-    {
-      "label": "Clan Deity",
-      "value": "Garuda"
-    },
-    {
-      "label": "Affinity",
-      "value": "Wind"
-    },
-    {
-      "label": "Weapon",
-      "value": "Lyre Bow"
-    },
-    {
-      "label": "Class",
-      "value": "Bard"
+      "value": ""
     },
     {
       "label": "Role",
-      "value": "Support / Ranged DPS"
+      "value": ""
+    }
+  ],
+  "relationships": [],
+  "battle": [
+    {
+      "label": "Clan Deity",
+      "value": ""
+    },
+    {
+      "label": "Affinity",
+      "value": ""
+    },
+    {
+      "label": "Weapon",
+      "value": ""
+    },
+    {
+      "label": "Class",
+      "value": ""
     }
   ],
   "concept": [],

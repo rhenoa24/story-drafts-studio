@@ -31,55 +31,42 @@
   "information": [
     {
       "label": "Gender",
-      "value": "Appears Feminine"
+      "value": ""
     },
     {
       "label": "Race",
-      "value": "Automata"
+      "value": ""
     },
     {
       "label": "Hometown",
-      "value": "???"
+      "value": ""
     },
     {
       "label": "Affiliation",
-      "value": "Knights of the Round"
-    },
-    {
-      "label": "Occupation",
-      "value": "Assistant / Armorer"
-    }
-  ],
-  "relationships": [
-    {
-      "characterId": "char-1hxs2ox",
-      "type": "Pair"
-    },
-    {
-      "characterId": "char-qdvnag8",
-      "type": "Master"
-    }
-  ],
-  "battle": [
-    {
-      "label": "Clan Deity",
-      "value": "???"
-    },
-    {
-      "label": "Affinity",
-      "value": "Light"
-    },
-    {
-      "label": "Weapon",
-      "value": "Greatsword"
-    },
-    {
-      "label": "Class",
-      "value": "Paladin"
+      "value": ""
     },
     {
       "label": "Role",
-      "value": "Tank"
+      "value": ""
+    }
+  ],
+  "relationships": [],
+  "battle": [
+    {
+      "label": "Clan Deity",
+      "value": ""
+    },
+    {
+      "label": "Affinity",
+      "value": ""
+    },
+    {
+      "label": "Weapon",
+      "value": ""
+    },
+    {
+      "label": "Class",
+      "value": ""
     }
   ],
   "concept": [],

@@ -29,55 +29,42 @@
   "information": [
     {
       "label": "Gender",
-      "value": "Male"
+      "value": ""
     },
     {
       "label": "Race",
-      "value": "Human(?)"
+      "value": ""
     },
     {
       "label": "Hometown",
-      "value": "???"
+      "value": ""
     },
     {
       "label": "Affiliation",
       "value": ""
     },
     {
-      "label": "Occupation",
-      "value": "Crystalbearer"
+      "label": "Role",
+      "value": ""
     }
   ],
-  "relationships": [
-    {
-      "characterId": "char-1spqxcx",
-      "type": "Love Interest"
-    },
-    {
-      "characterId": "char-6aqio28",
-      "type": "Confidant"
-    }
-  ],
+  "relationships": [],
   "battle": [
     {
       "label": "Clan Deity",
-      "value": "???"
+      "value": ""
     },
     {
       "label": "Affinity",
-      "value": "Light"
+      "value": ""
     },
     {
       "label": "Weapon",
-      "value": "Bow / Staff"
+      "value": ""
     },
     {
       "label": "Class",
-      "value": "Archer / Conjurer"
-    },
-    {
-      "label": "Role",
-      "value": "Ranged DPS / Support"
+      "value": ""
     }
   ],
   "concept": [],
