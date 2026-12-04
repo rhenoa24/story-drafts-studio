@@ -17,6 +17,11 @@ export class SceneMediaService {
         this.document.baseURI,
       );
       this.document.body.style.setProperty('--app-background-image', `url("${imageUrl}")`);
+      if (backgroundFilename.toLowerCase() === 'white.jpg') {
+        this.document.body.style.setProperty('--app-background-opacity', '100%');
+      } else {
+        this.document.body.style.removeProperty('--app-background-opacity');
+      }
     } else {
       this.clearBackgroundImage();
     }
@@ -32,5 +37,6 @@ export class SceneMediaService {
 
   private clearBackgroundImage(): void {
     this.document.body.style.removeProperty('--app-background-image');
+    this.document.body.style.removeProperty('--app-background-opacity');
   }
 }
