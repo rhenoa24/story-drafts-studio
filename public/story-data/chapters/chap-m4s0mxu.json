@@ -6,12 +6,13 @@
   ],
   "blocks": [
     {
-      "id": "blk-hq4ahxy",
+      "id": "blk-31pcdsh",
       "type": "scene",
       "locationName": "Underground Regalia",
-      "pointOfView": "Gladius",
+      "pointOfView": "",
       "backgroundLabel": "ruins.jpg",
-      "musicFilename": "synchronicity_1.ogg"
+      "musicFilename": "synchronicity_1.ogg",
+      "backgroundOpacity": 0
     },
     {
       "id": "blk-0an2cj7",
@@ -50,6 +51,14 @@
       "isUnknown": false,
       "markdown": "\"Here I go, Father...\"",
       "align": "left"
+    },
+    {
+      "id": "blk-hq4ahxy",
+      "type": "scene",
+      "locationName": "Underground Regalia",
+      "pointOfView": "",
+      "backgroundLabel": "ruins.jpg",
+      "musicFilename": "synchronicity_1.ogg"
     },
     {
       "id": "blk-gfg031x",
