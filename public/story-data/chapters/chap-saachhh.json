@@ -9,7 +9,7 @@
       "id": "blk-d2ee9ao",
       "type": "scene",
       "locationName": "Underground Regalia",
-      "pointOfView": "Gladius",
+      "pointOfView": "",
       "backgroundLabel": "ruins.jpg",
       "musicFilename": "synchronicity_3.ogg"
     },
@@ -64,9 +64,10 @@
       "id": "blk-gk0piq7",
       "type": "scene",
       "locationName": "Underground Regalia",
-      "pointOfView": "Gladius",
+      "pointOfView": "",
       "backgroundLabel": "white.jpg",
-      "musicFilename": "synchronicity_3.ogg"
+      "musicFilename": "synchronicity_3.ogg",
+      "backgroundOpacity": 100
     },
     {
       "id": "blk-mx9rdvd",
@@ -81,7 +82,7 @@
       "type": "dialogue",
       "characterId": "char-1spqxcx",
       "isUnknown": true,
-      "markdown": "# <span style=\"color:#0b101c\">\"Gah!!\"</span>",
+      "markdown": "# <span style=\"color:#000000\">\"Gah!!\"</span>",
       "align": "right"
     },
     {
@@ -89,7 +90,7 @@
       "type": "dialogue",
       "characterId": "char-1spqxcx",
       "isUnknown": true,
-      "markdown": "# <span style=\"color:#0b101c\">\"Sorry! It's been a while since I—\"</span>",
+      "markdown": "# <span style=\"color:#000000\">\"Sorry! It's been a while since I—\"</span>",
       "align": "right"
     },
     {
@@ -97,7 +98,7 @@
       "type": "dialogue",
       "characterId": "char-1spqxcx",
       "isUnknown": true,
-      "markdown": "# <span style=\"color:#0b101c\">\"Are you eyes alright?! Please don't tell me I just blinded the Crown Prince!\"</span>",
+      "markdown": "# <span style=\"color:#000000\">\"Are you eyes alright?! Please don't tell me I just blinded the Crown Prince!\"</span>",
       "align": "right"
     },
     {
@@ -105,20 +106,20 @@
       "type": "dialogue",
       "characterId": "char-woy6gi2",
       "isUnknown": false,
-      "markdown": "<span style=\"color:#0b101c\">\"It certainly is bright.\"</span>",
+      "markdown": "<span style=\"color:#000000\">\"It certainly is bright.\"</span>",
       "align": "left"
     },
     {
       "id": "blk-fh5ph6a",
       "type": "narration",
-      "markdown": "<span style=\"color:#0B101C\">I squeezed my eyes shut, yet the brilliance seemed to penetrate even my closed eyelids.</span>"
+      "markdown": "<span style=\"color:#000000\">I squeezed my eyes shut, yet the brilliance seemed to penetrate even my closed eyelids.</span>"
     },
     {
       "id": "blk-cvbpcyf",
       "type": "dialogue",
       "characterId": "char-1spqxcx",
       "isUnknown": true,
-      "markdown": "<span style=\"color:#0b101c\">\"Sorry about that! I think the aether has settled down now...\"</span>",
+      "markdown": "<span style=\"color:#000000\">\"Sorry about that! I think the aether has settled down now...\"</span>",
       "align": "right"
     },
     {
@@ -127,7 +128,8 @@
       "locationName": "Underground Regalia",
       "pointOfView": "Gladius",
       "backgroundLabel": "emerald.jpg",
-      "musicFilename": "synchronicity_3.ogg"
+      "musicFilename": "synchronicity_3.ogg",
+      "backgroundOpacity": 40
     },
     {
       "id": "blk-9tgfwty",
@@ -157,7 +159,7 @@
       "type": "dialogue",
       "characterId": "char-1spqxcx",
       "isUnknown": true,
-      "markdown": "\"I incorporated the illuminating properties of fire into the surrounding aether— But I messed it up! \nIt ended up crystallizing all over again!\"",
+      "markdown": "\"I incorporated the illuminating properties of fire into the surrounding aether—\nBut I messed it up! It ended up crystallizing all over again!\"",
       "align": "right"
     },
     {
@@ -198,6 +200,455 @@
       "id": "blk-367bbiy",
       "type": "narration",
       "markdown": "This remarkable mage had quite literally illuminated my path."
+    },
+    {
+      "id": "blk-rtd96t9",
+      "type": "narration",
+      "markdown": "At the end of the great hall, a flight of stairs descended into the depths. Beyond it stood a pair of towering stone gates, bearing Regalia's crest."
+    },
+    {
+      "id": "blk-6xxmomb",
+      "type": "narration",
+      "markdown": "Judging by their sheer size and grandeur, it was safe to assume that the room I was looking for lay beyond them."
+    },
+    {
+      "id": "blk-ojq18ep",
+      "type": "narration",
+      "markdown": "As I made my way towards the gates, her voice called out, bringing me to a halt."
+    },
+    {
+      "id": "blk-jqz6vde",
+      "type": "dialogue",
+      "characterId": "char-1spqxcx",
+      "isUnknown": true,
+      "markdown": "\"Hey! Before you go—\"",
+      "align": "right"
+    },
+    {
+      "id": "blk-ea8th6m",
+      "type": "dialogue",
+      "characterId": "char-woy6gi2",
+      "isUnknown": false,
+      "markdown": "\"Yes?\"",
+      "align": "left"
+    },
+    {
+      "id": "blk-b6j9u9u",
+      "type": "dialogue",
+      "characterId": "char-1spqxcx",
+      "isUnknown": true,
+      "markdown": "\"How do you plan on getting out of here once you've found what you need?\"",
+      "align": "right"
+    },
+    {
+      "id": "blk-4r6btkx",
+      "type": "narration",
+      "markdown": "Good question."
+    },
+    {
+      "id": "blk-dblpord",
+      "type": "narration",
+      "markdown": "I had entered through the secret passage in the throne room. Father had to temporarily undo the seal that had kept it shut for centuries."
+    },
+    {
+      "id": "blk-varkr35",
+      "type": "narration",
+      "markdown": "But he never mentioned whether it could be opened from the inside."
+    },
+    {
+      "id": "blk-m0iq9s7",
+      "type": "narration",
+      "markdown": "Then again, there wasn't much point in going back that way. I'd already packed everything I needed."
+    },
+    {
+      "id": "blk-jpl8l77",
+      "type": "narration",
+      "markdown": "There had to be other exits, too. I could search for one, but…"
+    },
+    {
+      "id": "blk-qemyphy",
+      "type": "narration",
+      "markdown": "I turned back towards the mage and glanced up at the broken roof."
+    },
+    {
+      "id": "blk-hg1ca1t",
+      "type": "dialogue",
+      "characterId": "char-woy6gi2",
+      "isUnknown": false,
+      "markdown": "\"Perhaps your easy way in is going to be my easy way out.\"",
+      "align": "left"
+    },
+    {
+      "id": "blk-ds882wn",
+      "type": "dialogue",
+      "characterId": "char-1spqxcx",
+      "isUnknown": true,
+      "markdown": "\"Oooooh. Kinda figured that.\"",
+      "align": "right"
+    },
+    {
+      "id": "blk-kdbtfs2",
+      "type": "dialogue",
+      "characterId": "char-1spqxcx",
+      "isUnknown": true,
+      "markdown": "\"Go ahead and find what you need. I don't wanna get caught snooping around any more royal secrets.\"",
+      "align": "right"
+    },
+    {
+      "id": "blk-dzb8may",
+      "type": "dialogue",
+      "characterId": "char-1spqxcx",
+      "isUnknown": true,
+      "markdown": "\"I'll stay here and figure out a way to get us back up there. I also gotta find myself a new stick.\"",
+      "align": "right"
+    },
+    {
+      "id": "blk-6uo2wy9",
+      "type": "narration",
+      "markdown": "Her wooden wand lay discarded on the floor, completely busted. I also noticed the faint scent of burnt fabric. Had her cloak caught fire earlier?"
+    },
+    {
+      "id": "blk-ooy5ech",
+      "type": "narration",
+      "markdown": "It must have been quite a disaster for her while I was blinded by the light."
+    },
+    {
+      "id": "blk-l6bqx6f",
+      "type": "narration",
+      "markdown": "I turned away and made haste towards the gates."
+    },
+    {
+      "id": "blk-8qe0g84",
+      "type": "scene",
+      "locationName": "Underground Regalia",
+      "pointOfView": "",
+      "backgroundLabel": "ruins.jpg",
+      "backgroundOpacity": 50,
+      "musicFilename": "synchronicity_3.ogg"
+    },
+    {
+      "id": "blk-u4ttiem",
+      "type": "narration",
+      "markdown": "These gates… I hope Father was right about his own tale."
+    },
+    {
+      "id": "blk-e8b7c24",
+      "type": "narration",
+      "markdown": "I drew my dagger from my belt and made a small cut across my palm. According to legend, the crest would unlock its seal upon receiving an offering of… royal blood."
+    },
+    {
+      "id": "blk-fi2adhv",
+      "type": "narration",
+      "markdown": "My blood. Just as the legends had always claimed."
+    },
+    {
+      "id": "blk-6gm61ut",
+      "type": "narration",
+      "markdown": "Well, I certainly hoped they were right. The cut stung, and I was bleeding quite a bit."
+    },
+    {
+      "id": "blk-dwvdyq5",
+      "type": "narration",
+      "markdown": "I pressed my palm against the family crest."
+    },
+    {
+      "id": "blk-kn1gwan",
+      "type": "narration",
+      "markdown": "The moment I felt something stir within the gates, I pulled my hand away. A sigh of relief escaped me as I swiftly retrieved a herbal cloth and wrapped it around my wound."
+    },
+    {
+      "id": "blk-6s1go5s",
+      "type": "narration",
+      "markdown": "The sound of the stone gates opening on their own echoed throughout the hall. It was almost intimidating."
+    },
+    {
+      "id": "blk-2wozkrk",
+      "type": "narration",
+      "markdown": "I took another deep breath. The scent of peppermint helped calm my racing mind."
+    },
+    {
+      "id": "blk-ahnfibk",
+      "type": "narration",
+      "markdown": "Beyond the gates lay a smaller hall, its walls adorned with elaborate murals. They seemed to depict the very prophecies the sages had devoted their lives to studying. No wonder they were practically glued to those ancient scriptures."
+    },
+    {
+      "id": "blk-6wu7tlr",
+      "type": "narration",
+      "markdown": "At the far end stood another, smaller set of stone doors."
+    },
+    {
+      "id": "blk-8fkle1l",
+      "type": "narration",
+      "markdown": "As I approached, they began to open on their own."
+    },
+    {
+      "id": "blk-19d745g",
+      "type": "narration",
+      "markdown": "And there I was."
+    },
+    {
+      "id": "blk-sjbbg70",
+      "type": "narration",
+      "markdown": "A vast, domed chamber. The tomb of the Founder King."
+    },
+    {
+      "id": "blk-axxujnk",
+      "type": "narration",
+      "markdown": "My namesake… <span style=\"color:#507411\">King Gladius of Regalia</span>."
+    },
+    {
+      "id": "blk-6ew0fi4",
+      "type": "narration",
+      "markdown": "Before me hung a painted portrait of him seated upon the throne of the kingdom he had built."
+    },
+    {
+      "id": "blk-fturl39",
+      "type": "narration",
+      "markdown": "I averted my gaze, lowering my eyes. It was clearer to me than ever. The resemblance was too… uncanny."
+    },
+    {
+      "id": "blk-kxhf59w",
+      "type": "narration",
+      "markdown": "Only then did I realize I had been holding my breath ever since I stepped into the chamber."
+    },
+    {
+      "id": "blk-8uc4w5l",
+      "type": "narration",
+      "markdown": "A stone sword rested atop the tombstone, seemingly serving as its pedestal."
+    },
+    {
+      "id": "blk-dlb26xj",
+      "type": "narration",
+      "markdown": "Given how straightforward this place had been with me so far, I could only assume this was what Father had sent me to retrieve. After all, I was in need of a weapon for my journey."
+    },
+    {
+      "id": "blk-864vmhj",
+      "type": "narration",
+      "markdown": "I tried drawing it out with my left hand. It wouldn't budge. With a wince, I brought my other hand to the hilt and pulled with both hands."
+    },
+    {
+      "id": "blk-e8e98ej",
+      "type": "narration",
+      "markdown": "The movement reopened my wound. Blood began seeping through the fabric."
+    },
+    {
+      "id": "blk-n7j9zw6",
+      "type": "dialogue",
+      "characterId": "char-woy6gi2",
+      "isUnknown": false,
+      "markdown": "\"Strange…\"",
+      "align": "left"
+    },
+    {
+      "id": "blk-zvoz20v",
+      "type": "narration",
+      "markdown": "As I tried to wipe the blood from the handle, something flaked off. The stone…?"
+    },
+    {
+      "id": "blk-to2hc0b",
+      "type": "narration",
+      "markdown": "I picked at it a little more. My heart began to race as something beneath the surface caught the light."
+    },
+    {
+      "id": "blk-hoa0q8q",
+      "type": "narration",
+      "markdown": "It felt smooth and cool to the touch. Like glass."
+    },
+    {
+      "id": "blk-vlcurpf",
+      "type": "scene",
+      "locationName": "Underground Regalia",
+      "pointOfView": "",
+      "backgroundLabel": "emerald.jpg",
+      "backgroundOpacity": 20,
+      "musicFilename": "synchronicity_3.ogg"
+    },
+    {
+      "id": "blk-3v5vyu7",
+      "type": "dialogue",
+      "characterId": "char-woy6gi2",
+      "isUnknown": false,
+      "markdown": "\"A crystal?\"",
+      "align": "left"
+    },
+    {
+      "id": "blk-tnas7mh",
+      "type": "narration",
+      "markdown": "It resembled the floating crystal lights she had conjured earlier, but this one was different."
+    },
+    {
+      "id": "blk-sgfl1na",
+      "type": "narration",
+      "markdown": "I may not be well-versed in magic, but I had felt something of this magnitude before."
+    },
+    {
+      "id": "blk-ckqqmzf",
+      "type": "narration",
+      "markdown": "I gripped the handle once more and pulled with both hands. This time, it came free with ease."
+    },
+    {
+      "id": "blk-gfqihcg",
+      "type": "scene",
+      "locationName": "Underground Regalia",
+      "pointOfView": "",
+      "backgroundLabel": "emerald.jpg",
+      "backgroundOpacity": 50,
+      "musicFilename": "synchronicity_3.ogg"
+    },
+    {
+      "id": "blk-paya6ut",
+      "type": "narration",
+      "markdown": "The outer stone shell cracked and crumbled away as I lifted it. Before long, the sword began to levitate on its own, much like the doors had."
+    },
+    {
+      "id": "blk-j3a4o3g",
+      "type": "narration",
+      "markdown": "I could feel it now. This entire place was steeped in powerful enchantments."
+    },
+    {
+      "id": "blk-4c4x0jo",
+      "type": "narration",
+      "markdown": "A crystal sword, gleaming in Regalia's royal emerald, floated before me. Its mythical brilliance seemed to envelop the entire chamber."
+    },
+    {
+      "id": "blk-q8ku58g",
+      "type": "narration",
+      "markdown": "Streams of light swirled around its blade and throughout the room, before gradually converging upon my wounded palm."
+    },
+    {
+      "id": "blk-rlswqtq",
+      "type": "narration",
+      "markdown": "A cool sensation washed over my hand, much like the soothing balm of peppermint. The refreshing effect spread throughout my body, leaving me strangely at ease. Even the sting of my wound had vanished."
+    },
+    {
+      "id": "blk-078jh8c",
+      "type": "narration",
+      "markdown": "I carefully unwrapped the cloth around my palm. What I witnessed was nothing short of magical."
+    },
+    {
+      "id": "blk-y3rubbu",
+      "type": "dialogue",
+      "characterId": "char-woy6gi2",
+      "isUnknown": false,
+      "markdown": "\"My wound…\"",
+      "align": "left"
+    },
+    {
+      "id": "blk-lkd5xgn",
+      "type": "narration",
+      "markdown": "It had closed."
+    },
+    {
+      "id": "blk-35kr1h9",
+      "type": "dialogue",
+      "characterId": "char-woy6gi2",
+      "isUnknown": false,
+      "markdown": "\"Pure healing magic…? But that's unheard of.\"",
+      "align": "left"
+    },
+    {
+      "id": "blk-6w1pbsm",
+      "type": "narration",
+      "markdown": "I found myself questioning what had just happened, almost as though I were speaking to the mythical sword itself."
+    },
+    {
+      "id": "blk-b6e2vbk",
+      "type": "scene",
+      "locationName": "Underground Regalia",
+      "pointOfView": "",
+      "backgroundLabel": "emerald.jpg",
+      "backgroundOpacity": 100,
+      "musicFilename": "synchronicity_3.ogg"
+    },
+    {
+      "id": "blk-30ln6p3",
+      "type": "narration",
+      "markdown": "In response, it glowed brighter, bathing me in its gentle light."
+    },
+    {
+      "id": "blk-vupgvc8",
+      "type": "scene",
+      "locationName": "Underground Regalia",
+      "pointOfView": "",
+      "backgroundLabel": "ruins.jpg",
+      "backgroundOpacity": 50,
+      "musicFilename": "synchronicity_3.ogg"
+    },
+    {
+      "id": "blk-ub2q60e",
+      "type": "narration",
+      "markdown": "When I finally opened my eyes, the crystal sword was gone."
+    },
+    {
+      "id": "blk-i5vwqtl",
+      "type": "narration",
+      "markdown": "In its place, on my right hand, was a <span style=\"color:#507411\">ring</span> bearing Regalia's crest, resting upon my finger."
+    },
+    {
+      "id": "blk-ahazy7n",
+      "type": "narration",
+      "markdown": "Somehow, I understood."
+    },
+    {
+      "id": "blk-iara6kk",
+      "type": "narration",
+      "markdown": "The ring had become its vessel. Whenever I needed to take up arms, I could call upon the very sword I had seen moments ago."
+    },
+    {
+      "id": "blk-yd7bi3h",
+      "type": "narration",
+      "markdown": "I felt truly at ease after all that. It was strange, but I welcomed the feeling."
+    },
+    {
+      "id": "blk-ei6f3h0",
+      "type": "narration",
+      "markdown": "There was no need to search the rest of the chamber. I already had everything I needed. I felt that with certainty."
+    },
+    {
+      "id": "blk-mi6sikk",
+      "type": "dialogue",
+      "characterId": "char-woy6gi2",
+      "isUnknown": false,
+      "markdown": "\"I… I'll make it all worth it.\"",
+      "align": "left"
+    },
+    {
+      "id": "blk-ynk3mof",
+      "type": "narration",
+      "markdown": "I wasn't quite sure where those words had come from. Yet, somehow, I felt they needed to be spoken here."
+    },
+    {
+      "id": "blk-33hf7jl",
+      "type": "narration",
+      "markdown": "It felt like the passing of a torch. That was the closest way I could describe it."
+    },
+    {
+      "id": "blk-wvr3byp",
+      "type": "narration",
+      "markdown": "After all, I had always known… ever since I was born."
+    },
+    {
+      "id": "blk-ii0dmg7",
+      "type": "narration",
+      "markdown": "At times, the weight of it was almost overwhelming. *My life felt like a legend waiting to be retold.*"
+    },
+    {
+      "id": "blk-mg5hhoy",
+      "type": "narration",
+      "markdown": "The stone doors closed behind me as I made my way back upstairs."
+    },
+    {
+      "id": "blk-3iblupb",
+      "type": "narration",
+      "markdown": "I checked my belongings one last time before casting a final glance towards the entrance of the royal catacombs."
+    },
+    {
+      "id": "blk-p9yrofa",
+      "type": "dialogue",
+      "characterId": "char-woy6gi2",
+      "isUnknown": false,
+      "markdown": "\"I hope she found herself a good wand.\"",
+      "align": "left"
     }
   ]
 }

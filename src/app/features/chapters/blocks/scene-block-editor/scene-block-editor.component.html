@@ -13,8 +13,12 @@
             (ngModelChange)="patch.emit({ backgroundLabel: $event })" />
     </label>
     <label>
+        <span class="eyebrow">Opacity ({{ block.backgroundOpacity ?? 20 }}%)</span>
+        <input type="range" min="0" max="100" step="10" [ngModel]="block.backgroundOpacity ?? 20"
+            (ngModelChange)="patch.emit({ backgroundOpacity: $event })" />
+    </label>
+    <label>
         <span class="eyebrow">BGM</span>
-        <input type="text" [ngModel]="block.musicFilename"
-            (ngModelChange)="patch.emit({ musicFilename: $event })" />
+        <input type="text" [ngModel]="block.musicFilename" (ngModelChange)="patch.emit({ musicFilename: $event })" />
     </label>
 </div>

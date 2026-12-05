@@ -57,6 +57,11 @@
 
 .stage-scroll ::ng-deep .markdown-content>* {
   margin: 0 0 0.75em;
+  filter: drop-shadow(0px 1px 4px black) drop-shadow(0px 0px 20px black);
+}
+
+.stage-scroll ::ng-deep .markdown-content> :has([color="#000000" i]) {
+  filter: none;
 }
 
 .stage-scroll ::ng-deep .markdown-content ul,

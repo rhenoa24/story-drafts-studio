@@ -452,9 +452,16 @@ export class StoryDataService {
     this._chapters.update((all) =>
       all.map((c) => {
         if (c.id !== chapterId) return c;
-        const block = createEmptyBlock(type, newId('blk'));
         const blocks = [...c.blocks];
         const index = atIndex ?? blocks.length;
+        const previousScene =
+          type === 'scene'
+            ? blocks.slice(0, index).reverse().find((candidate) => candidate.type === 'scene')
+            : undefined;
+        const block =
+          previousScene?.type === 'scene'
+            ? { ...previousScene, id: newId('blk') }
+            : createEmptyBlock(type, newId('blk'));
         blocks.splice(index, 0, block);
         return { ...c, blocks };
       }),

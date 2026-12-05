@@ -11,6 +11,7 @@ export interface SceneBlock extends BaseBlock {
   locationName: string;
   pointOfView?: string;
   backgroundLabel?: string;
+  backgroundOpacity?: number;
   musicFilename?: string;
 }
 
@@ -39,7 +40,7 @@ export type Block = SceneBlock | NarrationBlock | DialogueBlock;
 export function createEmptyBlock(type: BlockType, id: string): Block {
   switch (type) {
     case 'scene':
-      return { id, type, locationName: 'New Location', pointOfView: '', backgroundLabel: '' };
+      return { id, type, locationName: 'New Location', pointOfView: '', backgroundLabel: '', backgroundOpacity: 20 };
     case 'narration':
       return { id, type, markdown: '' };
     case 'dialogue':

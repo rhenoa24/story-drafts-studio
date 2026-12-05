@@ -144,7 +144,7 @@ This architecture allows the editor to grow without redesigning chapter structur
 
 ## Scene Block
 
-A Scene Block establishes the current setting of the story.
+A Scene Block establishes the current setting of the story. New scene blocks inherit the preceding scene's settings, and background images have an adjustable opacity, defaulting to 20%.
 
 Future properties may include:
 

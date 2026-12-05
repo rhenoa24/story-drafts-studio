@@ -17,11 +17,9 @@ export class SceneMediaService {
         this.document.baseURI,
       );
       this.document.body.style.setProperty('--app-background-image', `url("${imageUrl}")`);
-      if (backgroundFilename.toLowerCase() === 'white.jpg') {
-        this.document.body.style.setProperty('--app-background-opacity', '100%');
-      } else {
-        this.document.body.style.removeProperty('--app-background-opacity');
-      }
+      const opacity = scene?.backgroundOpacity ?? 20;
+      const safeOpacity = Number.isFinite(opacity) ? Math.min(100, Math.max(0, opacity)) : 20;
+      this.document.body.style.setProperty('--app-background-opacity', `${safeOpacity}%`);
     } else {
       this.clearBackgroundImage();
     }
