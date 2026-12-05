@@ -9,7 +9,7 @@
       "id": "blk-p01ic5j",
       "type": "scene",
       "locationName": "Underground Regalia",
-      "pointOfView": "Gladius",
+      "pointOfView": "",
       "backgroundLabel": "ruins.jpg",
       "musicFilename": "synchronicity_2.ogg"
     },
@@ -261,6 +261,194 @@
       "id": "blk-bm1o1rt",
       "type": "narration",
       "markdown": "I was beginning to grow rather concerned about its dwindling flame."
+    },
+    {
+      "id": "blk-dbhknw1",
+      "type": "narration",
+      "markdown": "I cupped my hand around the torch, attempting to shield its flame. There ought to be no wind down here to threaten it, and yet it continued to dwindle. With each passing moment, its light grew weaker."
+    },
+    {
+      "id": "blk-oxhscmk",
+      "type": "dialogue",
+      "characterId": "char-1spqxcx",
+      "isUnknown": true,
+      "markdown": "\"The aether down here is terribly dense. It's been eating away at your flame.\"",
+      "align": "right"
+    },
+    {
+      "id": "blk-xk9tkfr",
+      "type": "narration",
+      "markdown": "She waved a hand through the air, as though trying to disperse something unpleasant."
+    },
+    {
+      "id": "blk-vts3yva",
+      "type": "dialogue",
+      "characterId": "char-1spqxcx",
+      "isUnknown": true,
+      "markdown": "\"I could help with your torch, if you don't mind, Your Highness.\"",
+      "align": "right"
+    },
+    {
+      "id": "blk-tdius8n",
+      "type": "dialogue",
+      "characterId": "char-woy6gi2",
+      "isUnknown": false,
+      "markdown": "\"Truly? By all means, please proceed!\"",
+      "align": "left"
+    },
+    {
+      "id": "blk-7dhcgu2",
+      "type": "dialogue",
+      "characterId": "char-1spqxcx",
+      "isUnknown": true,
+      "markdown": "\"Well then!\"",
+      "align": "right"
+    },
+    {
+      "id": "blk-41eljc9",
+      "type": "narration",
+      "markdown": "Before the flame could dwindle to a mere ember, she swiftly flicked her wand."
+    },
+    {
+      "id": "blk-gsg40gp",
+      "type": "scene",
+      "locationName": "Underground Regalia",
+      "pointOfView": "",
+      "backgroundLabel": "white.jpg",
+      "musicFilename": "synchronicity_2.ogg",
+      "backgroundOpacity": 100
+    },
+    {
+      "id": "blk-djeeutd",
+      "type": "dialogue",
+      "characterId": "char-1spqxcx",
+      "isUnknown": true,
+      "markdown": "# \"Illuminate!\"",
+      "align": "right"
+    },
+    {
+      "id": "blk-hdik0o3",
+      "type": "dialogue",
+      "characterId": "char-1spqxcx",
+      "isUnknown": true,
+      "markdown": "# <span style=\"color:#000000\">\"Gah!!\"</span>",
+      "align": "right"
+    },
+    {
+      "id": "blk-nvt75dn",
+      "type": "dialogue",
+      "characterId": "char-1spqxcx",
+      "isUnknown": true,
+      "markdown": "# <span style=\"color:#000000\">\"Sorry! It's been a while since I—\"</span>",
+      "align": "right"
+    },
+    {
+      "id": "blk-btv8t3b",
+      "type": "dialogue",
+      "characterId": "char-1spqxcx",
+      "isUnknown": true,
+      "markdown": "# <span style=\"color:#000000\">\"Are you eyes alright?! Please don't tell me I just blinded the Crown Prince!\"</span>",
+      "align": "right"
+    },
+    {
+      "id": "blk-m6nz3vo",
+      "type": "dialogue",
+      "characterId": "char-woy6gi2",
+      "isUnknown": false,
+      "markdown": "<span style=\"color:#000000\">\"It certainly is bright.\"</span>",
+      "align": "left"
+    },
+    {
+      "id": "blk-tzr3q76",
+      "type": "narration",
+      "markdown": "<span style=\"color:#000000\">I squeezed my eyes shut, yet the brilliance seemed to penetrate even my closed eyelids.</span>"
+    },
+    {
+      "id": "blk-y29aloj",
+      "type": "dialogue",
+      "characterId": "char-1spqxcx",
+      "isUnknown": true,
+      "markdown": "<span style=\"color:#000000\">\"Sorry about that! I think the aether has settled down now...\"</span>",
+      "align": "right"
+    },
+    {
+      "id": "blk-yfoqng3",
+      "type": "scene",
+      "locationName": "Underground Regalia",
+      "pointOfView": "",
+      "backgroundLabel": "emerald.jpg",
+      "musicFilename": "synchronicity_2.ogg",
+      "backgroundOpacity": 40
+    },
+    {
+      "id": "blk-wumg27f",
+      "type": "narration",
+      "markdown": "I slowly opened my eyes, only to be greeted by a rather remarkable sight."
+    },
+    {
+      "id": "blk-pf4kssr",
+      "type": "narration",
+      "markdown": "Countless crystals floated all around me, suspended effortlessly in midair. Above, they gathered in elaborate formations, resembling great chandeliers. Their collective glow illuminated the entire hall, revealing its grandeur in a way my torch never could."
+    },
+    {
+      "id": "blk-mi3ucqr",
+      "type": "dialogue",
+      "characterId": "char-1spqxcx",
+      "isUnknown": true,
+      "markdown": "# \"Argh... This is a disaster!\"",
+      "align": "right"
+    },
+    {
+      "id": "blk-7zhhuzo",
+      "type": "narration",
+      "markdown": "The mage suddenly screamed in agony. Surely, this was a wondrous sight to behold?"
+    },
+    {
+      "id": "blk-izwo410",
+      "type": "dialogue",
+      "characterId": "char-1spqxcx",
+      "isUnknown": true,
+      "markdown": "\"I incorporated the illuminating properties of fire into the surrounding aether—\nBut I messed it up! It ended up crystallizing all over again!\"",
+      "align": "right"
+    },
+    {
+      "id": "blk-muk4dpn",
+      "type": "dialogue",
+      "characterId": "char-1spqxcx",
+      "isUnknown": true,
+      "markdown": "\"It was supposed to look really cool! Like a green flame or something?! UGH!\"",
+      "align": "right"
+    },
+    {
+      "id": "blk-ce098m4",
+      "type": "narration",
+      "markdown": "I couldn't help but chuckle at her rather spirited display of frustration."
+    },
+    {
+      "id": "blk-elaqd6r",
+      "type": "dialogue",
+      "characterId": "char-woy6gi2",
+      "isUnknown": false,
+      "markdown": "\"It looks quite wonderful. These crystals... they remind me of our family's jewels.\"",
+      "align": "left"
+    },
+    {
+      "id": "blk-al5f12b",
+      "type": "dialogue",
+      "characterId": "char-woy6gi2",
+      "isUnknown": false,
+      "markdown": "\"Thank you...\"",
+      "align": "left"
+    },
+    {
+      "id": "blk-8zjqv0x",
+      "type": "narration",
+      "markdown": "As the words left my lips, I realized I had yet to ask for her name. Still, I had a more pressing matter to attend to. There would be time for introductions later."
+    },
+    {
+      "id": "blk-hpdrpbc",
+      "type": "narration",
+      "markdown": "This remarkable mage had quite literally illuminated my path."
     }
   ]
 }
